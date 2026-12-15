@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/insight/v0.41.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## Alert
 
@@ -55,9 +57,9 @@ echo '{
   - `--resolved` (query): resolved
   - `--cluster-name` (query): clusterName
   - `--namespace` (query): namespace
-  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD): targetType
+  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: `TARGET_TYPE_UNSPECIFIED` | `GLOBAL` | `CLUSTER` | `NAMESPACE` | `NODE` | `DEPLOYMENT` | `STATEFULSET` | `DAEMONSET` | `POD`): targetType
   - `--target` (query): target
-  - `--severity` (query, default `SEVERITY_UNSPECIFIED`, one of: SEVERITY_UNSPECIFIED|CRITICAL|WARNING|INFO): severity
+  - `--severity` (query, default `SEVERITY_UNSPECIFIED`, one of: `SEVERITY_UNSPECIFIED` | `CRITICAL` | `WARNING` | `INFO`): severity
   - `--start` (query, int64): start == 0 means from 1970.01.01
   - `--end` (query, int64): end
   - `--step` (query, int64): step unit is minute
@@ -83,7 +85,6 @@ dce insight alert count-alert \
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `notifyRepeatConfig`; columns `interval`, `severity`
 - Example:
 
 ```
@@ -130,7 +131,6 @@ echo '{
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `equal`
 - Example:
 
 ```
@@ -209,7 +209,6 @@ echo '{
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `rules`; columns `name`, `description`, `duration`, `expr`, `logFilterCondition`, `logQueryString`
 - Example:
 
 ```
@@ -231,7 +230,6 @@ echo '{
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `matches`; columns `type`, `key`, `value`
 - Example:
 
 ```
@@ -382,7 +380,6 @@ dce insight alert get-alert --id <alertId> --resolved=true
 - Body: none
 - Flags:
   - `--id` (path, required): id
-- Output: list path `notifyRepeatConfig`; columns `interval`, `severity`
 - Example:
 
 ```
@@ -409,7 +406,6 @@ dce insight alert get-group --id <gid> -o json
 - Body: none
 - Flags:
   - `--id` (path, required): id
-- Output: list path `equal`
 - Example:
 
 ```
@@ -440,7 +436,7 @@ dce insight alert get-provider --name aliyun-sms -o json
 - Body: none
 - Flags:
   - `--name` (path, required): name
-  - `--type` (query, default `RECEIVER_TYPE_UNSPECIFIED`, one of: RECEIVER_TYPE_UNSPECIFIED|webhook|email|dingtalk|wecom|sms|message|lark): Required. webhook | email | dingtalk | wecom | sms | message | lark
+  - `--type` (query, default `RECEIVER_TYPE_UNSPECIFIED`, one of: `RECEIVER_TYPE_UNSPECIFIED` | `webhook` | `email` | `dingtalk` | `wecom` | `sms` | `message` | `lark`): Required. webhook &#124; email &#124; dingtalk &#124; wecom &#124; sms &#124; message &#124; lark
 - Example:
 
 ```
@@ -458,7 +454,6 @@ dce insight alert get-receiver --name my-bot   --type lark  -o json
 - Body: none
 - Flags:
   - `--id` (path, required): id
-- Output: list path `rules`; columns `name`, `description`, `duration`, `expr`, `logFilterCondition`, `logQueryString`
 - Example:
 
 ```
@@ -474,7 +469,6 @@ dce insight alert get-rule-template --id <rtid> -o json
 - Body: none
 - Flags:
   - `--id` (path, required): id
-- Output: list path `matches`; columns `type`, `key`, `value`
 - Example:
 
 ```
@@ -525,14 +519,14 @@ dce insight alert get-template --name crit-email -o json
   - `--rule-id` (query): filter alerts by rule id
   - `--cluster-name` (query): filter alerts by cluster name
   - `--namespace` (query): filter alerts by namespace
-  - `--severity` (query, default `SEVERITY_UNSPECIFIED`, one of: SEVERITY_UNSPECIFIED|CRITICAL|WARNING|INFO): SEVERITY_UNSPECIFIED | CRITICAL | WARNING | INFO
-  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD): TARGET_TYPE_UNSPECIFIED | GLOBAL | CLUSTER | NAMESPACE | NODE | DEPLOYMENT | STATEFULSET | DAEMONSET | POD
+  - `--severity` (query, default `SEVERITY_UNSPECIFIED`, one of: `SEVERITY_UNSPECIFIED` | `CRITICAL` | `WARNING` | `INFO`): SEVERITY_UNSPECIFIED &#124; CRITICAL &#124; WARNING &#124; INFO
+  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: `TARGET_TYPE_UNSPECIFIED` | `GLOBAL` | `CLUSTER` | `NAMESPACE` | `NODE` | `DEPLOYMENT` | `STATEFULSET` | `DAEMONSET` | `POD`): TARGET_TYPE_UNSPECIFIED &#124; GLOBAL &#124; CLUSTER &#124; NAMESPACE &#124; NODE &#124; DEPLOYMENT &#124; STATEFULSET &#124; DAEMONSET &#124; POD
   - `--target` (query): filter alerts by target
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
   - `--status` (query): filter by alert's status
-- Output: list path `items`; columns `namespace`, `id`, `builtin`, `clusterName`, `description`, `groupId`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `id`, `builtin`, `clusterName`, `description`, `groupId`; pagination `page`
 - Example:
 
 ```
@@ -553,12 +547,12 @@ dce insight alert list-alerts --group-id <gid> --rule-name "HighCPU"
 - Flags:
   - `--id` (path, required): id
   - `--name` (query): filter rule by name
-  - `--severity` (query, default `SEVERITY_UNSPECIFIED`, one of: SEVERITY_UNSPECIFIED|CRITICAL|WARNING|INFO): SEVERITY_UNSPECIFIED | CRITICAL | WARNING | INFO
-  - `--status` (query, default `UNSPECIFIED`, one of: UNSPECIFIED|FIRING|ENABLED): UNSPECIFIED | FIRING | ENABLED
+  - `--severity` (query, default `SEVERITY_UNSPECIFIED`, one of: `SEVERITY_UNSPECIFIED` | `CRITICAL` | `WARNING` | `INFO`): SEVERITY_UNSPECIFIED &#124; CRITICAL &#124; WARNING &#124; INFO
+  - `--status` (query, default `UNSPECIFIED`, one of: `UNSPECIFIED` | `FIRING` | `ENABLED`): UNSPECIFIED &#124; FIRING &#124; ENABLED
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
-- Output: list path `items`; columns `name`, `id`, `createAt`, `description`, `duration`, `expr`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `createAt`, `description`, `duration`, `expr`; pagination `page`
 - Example:
 
 ```
@@ -584,7 +578,7 @@ dce insight alert list-group-rules --id <gid> --status FIRING --page 1 --page-si
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
-- Output: list path `items`; columns `name`, `namespace`, `id`, `builtin`, `clusterName`, `createAt`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `id`, `builtin`, `clusterName`, `createAt`; pagination `page`
 - Example:
 
 ```
@@ -609,7 +603,7 @@ dce insight alert list-groups --builtin=true --page 1 --page-size 50 -o json
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
-- Output: list path `items`; columns `name`, `namespace`, `id`, `clusterName`, `createAt`, `description`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `id`, `clusterName`, `createAt`, `description`; pagination `page`
 - Example:
 
 ```
@@ -630,7 +624,7 @@ dce insight alert list-inhibitions --name cluster-down --page 1 --page-size 50 -
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
   - `--exact-search` (query): exact search by name
-- Output: list path `items`; columns `name`, `type`, `createAt`, `template`, `updateAt`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `createAt`, `template`, `updateAt`; pagination `page`
 - Example:
 
 ```
@@ -647,12 +641,12 @@ dce insight alert list-providers --page 1 --page-size 50 -o json
 - Body: none
 - Flags:
   - `--name` (query): name
-  - `--type` (query, default `RECEIVER_TYPE_UNSPECIFIED`, one of: RECEIVER_TYPE_UNSPECIFIED|webhook|email|dingtalk|wecom|sms|message|lark): RECEIVER_TYPE_UNSPECIFIED | webhook | email | dingtalk | wecom | sms | message | lark
+  - `--type` (query, default `RECEIVER_TYPE_UNSPECIFIED`, one of: `RECEIVER_TYPE_UNSPECIFIED` | `webhook` | `email` | `dingtalk` | `wecom` | `sms` | `message` | `lark`): RECEIVER_TYPE_UNSPECIFIED &#124; webhook &#124; email &#124; dingtalk &#124; wecom &#124; sms &#124; message &#124; lark
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
   - `--exact-search` (query): exact search by name
-- Output: list path `items`; columns `name`, `type`, `createAt`, `description`, `updateAt`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `createAt`, `description`, `updateAt`; pagination `page`
 - Example:
 
 ```
@@ -671,7 +665,7 @@ dce insight alert list-receivers --page 1 --page-size 50 -o json
 - Auth: required
 - Body: none
 - Flags:
-  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD): filter by target type
+  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: `TARGET_TYPE_UNSPECIFIED` | `GLOBAL` | `CLUSTER` | `NAMESPACE` | `NODE` | `DEPLOYMENT` | `STATEFULSET` | `DAEMONSET` | `POD`): filter by target type
 - Output: list path `items`; columns `name`, `id`, `targetType`
 - Example:
 
@@ -692,8 +686,8 @@ dce insight alert list-rule-template-summary --target-type CLUSTER -o json
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
-  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD): TARGET_TYPE_UNSPECIFIED | GLOBAL | CLUSTER | NAMESPACE | NODE | DEPLOYMENT | STATEFULSET | DAEMONSET | POD
-- Output: list path `items`; columns `name`, `id`, `count`, `createAt`, `description`, `targetType`; pagination `offset`
+  - `--target-type` (query, default `TARGET_TYPE_UNSPECIFIED`, one of: `TARGET_TYPE_UNSPECIFIED` | `GLOBAL` | `CLUSTER` | `NAMESPACE` | `NODE` | `DEPLOYMENT` | `STATEFULSET` | `DAEMONSET` | `POD`): TARGET_TYPE_UNSPECIFIED &#124; GLOBAL &#124; CLUSTER &#124; NAMESPACE &#124; NODE &#124; DEPLOYMENT &#124; STATEFULSET &#124; DAEMONSET &#124; POD
+- Output: list path `items`; columns `name`, `id`, `count`, `createAt`, `description`, `targetType`; pagination `page`
 - Example:
 
 ```
@@ -738,7 +732,7 @@ dce insight alert list-silences --cluster-name prod-1 --namespace insight-system
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
   - `--exact-search` (query): exact search by name
   - `--builtin` (query): search builtin only
-- Output: list path `items`; columns `name`, `builtin`, `description`, `updateAt`; pagination `offset`
+- Output: list path `items`; columns `name`, `builtin`, `description`, `updateAt`; pagination `page`
 - Example:
 
 ```
@@ -759,7 +753,7 @@ dce insight alert list-template-summary --builtin=true -o json
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
   - `--exact-search` (query): exact search by name
   - `--builtin` (query): search builtin only
-- Output: list path `items`; columns `name`, `builtin`, `createAt`, `description`, `updateAt`; pagination `offset`
+- Output: list path `items`; columns `name`, `builtin`, `createAt`, `description`, `updateAt`; pagination `page`
 - Example:
 
 ```
@@ -775,7 +769,6 @@ dce insight alert list-templates --builtin=true --page 1 --page-size 50 -o json
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `matrix`
 - Example:
 
 ```
@@ -855,7 +848,6 @@ echo '{
 - Body: required
 - Flags:
   - `--id` (path, required): id
-- Output: list path `notifyRepeatConfig`; columns `interval`, `severity`
 - Example:
 
 ```
@@ -896,7 +888,6 @@ echo '{
 - Body: required
 - Flags:
   - `--id` (path, required): id
-- Output: list path `equal`
 - Example:
 
 ```
@@ -958,7 +949,6 @@ echo '{
 - Body: required
 - Flags:
   - `--id` (path, required): id
-- Output: list path `rules`; columns `name`, `description`, `duration`, `expr`, `logFilterCondition`, `logQueryString`
 - Example:
 
 ```
@@ -979,7 +969,6 @@ echo '{
 - Body: required
 - Flags:
   - `--id` (path, required): id
-- Output: list path `matches`; columns `type`, `key`, `value`
 - Example:
 
 ```
@@ -1025,7 +1014,6 @@ echo '{
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `errors`; columns `code`, `message`
 - Example:
 
 ```
@@ -1045,7 +1033,6 @@ echo '{
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `daemonSet`
 - Example:
 
 ```
@@ -1065,7 +1052,7 @@ dce insight event get-reasons -o json
   - `--cluster-name` (path, required): Required.
   - `--timestamp` (query): timestamp e.g. 2023-06-20T16:05:16.887681657Z
   - `--namespace` (query): Optional.
-  - `--filter.type` (query, default `TYPE_UNSPECIFIED`, one of: TYPE_UNSPECIFIED|Normal|Warning): 此接口忽略；仅 involve-object-kind/involve-object-name 生效
+  - `--filter.type` (query, default `TYPE_UNSPECIFIED`, one of: `TYPE_UNSPECIFIED` | `Normal` | `Warning`): 此接口忽略；仅 involve-object-kind/involve-object-name 生效
   - `--filter.involve-object-kind` (query): filter.involveObjectKind
   - `--filter.reason` (query): filter.reason
   - `--filter.involve-object-name` (query): fuzzy search
@@ -1149,7 +1136,6 @@ echo '{
   - `--start-time` (query): startTime e.g. 2006-01-02T15:04:05.999999999Z07:00
   - `--end-time` (query): endTime e.g. 2006-01-02T15:04:05.999999999Z07:00
   - `--namespace` (query): Optional.
-- Output: list path `involvedObjectKinds`
 - Example:
 
 ```
@@ -1202,15 +1188,15 @@ dce insight event query-event-histogram \
   - `--start-time` (query): startTime e.g. 2006-01-02T15:04:05.999999999Z07:00
   - `--end-time` (query): endTime e.g. 2006-01-02T15:04:05.999999999Z07:00
   - `--namespace` (query): Optional.
-  - `--filter.type` (query, default `TYPE_UNSPECIFIED`, one of: TYPE_UNSPECIFIED|Normal|Warning): TYPE_UNSPECIFIED | Normal | Warning
+  - `--filter.type` (query, default `TYPE_UNSPECIFIED`, one of: `TYPE_UNSPECIFIED` | `Normal` | `Warning`): TYPE_UNSPECIFIED &#124; Normal &#124; Warning
   - `--filter.involve-object-kind` (query): filter.involveObjectKind
   - `--filter.reason` (query): filter.reason
   - `--filter.involve-object-name` (query): fuzzy search
   - `--filter.message` (query): fuzzy search
-  - `--sort` (query): timestamp,desc (默认) | timestamp,asc | type,desc | type,asc
+  - `--sort` (query): timestamp,desc (默认) &#124; timestamp,asc &#124; type,desc &#124; type,asc
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `type`, `metadata.creationTimestamp`, `action`, `clusterName`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `type`, `metadata.creationTimestamp`, `action`, `clusterName`; pagination `page`
 - Example:
 
 ```
@@ -1251,7 +1237,7 @@ dce insight event query-events \
 - Auth: required
 - Body: none
 - Flags:
-  - `--id` (path, required, one of: METRICS|LOGGING|TRACING|GRAPH_VIRTUAL_NODE|LOG_ALERT|NET_FLOW|EVENT|SLOW_SQL): id
+  - `--id` (path, required, one of: `METRICS` | `LOGGING` | `TRACING` | `GRAPH_VIRTUAL_NODE` | `LOG_ALERT` | `NET_FLOW` | `EVENT` | `SLOW_SQL`): id
 - Example:
 
 ```
@@ -1286,7 +1272,6 @@ dce insight featuregate get-feature-gates -o json
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `errorRateThresholds`
 - Example:
 
 ```
@@ -1327,7 +1312,6 @@ echo '{
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `resourceTypes`
 - Example:
 
 ```
@@ -1356,7 +1340,6 @@ dce insight insight get-version -o json
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `errorRateThresholds`
 - Example:
 
 ```
@@ -1842,7 +1825,7 @@ dce insight metric query-range-metric \
 - Body: none
 - Flags:
   - `--time` (query, int64): time unix timestamp .e.g. 1697597347
-  - `--filters` (query): 可重复传入。可选值： CLUSTER_TOTAL | CLUSTER_NORMAL_TOTAL NODE_TOTAL | NODE_NORMAL_TOTAL DEPLOYMENT_TOTAL | DEPLOYMENT_NORMAL_TOTAL STATEFULSET_TOTAL | STATEFULSET_NORMAL_TOTAL DAEMONSET_TOTAL | DAEMONSET_NORMAL_TOTAL JOB_TOTAL | JOB_NORMAL_TOTAL POD_TOTAL | POD_NORMAL_TOTAL GPU_COUNT | GPU_ALLOCATED_COUNT LOG_TOTAL | TRACE_TOTAL 省略时返回上述全部 16 项。
+  - `--filters` (query): 可重复传入。可选值： CLUSTER_TOTAL &#124; CLUSTER_NORMAL_TOTAL NODE_TOTAL &#124; NODE_NORMAL_TOTAL DEPLOYMENT_TOTAL &#124; DEPLOYMENT_NORMAL_TOTAL STATEFULSET_TOTAL &#124; STATEFULSET_NORMAL_TOTAL DAEMONSET_TOTAL &#124; DAEMONSET_NORMAL_TOTAL JOB_TOTAL &#124; JOB_NORMAL_TOTAL POD_TOTAL &#124; POD_NORMAL_TOTAL GPU_COUNT &#124; GPU_ALLOCATED_COUNT LOG_TOTAL &#124; TRACE_TOTAL 省略时返回上述全部 16 项。
 - Output: list path `data`; columns `errorMessage`, `status`
 - Example:
 
@@ -1864,7 +1847,7 @@ dce insight overview get-resources-count \
 - Auth: required
 - Body: none
 - Flags:
-  - `--filters` (query): 可重复传入。可选值： NODE_TOTAL | POD_TOTAL | POD_NORMAL_TOTAL | POD_ABNORMAL_TOTAL 省略时默认 [NODE_TOTAL, POD_NORMAL_TOTAL, POD_ABNORMAL_TOTAL]。
+  - `--filters` (query): 可重复传入。可选值： NODE_TOTAL &#124; POD_TOTAL &#124; POD_NORMAL_TOTAL &#124; POD_ABNORMAL_TOTAL 省略时默认 [NODE_TOTAL, POD_NORMAL_TOTAL, POD_ABNORMAL_TOTAL]。
   - `--start` (query, int64): start unix timestamp .e.g. 1697597347
   - `--end` (query, int64): end unix timestamp .e.g. 1697597347
   - `--step` (query, double): 采样间隔秒 (double)。默认 60。
@@ -1886,12 +1869,12 @@ dce insight overview get-resources-range \
 - Auth: required
 - Body: none
 - Flags:
-  - `--filters` (query): 可重复传入。可选值： CLUSTER_CPU_USAGE | CLUSTER_MEM_USAGE | CLUSTER_DISK_USAGE NODE_CPU_USAGE | NODE_MEM_USAGE | NODE_DISK_USAGE 省略时默认 [CLUSTER_CPU_USAGE, NODE_CPU_USAGE]。
+  - `--filters` (query): 可重复传入。可选值： CLUSTER_CPU_USAGE &#124; CLUSTER_MEM_USAGE &#124; CLUSTER_DISK_USAGE NODE_CPU_USAGE &#124; NODE_MEM_USAGE &#124; NODE_DISK_USAGE 省略时默认 [CLUSTER_CPU_USAGE, NODE_CPU_USAGE]。
   - `--limit` (query, int64): Top-N 上限（按值降序）。默认 5。
   - `--start` (query, int64): start unix timestamp .e.g. 1697597347
   - `--end` (query, int64): end unix timestamp .e.g. 1697597347
   - `--step` (query, double): 采样间隔秒 (double)。默认 60。
-- Output: list path `data`; columns `errorMessage`, `status`; pagination `cursor`
+- Output: list path `data`; columns `errorMessage`, `status`
 - Example:
 
 ```
@@ -1917,8 +1900,8 @@ dce insight overview get-resources-usage \
   - `--filters` (query): 可重复传入。可选值： AVG_LATENCY 返回值单位 ms ERR_RATE 返回值为百分比 省略时默认 [AVG_LATENCY, ERR_RATE]。
   - `--limit` (query, int64): Top-N 上限（按值降序）。默认 5。
   - `--time` (query, int64): timestamp unix timestamp .e.g. 1697597347
-  - `--span-kinds` (query): spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.
-- Output: list path `data`; columns `errorMessage`, `status`; pagination `cursor`
+  - `--span-kinds` (query): OTel span kind 过滤（逻辑 OR），可重复。常用值： SPAN_KIND_SERVER 入站服务端 SPAN_KIND_CLIENT 出站客户端 SPAN_KIND_PRODUCER &#124; SPAN_KIND_CONSUMER &#124; SPAN_KIND_INTERNAL 省略时默认 [SPAN_KIND_SERVER, SPAN_KIND_CLIENT]。
+- Output: list path `data`; columns `errorMessage`, `status`
 - Example:
 
 ```
@@ -2057,11 +2040,11 @@ dce insight probe list-probers --cluster-name kpanda-global-cluster -o json
 - Flags:
   - `--cluster-name` (path, required): clusterName
   - `--namespace` (path, required): namespace
-  - `--fuzzy-name` (query): FuzzyName is used to fuzzy search by multiple parameters including name.
+  - `--fuzzy-name` (query): 在 jobName 等字段做模糊匹配
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-  - `--sorts` (query): 单一排序字段，格式 "<field>[,asc|desc]"，仅省略方向时默认 desc。 支持：job_name,desc | job_name,asc | create_at,desc | create_at,asc 默认：create_at,desc
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `status.phase`, `kind`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+  - `--sorts` (query): 单一排序字段，格式 "&lt;field>[,asc&#124;desc]"，仅省略方向时默认 desc。 支持：job_name,desc &#124; job_name,asc &#124; create_at,desc &#124; create_at,asc 默认：create_at,desc
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `status.phase`, `kind`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 - Example:
 
 ```
@@ -2151,7 +2134,6 @@ dce insight resource get-cluster --name prod-1 -o json
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `conditions`; columns `type`, `lastTransitionTime`, `lastUpdateTime`, `message`, `reason`, `status`
 - Example: `dce insight resource get-cronjob --cluster prod-1 --namespace default --name nightly-backup`
 
 ### `dce insight resource get-cronjob-pods`
@@ -2167,7 +2149,7 @@ dce insight resource get-cluster --name prod-1 -o json
   - `--pod` (query): pod
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `page`
 - Example:
 
 ```
@@ -2186,7 +2168,6 @@ dce insight resource get-cronjob-pods \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `conditions`; columns `type`, `lastTransitionTime`, `lastUpdateTime`, `message`, `reason`, `status`
 - Example: `dce insight resource get-daemonset --cluster prod-1 --namespace kube-system --name fluent-bit`
 
 ### `dce insight resource get-daemonset-pods`
@@ -2202,7 +2183,7 @@ dce insight resource get-cronjob-pods \
   - `--pod` (query): pod
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `page`
 - Example:
 
 ```
@@ -2221,7 +2202,6 @@ dce insight resource get-daemonset-pods \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `conditions`; columns `type`, `lastTransitionTime`, `lastUpdateTime`, `message`, `reason`, `status`
 - Example: `dce insight resource get-deployment --cluster prod-1 --namespace default --name my-app`
 
 ### `dce insight resource get-deployment-pods`
@@ -2237,7 +2217,7 @@ dce insight resource get-daemonset-pods \
   - `--pod` (query): pod
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `page`
 - Example:
 
 ```
@@ -2258,7 +2238,6 @@ dce insight resource get-deployment-pods \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `conditions`; columns `type`, `lastTransitionTime`, `lastUpdateTime`, `message`, `reason`, `status`
 - Example: `dce insight resource get-job --cluster prod-1 --namespace default --name backup-20240101`
 
 ### `dce insight resource get-job-pods`
@@ -2274,7 +2253,7 @@ dce insight resource get-deployment-pods \
   - `--pod` (query): pod
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `page`
 - Example:
 
 ```
@@ -2337,7 +2316,6 @@ dce insight resource get-node-gpu-dashboards --cluster prod-1 --name node-1 -o j
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `conditions`; columns `type`, `lastTransitionTime`, `lastUpdateTime`, `message`, `reason`, `status`
 - Example:
 
 ```
@@ -2394,8 +2372,8 @@ dce insight resource get-pod-jvm-dashboards \
   - `--cluster` (path, required): Required.
   - `--namespace` (path, required): Required;
   - `--name` (path, required): Required, Pod's name;
-  - `--start` (query, int64): start=<rfc3339 | unix_timestamp> Start timestamp, inclusive.
-  - `--end` (query, int64): start=<rfc3339 | unix_timestamp> End timestamp, inclusive. Optional.
+  - `--start` (query, int64): start=&lt;rfc3339 &#124; unix_timestamp> Start timestamp, inclusive.
+  - `--end` (query, int64): start=&lt;rfc3339 &#124; unix_timestamp> End timestamp, inclusive. Optional.
   - `--step` (query, double): Query resolution step width in duration format or float number of seconds. Optional.
   - `--query-list` (query): Query list. support below metrics:
 - Output: list path `metrics`; columns `errorMessage`, `status`
@@ -2447,7 +2425,6 @@ dce insight resource get-server-component-summary -o json
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `workloadData`; columns `name`, `workloadKind`
 - Example: `dce insight resource get-service --cluster prod-1 --namespace default --name my-app`
 
 ### `dce insight resource get-statefulset`
@@ -2460,7 +2437,6 @@ dce insight resource get-server-component-summary -o json
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `conditions`; columns `type`, `lastTransitionTime`, `lastUpdateTime`, `message`, `reason`, `status`
 - Example: `dce insight resource get-statefulset --cluster prod-1 --namespace default --name my-db`
 
 ### `dce insight resource get-statefulset-pods`
@@ -2476,7 +2452,7 @@ dce insight resource get-server-component-summary -o json
   - `--pod` (query): pod
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `page`
 - Example:
 
 ```
@@ -2494,11 +2470,11 @@ dce insight resource get-statefulset-pods \
 - Flags:
   - `--name` (query): filter cluster by name
   - `--version` (query): filter cluster by k8s version
-  - `--phase` (query, default `CLUSTER_PHASE_UNSPECIFIED`, one of: CLUSTER_PHASE_UNSPECIFIED|UNKNOWN|CREATING|RUNNING|UPDATING|DELETING|FAILED): CLUSTER_PHASE_UNSPECIFIED | UNKNOWN | CREATING | RUNNING | UPDATING | DELETING | FAILED
+  - `--phase` (query, default `CLUSTER_PHASE_UNSPECIFIED`, one of: `CLUSTER_PHASE_UNSPECIFIED` | `UNKNOWN` | `CREATING` | `RUNNING` | `UPDATING` | `DELETING` | `FAILED`): CLUSTER_PHASE_UNSPECIFIED &#124; UNKNOWN &#124; CREATING &#124; RUNNING &#124; UPDATING &#124; DELETING &#124; FAILED
   - `--show-all-cluster` (query): show_all_cluster default is false, will only return cluster with
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `phase`, `accessScope`, `kubeSystemId`, `role`; pagination `offset`
+- Output: list path `items`; columns `name`, `phase`, `accessScope`, `kubeSystemId`, `role`; pagination `page`
 - Example:
 
 ```
@@ -2533,11 +2509,11 @@ dce insight resource list-clusters --show-all-cluster=true -o json
 - Flags:
   - `--cluster` (path, required): filter jobs by cluster
   - `--namespace` (query): filter jobs by namespace
-  - `--phase` (query, default `JOB_STATE_UNSPECIFIED`, one of: JOB_STATE_UNSPECIFIED|JOB_STATE_WAITING|JOB_STATE_RUNNING|JOB_STATE_COMPLETED|JOB_STATE_DELETING|JOB_STATE_FAILED): JOB_STATE_UNSPECIFIED | JOB_STATE_WAITING | JOB_STATE_RUNNING | JOB_STATE_COMPLETED | JOB_STATE_DELETING | JOB_STATE_FAILED
+  - `--phase` (query, default `JOB_STATE_UNSPECIFIED`, one of: `JOB_STATE_UNSPECIFIED` | `JOB_STATE_WAITING` | `JOB_STATE_RUNNING` | `JOB_STATE_COMPLETED` | `JOB_STATE_DELETING` | `JOB_STATE_FAILED`): JOB_STATE_UNSPECIFIED &#124; JOB_STATE_WAITING &#124; JOB_STATE_RUNNING &#124; JOB_STATE_COMPLETED &#124; JOB_STATE_DELETING &#124; JOB_STATE_FAILED
   - `--name` (query): filter jobs by name
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `page`
 - Example:
 
 ```
@@ -2556,10 +2532,10 @@ dce insight resource list-cronjobs --cluster prod-1 --namespace default \
   - `--cluster` (path, required): filter workloads by cluster
   - `--namespace` (query): filter workloads by namespace
   - `--name` (query): filter workloads by name
-  - `--phase` (query, default `WORKLOAD_STATE_UNKNOWN`, one of: WORKLOAD_STATE_UNKNOWN|WORKLOAD_STATE_RUNNING|WORKLOAD_STATE_DELETING|WORKLOAD_STATE_NOT_READY|WORKLOAD_STATE_STOPPED|WORKLOAD_STATE_WAITING): WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING
+  - `--phase` (query, default `WORKLOAD_STATE_UNKNOWN`, one of: `WORKLOAD_STATE_UNKNOWN` | `WORKLOAD_STATE_RUNNING` | `WORKLOAD_STATE_DELETING` | `WORKLOAD_STATE_NOT_READY` | `WORKLOAD_STATE_STOPPED` | `WORKLOAD_STATE_WAITING`): WORKLOAD_STATE_UNKNOWN &#124; WORKLOAD_STATE_RUNNING &#124; WORKLOAD_STATE_DELETING &#124; WORKLOAD_STATE_NOT_READY &#124; WORKLOAD_STATE_STOPPED &#124; WORKLOAD_STATE_WAITING
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `page`
 - Example:
 
 ```
@@ -2578,10 +2554,10 @@ dce insight resource list-daemonsets --cluster prod-1 --namespace kube-system \
   - `--cluster` (path, required): filter workloads by cluster
   - `--namespace` (query): filter workloads by namespace
   - `--name` (query): filter workloads by name
-  - `--phase` (query, default `WORKLOAD_STATE_UNKNOWN`, one of: WORKLOAD_STATE_UNKNOWN|WORKLOAD_STATE_RUNNING|WORKLOAD_STATE_DELETING|WORKLOAD_STATE_NOT_READY|WORKLOAD_STATE_STOPPED|WORKLOAD_STATE_WAITING): WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING
+  - `--phase` (query, default `WORKLOAD_STATE_UNKNOWN`, one of: `WORKLOAD_STATE_UNKNOWN` | `WORKLOAD_STATE_RUNNING` | `WORKLOAD_STATE_DELETING` | `WORKLOAD_STATE_NOT_READY` | `WORKLOAD_STATE_STOPPED` | `WORKLOAD_STATE_WAITING`): WORKLOAD_STATE_UNKNOWN &#124; WORKLOAD_STATE_RUNNING &#124; WORKLOAD_STATE_DELETING &#124; WORKLOAD_STATE_NOT_READY &#124; WORKLOAD_STATE_STOPPED &#124; WORKLOAD_STATE_WAITING
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `page`
 - Example:
 
 ```
@@ -2602,11 +2578,11 @@ dce insight resource list-deployments --cluster kpanda-global-cluster --namespac
 - Flags:
   - `--cluster` (path, required): filter jobs by cluster
   - `--namespace` (query): filter jobs by namespace
-  - `--phase` (query, default `JOB_STATE_UNSPECIFIED`, one of: JOB_STATE_UNSPECIFIED|JOB_STATE_WAITING|JOB_STATE_RUNNING|JOB_STATE_COMPLETED|JOB_STATE_DELETING|JOB_STATE_FAILED): JOB_STATE_UNSPECIFIED | JOB_STATE_WAITING | JOB_STATE_RUNNING | JOB_STATE_COMPLETED | JOB_STATE_DELETING | JOB_STATE_FAILED
+  - `--phase` (query, default `JOB_STATE_UNSPECIFIED`, one of: `JOB_STATE_UNSPECIFIED` | `JOB_STATE_WAITING` | `JOB_STATE_RUNNING` | `JOB_STATE_COMPLETED` | `JOB_STATE_DELETING` | `JOB_STATE_FAILED`): JOB_STATE_UNSPECIFIED &#124; JOB_STATE_WAITING &#124; JOB_STATE_RUNNING &#124; JOB_STATE_COMPLETED &#124; JOB_STATE_DELETING &#124; JOB_STATE_FAILED
   - `--name` (query): filter jobs by name
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `namespace`, `status.phase`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `status.phase`; pagination `page`
 - Example:
 
 ```
@@ -2642,11 +2618,11 @@ dce insight resource list-namespaces --cluster kpanda-global-cluster -o json
 - Body: none
 - Flags:
   - `--cluster` (path, required): filter nodes by cluster
-  - `--phase` (query, default `NODE_PHASE_UNSPECIFIED`, one of: NODE_PHASE_UNSPECIFIED|NODE_PHASE_READY|NODE_PHASE_NOT_READY|NODE_PHASE_UNKNOWN): NODE_PHASE_UNSPECIFIED | NODE_PHASE_READY | NODE_PHASE_NOT_READY | NODE_PHASE_UNKNOWN
+  - `--phase` (query, default `NODE_PHASE_UNSPECIFIED`, one of: `NODE_PHASE_UNSPECIFIED` | `NODE_PHASE_READY` | `NODE_PHASE_NOT_READY` | `NODE_PHASE_UNKNOWN`): NODE_PHASE_UNSPECIFIED &#124; NODE_PHASE_READY &#124; NODE_PHASE_NOT_READY &#124; NODE_PHASE_UNKNOWN
   - `--name` (query): filter nodes by name
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `phase`; pagination `offset`
+- Output: list path `items`; columns `name`, `phase`; pagination `page`
 - Example:
 
 ```
@@ -2667,7 +2643,7 @@ dce insight resource list-nodes --cluster prod-1 --name node- --page 1 --page-si
   - `--name` (path, required): filter containers by name
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `phase`; pagination `offset`
+- Output: list path `items`; columns `name`, `phase`; pagination `page`
 - Example:
 
 ```
@@ -2687,11 +2663,11 @@ dce insight resource list-pod-containers \
 - Flags:
   - `--cluster` (path, required): filter nodes by cluster
   - `--namespace` (query): filter nodes by namespaces
-  - `--phase` (query, default `POD_PHASE_UNSPECIFIED`, one of: POD_PHASE_UNSPECIFIED|POD_PHASE_UNKNOWN|POD_PHASE_PENDING|POD_PHASE_RUNNING|POD_PHASE_SUCCEED|POD_PHASE_FAILED): POD_PHASE_UNSPECIFIED | POD_PHASE_UNKNOWN | POD_PHASE_PENDING | POD_PHASE_RUNNING | POD_PHASE_SUCCEED | POD_PHASE_FAILED
+  - `--phase` (query, default `POD_PHASE_UNSPECIFIED`, one of: `POD_PHASE_UNSPECIFIED` | `POD_PHASE_UNKNOWN` | `POD_PHASE_PENDING` | `POD_PHASE_RUNNING` | `POD_PHASE_SUCCEED` | `POD_PHASE_FAILED`): POD_PHASE_UNSPECIFIED &#124; POD_PHASE_UNKNOWN &#124; POD_PHASE_PENDING &#124; POD_PHASE_RUNNING &#124; POD_PHASE_SUCCEED &#124; POD_PHASE_FAILED
   - `--name` (query): filter pods by name
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`, `cpuUsage`, `memoryUsage`, `nodeName`; pagination `page`
 - Example:
 
 ```
@@ -2712,7 +2688,7 @@ dce insight resource list-pods --cluster prod-1 --name my-app --page 1 --page-si
   - `--name` (query): filter services by name
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `namespace`, `tracingEnabled`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `tracingEnabled`; pagination `page`
 - Example:
 
 ```
@@ -2733,10 +2709,10 @@ dce insight resource list-services --cluster kpanda-global-cluster \
   - `--cluster` (path, required): filter workloads by cluster
   - `--namespace` (query): filter workloads by namespace
   - `--name` (query): filter workloads by name
-  - `--phase` (query, default `WORKLOAD_STATE_UNKNOWN`, one of: WORKLOAD_STATE_UNKNOWN|WORKLOAD_STATE_RUNNING|WORKLOAD_STATE_DELETING|WORKLOAD_STATE_NOT_READY|WORKLOAD_STATE_STOPPED|WORKLOAD_STATE_WAITING): WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING
+  - `--phase` (query, default `WORKLOAD_STATE_UNKNOWN`, one of: `WORKLOAD_STATE_UNKNOWN` | `WORKLOAD_STATE_RUNNING` | `WORKLOAD_STATE_DELETING` | `WORKLOAD_STATE_NOT_READY` | `WORKLOAD_STATE_STOPPED` | `WORKLOAD_STATE_WAITING`): WORKLOAD_STATE_UNKNOWN &#124; WORKLOAD_STATE_RUNNING &#124; WORKLOAD_STATE_DELETING &#124; WORKLOAD_STATE_NOT_READY &#124; WORKLOAD_STATE_STOPPED &#124; WORKLOAD_STATE_WAITING
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `phase`; pagination `page`
 - Example:
 
 ```
@@ -2754,7 +2730,6 @@ dce insight resource list-statefulsets --cluster prod-1 --namespace default \
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `edges`; columns `id`, `source`, `target`
 - Example:
 
 ```
@@ -2890,13 +2865,12 @@ echo '{
   - `--namespace` (query): namespace
   - `--service` (query): service
   - `--extension-filters` (query): extension_filters eg. skoala_registry=ire-111,instance=xxx
-  - `--end-time` (query, int64): end_time 结束时间 unix timestamp，单位 ms
+  - `--end-time` (query, int64): 结束时间 unix ms（必填）
   - `--lookback` (query, int64): 回退时长 ms（必填）
   - `--step` (query, int64): 采样步长 ms（必填）
-  - `--rate-per` (query, int64): ratePer 变化率计算步长 unix timestamp，单位 ms
-  - `--cluster-name` (query): Required. e.g. clusterName=kpanda-global-cluster must give one of
-  - `--span-kinds` (query): spanKinds is the list of span kinds to include (logical OR) in the
-- Output: list path `errorsRateMetrics`
+  - `--rate-per` (query, int64): 变化率计算窗口 ms（必填）
+  - `--cluster-name` (query): 集群名（与 --cluster 二选一）
+  - `--span-kinds` (query): 可重复，逻辑 OR。默认 [SPAN_KIND_SERVER]。可选： SPAN_KIND_SERVER &#124; SPAN_KIND_CLIENT &#124; SPAN_KIND_PRODUCER &#124; SPAN_KIND_CONSUMER &#124; SPAN_KIND_INTERNAL
 - Example:
 
 ```
@@ -2959,7 +2933,7 @@ dce insight tracing find-jaeger-trace --trace-id <traceId> \
   - `--cluster` (query): cluster
   - `--cluster-name` (query): clusterName
   - `--namespace` (query): only for auth
-- Output: list path `traces`; columns `duration`, `method`, `operationName`, `protocol`, `spanCount`, `startTime`; pagination `cursor`
+- Output: list path `traces`; columns `duration`, `method`, `operationName`, `protocol`, `spanCount`, `startTime`
 - Example:
 
 ```
@@ -2997,7 +2971,7 @@ dce insight tracing find-jaeger-traces \
   - `--step` (query, int64): step size is the duration between data points of the query results.
   - `--rate-per` (query, int64): ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric.
   - `--span-kinds` (query): spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.
-- Output: list path `metrics`; columns `operationName`, `spanKind`; pagination `offset`
+- Output: list path `metrics`; columns `operationName`, `spanKind`; pagination `page`
 - Example:
 
 ```
@@ -3033,7 +3007,6 @@ dce insight tracing get-operation-detail \
   - `--step` (query, int64): step size is the duration between data points of the query results.
   - `--rate-per` (query, int64): ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric.
   - `--span-kinds` (query): spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.
-- Output: list path `errorsRateMetrics`
 - Example:
 
 ```
@@ -3071,7 +3044,7 @@ dce insight tracing get-service-detail \
   - `--step` (query, int64): step size is the duration between data points of the query results.
   - `--rate-per` (query, int64): ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric.
   - `--span-kinds` (query): spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.
-- Output: list path `items`; columns `namespace`, `clusterName`, `podName`, `reqPercentage`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `clusterName`, `podName`, `reqPercentage`; pagination `page`
 - Example:
 
 ```
@@ -3094,7 +3067,7 @@ dce insight tracing get-service-pods --name ghippo-apiserver \
 - Flags:
   - `--namespace` (query): Optional.
   - `--extension-filters` (query): Support extension search
-  - `--end-time` (query, int64): end_time is the ending time of the time series query range.
+  - `--end-time` (query, int64): 结束时间 unix ms
   - `--lookback` (query, int64): 回退时长 ms
   - `--span-kinds` (query): spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.
   - `--page` (query, default `1`, int32): Page is current page.
@@ -3102,7 +3075,7 @@ dce insight tracing get-service-pods --name ghippo-apiserver \
   - `--sort` (query): sorts determines the data list order.
   - `--cluster` (query): cluster
   - `--cluster-name` (query): clusterName
-- Output: list path `items`; columns `namespace`, `errorRate`, `repLatency`, `reqRate`, `serviceName`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `errorRate`, `repLatency`, `reqRate`, `serviceName`; pagination `page`
 - Example:
 
 ```
@@ -3162,7 +3135,7 @@ echo '{
   - `--search` (query): Optional not default
   - `--start` (query): e.g. 2022-06-24T08:00:47.850Z
   - `--end` (query): e.g. 2022-06-24T08:00:47.850Z
-- Output: list path `values`; pagination `cursor`
+- Output: list path `values`
 - Example:
 
 ```
@@ -3188,7 +3161,7 @@ dce insight tracing get-tag-values --name http.status_code \
   - `--search` (query): Optional. not default
   - `--start` (query): e.g. 2022-06-24T08:00:47.850Z
   - `--end` (query): e.g. 2022-06-24T08:00:47.850Z
-- Output: list path `tags`; pagination `cursor`
+- Output: list path `tags`
 - Example:
 
 ```
@@ -3233,7 +3206,7 @@ dce insight tracing list-service-names \
 - Body: required
 - Flags:
   - `--cluster-name` (path, required): Required.
-  - `--type` (path, required, one of: DATABASE_ADDRESS|DATABASE_SYSTEM|SQL_STATEMENT): type
+  - `--type` (path, required, one of: `DATABASE_ADDRESS` | `DATABASE_SYSTEM` | `SQL_STATEMENT`): type
 - Output: list path `items`
 - Example:
 
@@ -3285,7 +3258,6 @@ dce insight tracing query-operations \
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `countItems`; columns `error`, `normal`, `timestamp`, `total`
 - Example:
 
 ```
@@ -3356,7 +3328,6 @@ echo '{
 - Body: required
 - Flags:
   - `--cluster-name` (path, required): Required.
-- Output: list path `duration`; columns `timestamp`, `value`
 - Example:
 
 ```
@@ -3424,7 +3395,7 @@ echo '{
   - `--search` (query): 搜索关键字
   - `--page-size` (query, default `20`, int32): 每页条数
   - `--page` (query, default `1`, int32): 当前页
-- Output: list path `items`; columns `name`, `id`, `enabled`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `enabled`; pagination `page`
 - Example:
 
 ```

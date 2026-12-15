@@ -3,9 +3,9 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: `unknown`
-- Pinned tag: ``unknown``
+- Source kind: `local`
 - Files: `specs/crane/crane.swagger.json`
+- Reproducible: no — follows the local working tree; no immutable revision recorded
 
 ## BusinessOperationService
 
@@ -21,7 +21,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-application-type-distribution`
 
@@ -35,7 +34,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `items`; columns `name`, `cost`, `displayValue`, `rank`, `revenue`, `userName`; pagination `cursor`
+- Output: list path `items`; columns `name`, `cost`, `displayValue`, `rank`, `revenue`, `userName`
 
 ### `dce business-cockpit businessoperationservice get-current-period-business-overview`
 
@@ -44,8 +43,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--period` (query, default `BUSINESS_OVERVIEW_PERIOD_UNSPECIFIED`, one of: BUSINESS_OVERVIEW_PERIOD_UNSPECIFIED|BUSINESS_OVERVIEW_PERIOD_THIS_MONTH|BUSINESS_OVERVIEW_PERIOD_THIS_WEEK|BUSINESS_OVERVIEW_PERIOD_TODAY): period
-- Output: list path `activeUserTrend`; columns `activeUserCount`, `date`, `totalUserCount`
+  - `--period` (query, default `BUSINESS_OVERVIEW_PERIOD_UNSPECIFIED`, one of: `BUSINESS_OVERVIEW_PERIOD_UNSPECIFIED` | `BUSINESS_OVERVIEW_PERIOD_THIS_MONTH` | `BUSINESS_OVERVIEW_PERIOD_THIS_WEEK` | `BUSINESS_OVERVIEW_PERIOD_TODAY`): period
 
 ### `dce business-cockpit businessoperationservice get-department-application-model-gpu-flow`
 
@@ -59,7 +57,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-department-budget-usage-rate`
 
@@ -73,7 +70,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-department-monthly-allocated-cost`
 
@@ -87,7 +83,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-department-quota-consumption`
 
@@ -97,7 +92,7 @@
 - Body: none
 - Flags:
   - `--limit` (query, int32): limit
-- Output: list path `items`; columns `departmentName`, `quotaTokens`, `unlimitedQuota`, `usagePercent`, `usedTokens`, `workspace`; pagination `cursor`
+- Output: list path `items`; columns `departmentName`, `quotaTokens`, `unlimitedQuota`, `usagePercent`, `usedTokens`, `workspace`
 
 ### `dce business-cockpit businessoperationservice get-department-unit-business-cost`
 
@@ -111,7 +106,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-department-unit-business-cost-comparison`
 
@@ -125,7 +119,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `items`; columns `name`, `cost`, `displayValue`, `rank`, `revenue`, `userName`; pagination `cursor`
+- Output: list path `items`; columns `name`, `cost`, `displayValue`, `rank`, `revenue`, `userName`
 
 ### `dce business-cockpit businessoperationservice get-department-value-quadrant`
 
@@ -139,7 +133,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `points`; columns `activeUsers`, `departmentId`, `departmentName`, `totalTokens`; pagination `cursor`
+- Output: list path `points`; columns `activeUsers`, `departmentId`, `departmentName`, `totalTokens`
 
 ### `dce business-cockpit businessoperationservice get-monthly-arpu`
 
@@ -153,7 +147,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-monthly-revenue`
 
@@ -167,7 +160,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-monthly-token-consumption`
 
@@ -181,7 +173,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-tenant-growth-trend-top5`
 
@@ -195,7 +186,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-tenant-model-gpu-token-flow`
 
@@ -209,7 +199,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice get-tenant-value-quadrant`
 
@@ -223,7 +212,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `points`; columns `name`, `size`, `x`, `y`; pagination `cursor`
+- Output: list path `points`; columns `name`, `size`, `x`, `y`
 
 ### `dce business-cockpit businessoperationservice list-active-departments`
 
@@ -237,7 +226,6 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: pagination `cursor`
 
 ### `dce business-cockpit businessoperationservice list-active-tenants`
 
@@ -263,7 +251,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `models`; pagination `cursor`
+- Output: list path `models`
 
 ### `dce business-cockpit businessoperationservice list-business-operation-suggestions`
 
@@ -277,7 +265,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `items`; columns `type`, `content`; pagination `cursor`
+- Output: list path `items`; columns `type`, `content`
 
 ### `dce business-cockpit businessoperationservice list-department-token-consumption-top`
 
@@ -291,7 +279,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `items`; columns `department`, `rank`, `totalTokens`, `userName`; pagination `cursor`
+- Output: list path `items`; columns `department`, `rank`, `totalTokens`, `userName`
 
 ### `dce business-cockpit businessoperationservice list-tenant-risk-objects`
 
@@ -305,7 +293,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `items`; columns `action`, `detail`, `level`, `riskType`, `tenant`, `userName`; pagination `cursor`
+- Output: list path `items`; columns `action`, `detail`, `level`, `riskType`, `tenant`, `userName`
 
 ### `dce business-cockpit businessoperationservice list-tenant-token-consumption-top`
 
@@ -319,7 +307,7 @@
   - `--limit` (query, int32): Limit for top-N style queries.
   - `--period` (query): Preset period key, such as thisMonth / lastMonth / thisQuarter / thisYear.
   - `--model` (query): Optional model keyword filter.
-- Output: list path `items`; columns `rank`, `tenantId`, `totalTokens`, `userName`; pagination `cursor`
+- Output: list path `items`; columns `rank`, `tenantId`, `totalTokens`, `userName`
 
 ## BusinessValueService
 
@@ -378,7 +366,7 @@
 - Flags:
   - `--start-time` (query, date-time): Inclusive range start.
   - `--end-time` (query, date-time): Exclusive range end.
-  - `--span` (query, default `CUMULATIVE_TOKEN_HISTORY_SPAN_UNSPECIFIED`, one of: CUMULATIVE_TOKEN_HISTORY_SPAN_UNSPECIFIED|CUMULATIVE_TOKEN_HISTORY_SPAN_HOUR|CUMULATIVE_TOKEN_HISTORY_SPAN_DAY): Bucket span used to aggregate history points.
+  - `--span` (query, default `CUMULATIVE_TOKEN_HISTORY_SPAN_UNSPECIFIED`, one of: `CUMULATIVE_TOKEN_HISTORY_SPAN_UNSPECIFIED` | `CUMULATIVE_TOKEN_HISTORY_SPAN_HOUR` | `CUMULATIVE_TOKEN_HISTORY_SPAN_DAY`): Bucket span used to aggregate history points.
 - Output: list path `points`; columns `time`, `totalTokens`
 
 ### `dce business-cockpit businessvalueservice get-customer-concentration-thresholds`
@@ -444,8 +432,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: DASHBOARD_TIME_RANGE_UNSPECIFIED|DASHBOARD_TIME_RANGE_TODAY|DASHBOARD_TIME_RANGE_THIS_WEEK|DASHBOARD_TIME_RANGE_THIS_MONTH|DASHBOARD_TIME_RANGE_THIS_QUARTER): Required UTC natural dashboard time range.
-- Output: list path `points`; columns `cost`, `revenue`, `time`
+  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: `DASHBOARD_TIME_RANGE_UNSPECIFIED` | `DASHBOARD_TIME_RANGE_TODAY` | `DASHBOARD_TIME_RANGE_THIS_WEEK` | `DASHBOARD_TIME_RANGE_THIS_MONTH` | `DASHBOARD_TIME_RANGE_THIS_QUARTER`): Required UTC natural dashboard time range.
 
 ### `dce business-cockpit businessvalueservice get-period-token-trend`
 
@@ -454,8 +441,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: DASHBOARD_TIME_RANGE_UNSPECIFIED|DASHBOARD_TIME_RANGE_TODAY|DASHBOARD_TIME_RANGE_THIS_WEEK|DASHBOARD_TIME_RANGE_THIS_MONTH|DASHBOARD_TIME_RANGE_THIS_QUARTER): Required UTC natural dashboard time range.
-- Output: list path `points`; columns `time`, `totalTokens`
+  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: `DASHBOARD_TIME_RANGE_UNSPECIFIED` | `DASHBOARD_TIME_RANGE_TODAY` | `DASHBOARD_TIME_RANGE_THIS_WEEK` | `DASHBOARD_TIME_RANGE_THIS_MONTH` | `DASHBOARD_TIME_RANGE_THIS_QUARTER`): Required UTC natural dashboard time range.
 
 ### `dce business-cockpit businessvalueservice get-rated-capacity`
 
@@ -464,7 +450,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: DASHBOARD_TIME_RANGE_UNSPECIFIED|DASHBOARD_TIME_RANGE_TODAY|DASHBOARD_TIME_RANGE_THIS_WEEK|DASHBOARD_TIME_RANGE_THIS_MONTH|DASHBOARD_TIME_RANGE_THIS_QUARTER): Required UTC natural dashboard period for capacity calculation.
+  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: `DASHBOARD_TIME_RANGE_UNSPECIFIED` | `DASHBOARD_TIME_RANGE_TODAY` | `DASHBOARD_TIME_RANGE_THIS_WEEK` | `DASHBOARD_TIME_RANGE_THIS_MONTH` | `DASHBOARD_TIME_RANGE_THIS_QUARTER`): Required UTC natural dashboard period for capacity calculation.
 
 ### `dce business-cockpit businessvalueservice get-revenue-margin-trend-forecast`
 
@@ -473,7 +459,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `points`; columns `cost`, `date`, `grossProfit`, `revenue`
 
 ### `dce business-cockpit businessvalueservice get-risk-suggestions`
 
@@ -538,8 +523,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: DASHBOARD_TIME_RANGE_UNSPECIFIED|DASHBOARD_TIME_RANGE_TODAY|DASHBOARD_TIME_RANGE_THIS_WEEK|DASHBOARD_TIME_RANGE_THIS_MONTH|DASHBOARD_TIME_RANGE_THIS_QUARTER): Required UTC natural dashboard period for cost attribution.
-- Output: list path `moduleItems`; columns `costSavings`, `moduleName`, `sharePercent`
+  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: `DASHBOARD_TIME_RANGE_UNSPECIFIED` | `DASHBOARD_TIME_RANGE_TODAY` | `DASHBOARD_TIME_RANGE_THIS_WEEK` | `DASHBOARD_TIME_RANGE_THIS_MONTH` | `DASHBOARD_TIME_RANGE_THIS_QUARTER`): Required UTC natural dashboard period for cost attribution.
 
 ## ComputePowerCollaborationService
 
@@ -622,7 +606,6 @@
   - `--query.cluster` (query): Optional cluster filter; when empty, all clusters are aggregated.
   - `--query.range` (query): Optional time range token: 24h, 7d or 1m. Defaults to 24h.
   - `--query.timezone` (query): Optional IANA timezone (e.g. "Asia/Shanghai") for rendering x-axis
-- Output: list path `params`; columns `key`, `value`
 
 ### `dce business-cockpit computepowercollaborationservice get-green-suggestions`
 
@@ -682,7 +665,6 @@
   - `--query.cluster` (query): Optional cluster filter; when empty, all clusters are aggregated.
   - `--query.range` (query): Optional time range token: 24h, 7d or 1m. Defaults to 24h.
   - `--query.timezone` (query): Optional IANA timezone (e.g. "Asia/Shanghai") for rendering x-axis
-- Output: list path `greenRules`; columns `band`, `impactCode`, `strategyCode`, `targetCode`
 
 ### `dce business-cockpit computepowercollaborationservice get-suggestions`
 
@@ -717,9 +699,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--range` (query, required, default `BALANCE_VOUCHER_OVERVIEW_RANGE_UNSPECIFIED`, one of: BALANCE_VOUCHER_OVERVIEW_RANGE_UNSPECIFIED|BALANCE_VOUCHER_OVERVIEW_RANGE_LAST_30_DAYS|BALANCE_VOUCHER_OVERVIEW_RANGE_LAST_12_MONTHS): range
+  - `--range` (query, required, default `BALANCE_VOUCHER_OVERVIEW_RANGE_UNSPECIFIED`, one of: `BALANCE_VOUCHER_OVERVIEW_RANGE_UNSPECIFIED` | `BALANCE_VOUCHER_OVERVIEW_RANGE_LAST_30_DAYS` | `BALANCE_VOUCHER_OVERVIEW_RANGE_LAST_12_MONTHS`): range
   - `--time-zone` (query, required): timeZone
-- Output: list path `points`; columns `balanceAvailable`, `balanceTotalMicros`, `bucketStart`, `rechargeAmountMicros`, `rechargeAvailable`, `voucherEffectiveAmountMicros`
 
 ### `dce business-cockpit expenseservice get-platform-revenue-analytics`
 
@@ -728,9 +709,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--range` (query, required, default `PLATFORM_REVENUE_RANGE_UNSPECIFIED`, one of: PLATFORM_REVENUE_RANGE_UNSPECIFIED|PLATFORM_REVENUE_RANGE_LAST_30_DAYS|PLATFORM_REVENUE_RANGE_CURRENT_YEAR): range
+  - `--range` (query, required, default `PLATFORM_REVENUE_RANGE_UNSPECIFIED`, one of: `PLATFORM_REVENUE_RANGE_UNSPECIFIED` | `PLATFORM_REVENUE_RANGE_LAST_30_DAYS` | `PLATFORM_REVENUE_RANGE_CURRENT_YEAR`): range
   - `--time-zone` (query, required): IANA time-zone name used to derive local day and month boundaries.
-- Output: list path `points`; columns `bucketStart`, `rechargeAmountMicros`, `voucherConsumptionAmountMicros`
 
 ## FinopsPanelService
 
@@ -741,8 +721,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 - Output: list path `rows`; columns `type`, `allocCost`, `object`, `revenue`, `roi`, `tokenUsage`
 
 ### `dce business-cockpit finopspanelservice get-asset-return-matrix`
@@ -752,8 +732,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 - Output: list path `points`; columns `bookValue`, `machine`, `profitValue`, `status`, `utilization`
 
 ### `dce business-cockpit finopspanelservice get-budget-forecast`
@@ -763,9 +743,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
-- Output: list path `categories`
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 
 ### `dce business-cockpit finopspanelservice get-budget-remaining`
 
@@ -774,8 +753,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 
 ### `dce business-cockpit finopspanelservice get-cost-structure-breakdown`
 
@@ -784,8 +763,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 - Output: list path `items`; columns `name`, `displayValue`, `rank`, `value`
 
 ### `dce business-cockpit finopspanelservice get-expansion-impact`
@@ -795,8 +774,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 - Output: list path `rows`; columns `action`, `addedCost`, `existingQuantity`, `expectedRevenue`, `hasMonthlyBudgetImpact`, `hasProfitImpact`
 
 ### `dce business-cockpit finopspanelservice get-finops-suggestions`
@@ -806,8 +785,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 - Output: list path `items`; columns `type`, `content`
 
 ### `dce business-cockpit finopspanelservice get-machine-asset-ranking`
@@ -817,8 +796,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 - Output: list path `rows`; columns `bookValue`, `config`, `depreciation`, `machine`, `monthToken`, `payback`
 
 ### `dce business-cockpit finopspanelservice get-monthly-profit`
@@ -828,8 +807,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 
 ### `dce business-cockpit finopspanelservice get-overview`
 
@@ -838,8 +817,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 
 ### `dce business-cockpit finopspanelservice get-revenue-cost-trend`
 
@@ -848,9 +827,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
-- Output: list path `categories`
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 
 ### `dce business-cockpit finopspanelservice get-unit-token-cost`
 
@@ -859,8 +837,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: FINANCIAL_PERIOD_THIS_MONTH|FINANCIAL_PERIOD_LAST_MONTH|FINANCIAL_PERIOD_THIS_QUARTER|FINANCIAL_PERIOD_THIS_YEAR): financialPeriod
-  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: ACCOUNTING_SCOPE_MERGED|ACCOUNTING_SCOPE_EXTERNAL_REVENUE|ACCOUNTING_SCOPE_INTERNAL_ALLOCATION): accountingScope
+  - `--financial-period` (query, default `FINANCIAL_PERIOD_THIS_MONTH`, one of: `FINANCIAL_PERIOD_THIS_MONTH` | `FINANCIAL_PERIOD_LAST_MONTH` | `FINANCIAL_PERIOD_THIS_QUARTER` | `FINANCIAL_PERIOD_THIS_YEAR`): financialPeriod
+  - `--accounting-scope` (query, default `ACCOUNTING_SCOPE_MERGED`, one of: `ACCOUNTING_SCOPE_MERGED` | `ACCOUNTING_SCOPE_EXTERNAL_REVENUE` | `ACCOUNTING_SCOPE_INTERNAL_ALLOCATION`): accountingScope
 
 ## ModelMetricsService
 
@@ -871,7 +849,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: DASHBOARD_TIME_RANGE_UNSPECIFIED|DASHBOARD_TIME_RANGE_TODAY|DASHBOARD_TIME_RANGE_THIS_WEEK|DASHBOARD_TIME_RANGE_THIS_MONTH|DASHBOARD_TIME_RANGE_THIS_QUARTER): Required UTC natural dashboard period.
+  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: `DASHBOARD_TIME_RANGE_UNSPECIFIED` | `DASHBOARD_TIME_RANGE_TODAY` | `DASHBOARD_TIME_RANGE_THIS_WEEK` | `DASHBOARD_TIME_RANGE_THIS_MONTH` | `DASHBOARD_TIME_RANGE_THIS_QUARTER`): Required UTC natural dashboard period.
 
 ## PlatformConfigService
 
@@ -893,7 +871,6 @@
 - Body: none
 - Flags:
   - `--cluster` (query): cluster
-- Output: list path `groupStates`; columns `key`, `message`, `status`
 
 ### `dce business-cockpit productionoperationsservice get-realtime-tab`
 
@@ -904,7 +881,6 @@
 - Flags:
   - `--time-window` (query): timeWindow
   - `--cluster` (query): cluster
-- Output: list path `groupStates`; columns `key`, `message`, `status`
 
 ## ResourceCostService
 
@@ -916,7 +892,7 @@
 - Body: none
 - Flags:
   - `--cluster` (query): Optional cluster name filter. Empty means all clusters.
-  - `--time-range` (query, default `THIS_MONTH`, one of: THIS_MONTH|THIS_WEEK|LAST_MONTH|LAST_7_DAYS|LAST_30_DAYS): Time range for token/revenue queries. Default is THIS_MONTH.
+  - `--time-range` (query, default `THIS_MONTH`, one of: `THIS_MONTH` | `THIS_WEEK` | `LAST_MONTH` | `LAST_7_DAYS` | `LAST_30_DAYS`): Time range for token/revenue queries. Default is THIS_MONTH.
 
 ### `dce business-cockpit resourcecostservice get-cost-optimization`
 
@@ -935,7 +911,7 @@
 - Body: none
 - Flags:
   - `--cluster` (query): Optional cluster name filter. Empty means all clusters.
-  - `--time-range` (query, default `THIS_MONTH`, one of: THIS_MONTH|THIS_WEEK|LAST_MONTH|LAST_7_DAYS|LAST_30_DAYS): Time range for token/revenue queries. Default is THIS_MONTH.
+  - `--time-range` (query, default `THIS_MONTH`, one of: `THIS_MONTH` | `THIS_WEEK` | `LAST_MONTH` | `LAST_7_DAYS` | `LAST_30_DAYS`): Time range for token/revenue queries. Default is THIS_MONTH.
 - Output: list path `items`; columns `type`, `content`
 
 ### `dce business-cockpit resourcecostservice get-gpu-efficiency`
@@ -946,7 +922,7 @@
 - Body: none
 - Flags:
   - `--cluster` (query): Optional cluster name filter. Empty means all clusters.
-  - `--time-range` (query, default `THIS_MONTH`, one of: THIS_MONTH|THIS_WEEK|LAST_MONTH|LAST_7_DAYS|LAST_30_DAYS): Time range for token/revenue queries. Default is THIS_MONTH.
+  - `--time-range` (query, default `THIS_MONTH`, one of: `THIS_MONTH` | `THIS_WEEK` | `LAST_MONTH` | `LAST_7_DAYS` | `LAST_30_DAYS`): Time range for token/revenue queries. Default is THIS_MONTH.
 - Output: list path `rows`; columns `count`, `dailyCost`, `dailyOutput`, `dailyProfit`, `gpuModel`, `memUtilization`
 
 ### `dce business-cockpit resourcecostservice get-model-cost-rank`
@@ -957,7 +933,7 @@
 - Body: none
 - Flags:
   - `--cluster` (query): Optional cluster name filter. Empty means all clusters.
-  - `--time-range` (query, default `THIS_MONTH`, one of: THIS_MONTH|THIS_WEEK|LAST_MONTH|LAST_7_DAYS|LAST_30_DAYS): Time range for token/revenue queries. Default is THIS_MONTH.
+  - `--time-range` (query, default `THIS_MONTH`, one of: `THIS_MONTH` | `THIS_WEEK` | `LAST_MONTH` | `LAST_7_DAYS` | `LAST_30_DAYS`): Time range for token/revenue queries. Default is THIS_MONTH.
 - Output: list path `items`; columns `name`, `costPerMToken`, `deployType`, `rank`
 
 ### `dce business-cockpit resourcecostservice list-cost-clusters`
@@ -1076,7 +1052,7 @@
   - `--level` (query): level
   - `--page` (query, int32): page number (default 1)
   - `--page-size` (query, int32): items per page (default 10, max 100)
-- Output: list path `items`; columns `level`, `status`, `text`, `time`; pagination `offset`
+- Output: list path `items`; columns `level`, `status`, `text`, `time`; pagination `page`
 
 ## SinglePageService
 
@@ -1096,7 +1072,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `nodes`; columns `name`, `color`, `latitude`, `longitude`, `percentage`, `primary`
 
 ### `dce business-cockpit singlepageservice get-gpu-resource-status`
 
@@ -1105,7 +1080,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `deviceStates`
 
 ### `dce business-cockpit singlepageservice get-popular-model-contribution`
 
@@ -1117,7 +1091,7 @@
   - `--time-window` (query): timeWindow
   - `--cluster` (query): cluster
   - `--limit` (query, int32): limit
-- Output: list path `items`; columns `modelName`, `rank`, `requestBarPercent`, `requestCount`, `requestDisplayValue`, `requestRate`; pagination `cursor`
+- Output: list path `items`; columns `modelName`, `rank`, `requestBarPercent`, `requestCount`, `requestDisplayValue`, `requestRate`
 
 ### `dce business-cockpit singlepageservice get-realtime-request-rate`
 
@@ -1161,7 +1135,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `actualPoints`; columns `date`, `gpuUtilizationAvailable`, `gpuUtilizationPct`, `inputTokens`, `inputTokensAvailable`, `outputTokens`
 
 ## UserMetricsService
 
@@ -1172,8 +1145,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--range` (query, required, default `NEW_USER_TREND_RANGE_UNSPECIFIED`, one of: NEW_USER_TREND_RANGE_UNSPECIFIED|NEW_USER_TREND_RANGE_LAST_30_DAYS|NEW_USER_TREND_RANGE_LAST_1_YEAR): range
-- Output: list path `points`; columns `bucketStart`, `newUsersCount`
+  - `--range` (query, required, default `NEW_USER_TREND_RANGE_UNSPECIFIED`, one of: `NEW_USER_TREND_RANGE_UNSPECIFIED` | `NEW_USER_TREND_RANGE_LAST_30_DAYS` | `NEW_USER_TREND_RANGE_LAST_1_YEAR`): range
 
 ### `dce business-cockpit usermetricsservice get-registered-user-metrics`
 
@@ -1182,4 +1154,4 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: DASHBOARD_TIME_RANGE_UNSPECIFIED|DASHBOARD_TIME_RANGE_TODAY|DASHBOARD_TIME_RANGE_THIS_WEEK|DASHBOARD_TIME_RANGE_THIS_MONTH|DASHBOARD_TIME_RANGE_THIS_QUARTER): Required UTC natural dashboard period.
+  - `--time-range` (query, required, default `DASHBOARD_TIME_RANGE_UNSPECIFIED`, one of: `DASHBOARD_TIME_RANGE_UNSPECIFIED` | `DASHBOARD_TIME_RANGE_TODAY` | `DASHBOARD_TIME_RANGE_THIS_WEEK` | `DASHBOARD_TIME_RANGE_THIS_MONTH` | `DASHBOARD_TIME_RANGE_THIS_QUARTER`): Required UTC natural dashboard period.

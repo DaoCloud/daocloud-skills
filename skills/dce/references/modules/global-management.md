@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/ghippo/v0.49.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## About
 
@@ -37,7 +39,7 @@
 - Flags:
   - `--page` (query, default `1`, int32): page: 当前页码，默认值为1
   - `--page-size` (query, default `20`, int32): 每页数量,默认为 10
-- Output: list path `items`; columns `name`, `license`; pagination `offset`
+- Output: list path `items`; columns `name`, `license`; pagination `page`
 
 ## Account
 
@@ -232,11 +234,10 @@
   - `--source-name` (query): sourceName
   - `--cluster-name` (query): clusterName
   - `--gproduct` (query): gproduct
-  - `--status` (query, default `all`, one of: all|succeeded|failed): status
-  - `--search-type` (query, default `fuzzy`, one of: fuzzy|exact): searchType
+  - `--status` (query, default `all`, one of: `all` | `succeeded` | `failed`): status
+  - `--search-type` (query, default `fuzzy`, one of: `fuzzy` | `exact`): searchType
   - `--search-user` (query): searchUser
-  - `--export-type` (query, default `Csv`, one of: Csv|Excel): exportType
-- Output: list path `extensions`; columns `@type`
+  - `--export-type` (query, default `Csv`, one of: `Csv` | `Excel`): exportType
 
 ### `dce global-management audit export-kube-audits`
 
@@ -251,11 +252,10 @@
   - `--source-type` (query): sourceType
   - `--source-name` (query): sourceName
   - `--cluster-name` (query): clusterName
-  - `--status` (query, default `all`, one of: all|succeeded|failed): status
-  - `--search-type` (query, default `fuzzy`, one of: fuzzy|exact): searchType
+  - `--status` (query, default `all`, one of: `all` | `succeeded` | `failed`): status
+  - `--search-type` (query, default `fuzzy`, one of: `fuzzy` | `exact`): searchType
   - `--search-user` (query): searchUser
-  - `--export-type` (query, default `Csv`, one of: Csv|Excel): exportType
-- Output: list path `extensions`; columns `@type`
+  - `--export-type` (query, default `Csv`, one of: `Csv` | `Excel`): exportType
 
 ### `dce global-management audit external-audit`
 
@@ -264,7 +264,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--external-type` (query, default `loginFailed`, one of: loginFailed|forgetPassword|resetPassword): externalType
+  - `--external-type` (query, default `loginFailed`, one of: `loginFailed` | `forgetPassword` | `resetPassword`): externalType
   - `--resource-name` (query): resourceName
   - `--code` (query, int32): code
 
@@ -314,7 +314,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--module` (query, default `audit`, one of: audit|kube_audit): module
+  - `--module` (query, default `audit`, one of: `audit` | `kube_audit`): module
 
 ### `dce global-management audit get-kube-audit-detail`
 
@@ -344,15 +344,15 @@
   - `--source-type` (query): sourceType
   - `--source-name` (query): sourceName
   - `--cluster-name` (query): clusterName
-  - `--status` (query, default `all`, one of: all|succeeded|failed): status
-  - `--search-type` (query, default `fuzzy`, one of: fuzzy|exact): searchType
+  - `--status` (query, default `all`, one of: `all` | `succeeded` | `failed`): status
+  - `--search-type` (query, default `fuzzy`, one of: `fuzzy` | `exact`): searchType
   - `--search-user` (query): searchUser
   - `--gproduct` (query): gproduct
   - `--start` (query): start
   - `--end` (query): end
   - `--page` (query, default `1`, int32): 搜索偏移量
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `id`, `auditName`, `client`, `clusterName`, `createdAt`, `gproduct`; pagination `offset`
+- Output: list path `items`; columns `id`, `auditName`, `client`, `clusterName`, `createdAt`, `gproduct`; pagination `page`
 - Example: `dce global-management audit list-audits --page-size 100 -o json`
 
 ### `dce global-management audit list-csp-audits`
@@ -371,7 +371,7 @@
   - `--verb` (query): verb
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `createdAt`, `gproduct`, `ip`, `operator`, `resourceName`, `resourceType`; pagination `offset`
+- Output: list path `items`; columns `createdAt`, `gproduct`, `ip`, `operator`, `resourceName`, `resourceType`; pagination `page`
 
 ### `dce global-management audit list-kube-audits`
 
@@ -384,14 +384,14 @@
   - `--source-type` (query): sourceType
   - `--source-name` (query): sourceName
   - `--cluster-name` (query): clusterName
-  - `--status` (query, default `all`, one of: all|succeeded|failed): status
-  - `--search-type` (query, default `fuzzy`, one of: fuzzy|exact): searchType
+  - `--status` (query, default `all`, one of: `all` | `succeeded` | `failed`): status
+  - `--search-type` (query, default `fuzzy`, one of: `fuzzy` | `exact`): searchType
   - `--search-user` (query): searchUser
   - `--start` (query): start
   - `--end` (query): end
   - `--page` (query, default `1`, int32): 搜索偏移量
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `id`, `auditName`, `client`, `clusterName`, `createdAt`, `ip`; pagination `offset`
+- Output: list path `items`; columns `id`, `auditName`, `client`, `clusterName`, `createdAt`, `ip`; pagination `page`
 
 ### `dce global-management audit set-auto-clear-audit-setting`
 
@@ -512,7 +512,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `expireSoonLicenses`; columns `name`, `id`, `expiredAt`, `level`, `module`, `status`
 
 ### `dce global-management gproductlicenses get-g-product-licenses-yaml`
 
@@ -529,7 +528,6 @@
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `licenses`; columns `name`, `id`, `expiredAt`, `level`, `module`, `status`
 
 ## Group
 
@@ -597,7 +595,7 @@ dce global-management group create-group \
   - `--search` (query): 搜索关键字
   - `--page` (query, default `1`, int32): 搜索偏移量
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `name`, `id`, `createdAt`, `description`, `email`, `firstname`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `createdAt`, `description`, `email`, `firstname`; pagination `page`
 
 ### `dce global-management group list-group-roles`
 
@@ -612,7 +610,7 @@ dce global-management group create-group \
   - `--page-size` (query, default `20`, int32): 分页大小
   - `--type` (query): role type
   - `--authorized` (query): 是否授权
-- Output: list path `items`; columns `name`, `type`, `authorized`, `createdAt`, `description`, `updatedAt`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `authorized`, `createdAt`, `description`, `updatedAt`; pagination `page`
 
 ### `dce global-management group list-group-subjects`
 
@@ -625,7 +623,7 @@ dce global-management group create-group \
   - `--search` (query): search
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `type`, `id`, `roleId`, `roleName`, `subjectName`; pagination `offset`
+- Output: list path `items`; columns `type`, `id`, `roleId`, `roleName`, `subjectName`; pagination `page`
 
 ### `dce global-management group list-groups`
 
@@ -637,7 +635,7 @@ dce global-management group create-group \
   - `--search` (query): 搜索关键字
   - `--page` (query, default `1`, int32): 搜索偏移量
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `name`, `id`, `canAuthorize`, `createdAt`, `description`, `userCount`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `canAuthorize`, `createdAt`, `description`, `userCount`; pagination `page`
 
 ### `dce global-management group update-group`
 
@@ -1028,10 +1026,10 @@ dce global-management group update-group --id <id> \
 - Flags:
   - `--unread-count` (query): 是否只返回统计未读数量
   - `--search` (query): 搜索关键字
-  - `--read` (query, default `all`, one of: all|read|unread): 是否只返回已读或未读，传"read"或"unread"来区分，不传返回已读和未读的消息
+  - `--read` (query, default `all`, one of: `all` | `read` | `unread`): 是否只返回已读或未读，传"read"或"unread"来区分，不传返回已读和未读的消息
   - `--page` (query, default `1`, int32): 搜索偏移量
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `type`, `id`, `createdAt`, `message`, `read`, `subject`; pagination `offset`
+- Output: list path `items`; columns `type`, `id`, `createdAt`, `message`, `read`, `subject`; pagination `page`
 
 ### `dce global-management message set-read-messages`
 
@@ -1092,7 +1090,6 @@ dce global-management group update-group --id <id> \
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `idTokenSigningAlgValuesSupported`
 
 ## Oauth2
 
@@ -1111,7 +1108,7 @@ dce global-management group update-group --id <id> \
 - Auth: required
 - Body: none
 - Flags:
-  - `--provider-type` (query, default `wechatwork`, one of: wechatwork): providerType
+  - `--provider-type` (query, default `wechatwork`, one of: `wechatwork`): providerType
 
 ### `dce global-management oauth2 get-oauth2`
 
@@ -1165,7 +1162,6 @@ dce global-management group update-group --id <id> \
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `categories`; columns `name`, `displayMode`
 
 ## Publish
 
@@ -1238,7 +1234,6 @@ echo '{
 - Body: none
 - Flags:
   - `--name` (path, required): name
-- Output: list path `gproductPerms`
 
 ### `dce global-management role get-role-member-count`
 
@@ -1268,7 +1263,7 @@ echo '{
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--search` (query): search
-- Output: list path `items`; columns `name`, `authScope`, `description`; pagination `offset`
+- Output: list path `items`; columns `name`, `authScope`, `description`; pagination `page`
 
 ### `dce global-management role list-members-by-platform-role`
 
@@ -1281,7 +1276,7 @@ echo '{
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--search` (query): search
-- Output: list path `items`; columns `name`, `type`, `id`, `firstname`, `lastname`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `id`, `firstname`, `lastname`; pagination `page`
 
 ### `dce global-management role list-members-folders-by-folder-role`
 
@@ -1294,7 +1289,7 @@ echo '{
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--search` (query): search
-- Output: list path `items`; columns `firstname`, `folderAlias`, `folderId`, `lastname`, `memberId`, `memberName`; pagination `offset`
+- Output: list path `items`; columns `firstname`, `folderAlias`, `folderId`, `lastname`, `memberId`, `memberName`; pagination `page`
 
 ### `dce global-management role list-members-workspaces-by-workspace-role`
 
@@ -1307,7 +1302,7 @@ echo '{
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--search` (query): search
-- Output: list path `items`; columns `firstname`, `lastname`, `memberId`, `memberName`, `memberType`, `workspaceAlias`; pagination `offset`
+- Output: list path `items`; columns `firstname`, `lastname`, `memberId`, `memberName`, `memberType`, `workspaceAlias`; pagination `page`
 
 ### `dce global-management role list-roles`
 
@@ -1319,9 +1314,9 @@ echo '{
   - `--search` (query): 搜索关键字
   - `--page-size` (query, default `20`, int32): 每页条数
   - `--page` (query, default `1`, int32): 当前页
-  - `--role-type` (query, default `query_all_role_type`, one of: query_all_role_type|query_system|query_custom): roleType
-  - `--scope` (query, default `query_all_auth_scope`, one of: query_all_auth_scope|query_platform|query_folder|query_workspace): scope
-- Output: list path `items`; columns `name`, `type`, `createdAt`, `description`, `scope`, `updatedAt`; pagination `offset`
+  - `--role-type` (query, default `query_all_role_type`, one of: `query_all_role_type` | `query_system` | `query_custom`): roleType
+  - `--scope` (query, default `query_all_auth_scope`, one of: `query_all_auth_scope` | `query_platform` | `query_folder` | `query_workspace`): scope
+- Output: list path `items`; columns `name`, `type`, `createdAt`, `description`, `scope`, `updatedAt`; pagination `page`
 
 ### `dce global-management role list-workspace-role-names`
 
@@ -1333,7 +1328,7 @@ echo '{
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--search` (query): search
-- Output: list path `items`; columns `name`, `authScope`, `description`; pagination `offset`
+- Output: list path `items`; columns `name`, `authScope`, `description`; pagination `page`
 
 ### `dce global-management role update-role`
 
@@ -1575,7 +1570,6 @@ echo '{
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `extensions`; columns `@type`
 
 ### `dce global-management theme get-theme-config`
 
@@ -1592,7 +1586,6 @@ echo '{
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `extensions`; columns `@type`
 
 ### `dce global-management theme reset-footer-theme-config`
 
@@ -1787,7 +1780,7 @@ dce global-management users create-user-access-token --id <id> \
   - `--search` (query): 搜索关键字
   - `--page` (query, default `1`, int32): 搜索偏移量
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `name`, `id`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`; pagination `page`
 
 ### `dce global-management users list-user-roles`
 
@@ -1802,7 +1795,7 @@ dce global-management users create-user-access-token --id <id> \
   - `--page-size` (query, default `20`, int32): 分页大小
   - `--type` (query): role type
   - `--authorized` (query): 是否授权
-- Output: list path `items`; columns `name`, `type`, `authorized`, `createdAt`, `description`, `updatedAt`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `authorized`, `createdAt`, `description`, `updatedAt`; pagination `page`
 
 ### `dce global-management users list-user-subjects`
 
@@ -1815,7 +1808,7 @@ dce global-management users create-user-access-token --id <id> \
   - `--search` (query): search
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `type`, `id`, `roleName`, `subjectName`; pagination `offset`
+- Output: list path `items`; columns `type`, `id`, `roleName`, `subjectName`; pagination `page`
 
 ### `dce global-management users list-users`
 
@@ -1827,7 +1820,7 @@ dce global-management users create-user-access-token --id <id> \
   - `--search` (query): 搜索关键字
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--page` (query, default `1`, int32): 当前页, 大于等于 0，小于等于 1000
-- Output: list path `items`; columns `name`, `id`, `canAuthorize`, `createdAt`, `description`, `email`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `canAuthorize`, `createdAt`, `description`, `email`; pagination `page`
 - Example:
 
 ```
@@ -1981,7 +1974,7 @@ echo '{"addRoles":[],"removeRoles":["Editor"]}' | \
   - `--object-name` (query): objectName
   - `--page-size` (query, default `20`, int32): pageSize
   - `--page` (query, default `1`, int32): page
-- Output: list path `items`; columns `body`, `eventName`, `gproduct`, `headers`, `method`, `objectName`; pagination `offset`
+- Output: list path `items`; columns `body`, `eventName`, `gproduct`, `headers`, `method`, `objectName`; pagination `page`
 
 ### `dce global-management webhook list-webhook-endpoints`
 
@@ -1996,7 +1989,7 @@ echo '{"addRoles":[],"removeRoles":["Editor"]}' | \
   - `--enabled` (query): enabled
   - `--page-size` (query, default `20`, int32): pageSize
   - `--page` (query, default `1`, int32): page
-- Output: list path `items`; columns `name`, `id`, `createdAt`, `domain`, `enabled`, `endpoint`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `createdAt`, `domain`, `enabled`, `endpoint`; pagination `page`
 
 ### `dce global-management webhook list-webhook-records-by-client-id`
 
@@ -2007,10 +2000,10 @@ echo '{"addRoles":[],"removeRoles":["Editor"]}' | \
 - Flags:
   - `--client-id` (query): clientId
   - `--search` (query): search
-  - `--status` (query, default `all`, one of: all|successful|failed): status
+  - `--status` (query, default `all`, one of: `all` | `successful` | `failed`): status
   - `--page-size` (query, default `20`, int32): pageSize
   - `--page` (query, default `1`, int32): page
-- Output: list path `items`; columns `id`, `action`, `clientId`, `errMessage`, `eventData`, `eventTime`; pagination `offset`
+- Output: list path `items`; columns `id`, `action`, `clientId`, `errMessage`, `eventData`, `eventTime`; pagination `page`
 
 ### `dce global-management webhook list-webhooks-by-client-id`
 
@@ -2023,7 +2016,7 @@ echo '{"addRoles":[],"removeRoles":["Editor"]}' | \
   - `--page-size` (query, default `20`, int32): pageSize
   - `--page` (query, default `1`, int32): page
   - `--client-id` (query): clientId
-- Output: list path `items`; columns `name`, `id`, `action`, `clientId`, `createdAt`, `headers`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `action`, `clientId`, `createdAt`, `headers`; pagination `page`
 
 ### `dce global-management webhook update-webhook`
 
@@ -2168,7 +2161,7 @@ dce global-management workspace create-workspace \
   - `--search` (query): 搜索关键字
   - `--page` (query, default `1`, int32): 搜索偏移量
   - `--page-size` (query, default `20`, int32): 分页大小
-- Output: list path `items`; columns `name`, `id`, `authorized`, `canAuthorize`, `createdAt`, `description`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `authorized`, `canAuthorize`, `createdAt`, `description`; pagination `page`
 
 ### `dce global-management workspace folder-list-permissions`
 
@@ -2191,7 +2184,7 @@ dce global-management workspace create-workspace \
   - `--search` (query): 搜索关键字
   - `--page-size` (query, default `20`, int32): 每页条数
   - `--page` (query, default `1`, int32): 当前页
-- Output: list path `items`; columns `name`, `id`, `authorized`, `canAuthorize`, `description`, `email`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `authorized`, `canAuthorize`, `description`, `email`; pagination `page`
 
 ### `dce global-management workspace get-folder`
 
@@ -2236,7 +2229,7 @@ dce global-management workspace create-workspace \
   - `--resource-name` (query): resourceName
   - `--resource-type` (query): resourceType
   - `--resource-scope` (query): resourceScope
-- Output: list path `items`; columns `bound`, `clusterStatus`, `gproduct`, `resourceName`, `resourceScope`, `resourceType`; pagination `offset`
+- Output: list path `items`; columns `bound`, `clusterStatus`, `gproduct`, `resourceName`, `resourceScope`, `resourceType`; pagination `page`
 
 ### `dce global-management workspace list-available-shared-resources-by-workspace`
 
@@ -2250,7 +2243,7 @@ dce global-management workspace create-workspace \
   - `--page-size` (query, default `20`, int32): pageSize
   - `--resource-name` (query): resourceName
   - `--resource-type` (query): resourceType
-- Output: list path `items`; columns `bound`, `clusterStatus`, `gproduct`, `resourceName`, `resourceScope`, `resourceType`; pagination `offset`
+- Output: list path `items`; columns `bound`, `clusterStatus`, `gproduct`, `resourceName`, `resourceScope`, `resourceType`; pagination `page`
 
 ### `dce global-management workspace list-exclusive-resource-types`
 
@@ -2273,7 +2266,7 @@ dce global-management workspace create-workspace \
   - `--page-size` (query, default `20`, int32): pageSize
   - `--resource-name` (query): resourceName
   - `--resource-type` (query): resourceType
-- Output: list path `items`; columns `clusterStatus`, `gproduct`, `module`, `resourceName`, `resourceScope`, `resourceType`; pagination `offset`
+- Output: list path `items`; columns `clusterStatus`, `gproduct`, `module`, `resourceName`, `resourceScope`, `resourceType`; pagination `page`
 
 ### `dce global-management workspace list-folder-tree`
 
@@ -2292,7 +2285,7 @@ dce global-management workspace create-workspace \
 - Flags:
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `name`, `id`, `alias`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `alias`; pagination `page`
 
 ### `dce global-management workspace list-members-roles-by-folder`
 
@@ -2307,7 +2300,7 @@ dce global-management workspace create-workspace \
   - `--member-name` (query): memberName
   - `--member-type` (query): memberType
   - `--role-name` (query): roleName
-- Output: list path `items`; columns `firstname`, `folderId`, `lastname`, `memberId`, `memberName`, `memberType`; pagination `offset`
+- Output: list path `items`; columns `firstname`, `folderId`, `lastname`, `memberId`, `memberName`, `memberType`; pagination `page`
 
 ### `dce global-management workspace list-members-roles-by-workspace`
 
@@ -2320,7 +2313,7 @@ dce global-management workspace create-workspace \
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--member-name` (query): memberName
-- Output: list path `items`; columns `firstname`, `lastname`, `memberId`, `memberName`, `memberType`, `roleName`; pagination `offset`
+- Output: list path `items`; columns `firstname`, `lastname`, `memberId`, `memberName`, `memberType`, `roleName`; pagination `page`
 
 ### `dce global-management workspace list-resource-quota-types`
 
@@ -2351,7 +2344,7 @@ dce global-management workspace create-workspace \
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--resource-name` (query): resourceName
-- Output: list path `items`; columns `clusterStatus`, `gproduct`, `module`, `resourceName`, `resourceScope`, `resourceType`; pagination `offset`
+- Output: list path `items`; columns `clusterStatus`, `gproduct`, `module`, `resourceName`, `resourceScope`, `resourceType`; pagination `page`
 
 ### `dce global-management workspace list-workspace-share-resource-quota-types`
 
@@ -2373,7 +2366,7 @@ dce global-management workspace create-workspace \
 - Flags:
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `name`, `id`, `alias`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `alias`; pagination `page`
 - Example:
 
 ```
@@ -2401,7 +2394,7 @@ dce global-management workspace list-workspaces -o json
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
   - `--folder` (query): folder
-- Output: list path `items`; columns `folderAlias`, `folderId`, `parentAlias`, `parentId`; pagination `offset`
+- Output: list path `items`; columns `folderAlias`, `folderId`, `parentAlias`, `parentId`; pagination `page`
 
 ### `dce global-management workspace reauthorize`
 

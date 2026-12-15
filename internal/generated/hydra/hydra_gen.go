@@ -3,12 +3,11 @@
 package hydra
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/lathe-cli/lathe/pkg/runtime"
+	"github.com/spf13/cobra"
 )
 
-const generatedSchemaVersion = 17
+const generatedSchemaVersion = 27
 
 func Mount(root *cobra.Command) error {
 	if err := runtime.AssertSchema(generatedSchemaVersion); err != nil {
@@ -25,93 +24,283 @@ func MountFlat(root *cobra.Command) error {
 }
 
 var Specs = []runtime.CommandSpec{
-	{
+	runtime.CommandSpec{
 		Group:       "AIGuardrailsService",
 		Use:         "export-ai-audit-log",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AIGuardrailsService_ExportAIAuditLog",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/ai-guardrails-logs/export",
-		Params: []runtime.ParamSpec{
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "operation", Flag: "operation", In: "query", GoType: "string", Help: "operation (query, one of: PLUGIN_ACTION_UNSPECIFIED|PLUGIN_ACTION_BLOCK|PLUGIN_ACTION_LOG|PLUGIN_ACTION_REPLACE_RANDOM|PLUGIN_ACTION_REPLACE_MASK)", Required: false, Default: "PLUGIN_ACTION_UNSPECIFIED", Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"}},
-			{Name: "pluginId", Flag: "plugin-id", In: "query", GoType: "string", Help: "pluginId (query, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST)", Required: false, Default: "GUARDRAILS_PLUGIN_UNSPECIFIED", Enum: []string{"GUARDRAILS_PLUGIN_UNSPECIFIED", "GUARDRAILS_PLUGIN_CONTAINS", "GUARDRAILS_PLUGIN_REGEX", "GUARDRAILS_PLUGIN_JSON_SCHEMA", "GUARDRAILS_PLUGIN_JWT", "GUARDRAILS_PLUGIN_MODEL_WHITELIST"}},
-			{Name: "level", Flag: "level", In: "query", GoType: "string", Help: "level (query, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW)", Required: false, Default: "GUARDRAILS_LEVEL_UNSPECIFIED", Enum: []string{"GUARDRAILS_LEVEL_UNSPECIFIED", "GUARDRAILS_LEVEL_HIGH", "GUARDRAILS_LEVEL_MEDIUM", "GUARDRAILS_LEVEL_LOW"}},
-			{Name: "exportType", Flag: "export-type", In: "query", GoType: "string", Help: "exportType (query, one of: EXPORT_TYPE_UNSPECIFIED|EXPORT_TYPE_CSV|EXPORT_TYPE_EXCEL)", Required: false, Default: "EXPORT_TYPE_UNSPECIFIED", Enum: []string{"EXPORT_TYPE_UNSPECIFIED", "EXPORT_TYPE_CSV", "EXPORT_TYPE_EXCEL"}},
-			{Name: "routeName", Flag: "route-name", In: "query", GoType: "string", Help: "routeName (query)", Required: false},
-		},
-		Output: runtime.OutputHints{ListPath: "extensions", DefaultColumns: []string{"@type"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:    "operation",
+			Flag:    "operation",
+			In:      "query",
+			GoType:  "string",
+			Help:    "operation (query, one of: PLUGIN_ACTION_UNSPECIFIED|PLUGIN_ACTION_BLOCK|PLUGIN_ACTION_LOG|PLUGIN_ACTION_REPLACE_RANDOM|PLUGIN_ACTION_REPLACE_MASK)",
+			Default: "PLUGIN_ACTION_UNSPECIFIED",
+			Enum:    []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"},
+		}, runtime.ParamSpec{
+			Name:    "pluginId",
+			Flag:    "plugin-id",
+			In:      "query",
+			GoType:  "string",
+			Help:    "pluginId (query, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST)",
+			Default: "GUARDRAILS_PLUGIN_UNSPECIFIED",
+			Enum:    []string{"GUARDRAILS_PLUGIN_UNSPECIFIED", "GUARDRAILS_PLUGIN_CONTAINS", "GUARDRAILS_PLUGIN_REGEX", "GUARDRAILS_PLUGIN_JSON_SCHEMA", "GUARDRAILS_PLUGIN_JWT", "GUARDRAILS_PLUGIN_MODEL_WHITELIST"},
+		}, runtime.ParamSpec{
+			Name:    "level",
+			Flag:    "level",
+			In:      "query",
+			GoType:  "string",
+			Help:    "level (query, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW)",
+			Default: "GUARDRAILS_LEVEL_UNSPECIFIED",
+			Enum:    []string{"GUARDRAILS_LEVEL_UNSPECIFIED", "GUARDRAILS_LEVEL_HIGH", "GUARDRAILS_LEVEL_MEDIUM", "GUARDRAILS_LEVEL_LOW"},
+		}, runtime.ParamSpec{
+			Name:    "exportType",
+			Flag:    "export-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "exportType (query, one of: EXPORT_TYPE_UNSPECIFIED|EXPORT_TYPE_CSV|EXPORT_TYPE_EXCEL)",
+			Default: "EXPORT_TYPE_UNSPECIFIED",
+			Enum:    []string{"EXPORT_TYPE_UNSPECIFIED", "EXPORT_TYPE_CSV", "EXPORT_TYPE_EXCEL"},
+		}, runtime.ParamSpec{
+			Name:   "routeName",
+			Flag:   "route-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "routeName (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AIGuardrailsService",
 		Use:         "get-ai-guardrails-config",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AIGuardrailsService_GetAIGuardrailsConfig",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/ai-guardrails/{cluster}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AIGuardrailsService",
 		Use:         "list-ai-guardrails-config",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AIGuardrailsService_ListAIGuardrailsConfig",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/ai-guardrails",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"blockStrategy", "cluster", "creationTime", "denyMessage", "updateTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"blockStrategy", "cluster", "creationTime", "denyMessage", "updateTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AIGuardrailsService",
 		Use:         "query-ai-audit-log",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AIGuardrailsService_QueryAIAuditLog",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/ai-guardrails-logs",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "operation", Flag: "operation", In: "query", GoType: "string", Help: "operation (query, one of: PLUGIN_ACTION_UNSPECIFIED|PLUGIN_ACTION_BLOCK|PLUGIN_ACTION_LOG|PLUGIN_ACTION_REPLACE_RANDOM|PLUGIN_ACTION_REPLACE_MASK)", Required: false, Default: "PLUGIN_ACTION_UNSPECIFIED", Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"}},
-			{Name: "pluginId", Flag: "plugin-id", In: "query", GoType: "string", Help: "pluginId (query, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST)", Required: false, Default: "GUARDRAILS_PLUGIN_UNSPECIFIED", Enum: []string{"GUARDRAILS_PLUGIN_UNSPECIFIED", "GUARDRAILS_PLUGIN_CONTAINS", "GUARDRAILS_PLUGIN_REGEX", "GUARDRAILS_PLUGIN_JSON_SCHEMA", "GUARDRAILS_PLUGIN_JWT", "GUARDRAILS_PLUGIN_MODEL_WHITELIST"}},
-			{Name: "level", Flag: "level", In: "query", GoType: "string", Help: "level (query, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW)", Required: false, Default: "GUARDRAILS_LEVEL_UNSPECIFIED", Enum: []string{"GUARDRAILS_LEVEL_UNSPECIFIED", "GUARDRAILS_LEVEL_HIGH", "GUARDRAILS_LEVEL_MEDIUM", "GUARDRAILS_LEVEL_LOW"}},
-			{Name: "routeName", Flag: "route-name", In: "query", GoType: "string", Help: "routeName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:    "operation",
+			Flag:    "operation",
+			In:      "query",
+			GoType:  "string",
+			Help:    "operation (query, one of: PLUGIN_ACTION_UNSPECIFIED|PLUGIN_ACTION_BLOCK|PLUGIN_ACTION_LOG|PLUGIN_ACTION_REPLACE_RANDOM|PLUGIN_ACTION_REPLACE_MASK)",
+			Default: "PLUGIN_ACTION_UNSPECIFIED",
+			Enum:    []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"},
+		}, runtime.ParamSpec{
+			Name:    "pluginId",
+			Flag:    "plugin-id",
+			In:      "query",
+			GoType:  "string",
+			Help:    "pluginId (query, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST)",
+			Default: "GUARDRAILS_PLUGIN_UNSPECIFIED",
+			Enum:    []string{"GUARDRAILS_PLUGIN_UNSPECIFIED", "GUARDRAILS_PLUGIN_CONTAINS", "GUARDRAILS_PLUGIN_REGEX", "GUARDRAILS_PLUGIN_JSON_SCHEMA", "GUARDRAILS_PLUGIN_JWT", "GUARDRAILS_PLUGIN_MODEL_WHITELIST"},
+		}, runtime.ParamSpec{
+			Name:    "level",
+			Flag:    "level",
+			In:      "query",
+			GoType:  "string",
+			Help:    "level (query, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW)",
+			Default: "GUARDRAILS_LEVEL_UNSPECIFIED",
+			Enum:    []string{"GUARDRAILS_LEVEL_UNSPECIFIED", "GUARDRAILS_LEVEL_HIGH", "GUARDRAILS_LEVEL_MEDIUM", "GUARDRAILS_LEVEL_LOW"},
+		}, runtime.ParamSpec{
+			Name:   "routeName",
+			Flag:   "route-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "routeName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"clusterName", "denyMessage", "duration", "functionArgs", "functionName", "level"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"clusterName", "denyMessage", "duration", "functionArgs", "functionName", "level"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AIGuardrailsService",
 		Use:         "query-ai-audit-log-statistics",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AIGuardrailsService_QueryAIAuditLogStatistics",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/ai-guardrails-logs/statistics",
-		Params: []runtime.ParamSpec{
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "Required start time of the statistics range. (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "Optional end time; defaults to the current time when omitted. (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "pluginId", Flag: "plugin-id", In: "query", GoType: "string", Help: "Filter by security policy. (query, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST)", Required: false, Default: "GUARDRAILS_PLUGIN_UNSPECIFIED", Enum: []string{"GUARDRAILS_PLUGIN_UNSPECIFIED", "GUARDRAILS_PLUGIN_CONTAINS", "GUARDRAILS_PLUGIN_REGEX", "GUARDRAILS_PLUGIN_JSON_SCHEMA", "GUARDRAILS_PLUGIN_JWT", "GUARDRAILS_PLUGIN_MODEL_WHITELIST"}},
-			{Name: "level", Flag: "level", In: "query", GoType: "string", Help: "Filter by risk level. (query, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW)", Required: false, Default: "GUARDRAILS_LEVEL_UNSPECIFIED", Enum: []string{"GUARDRAILS_LEVEL_UNSPECIFIED", "GUARDRAILS_LEVEL_HIGH", "GUARDRAILS_LEVEL_MEDIUM", "GUARDRAILS_LEVEL_LOW"}},
-			{Name: "routeName", Flag: "route-name", In: "query", GoType: "string", Help: "Filter by route name. (query)", Required: false},
-		},
-		Output: runtime.OutputHints{ListPath: "routeStatistics", DefaultColumns: []string{"averageProcessingDurationMs", "blockedCount", "logCount", "riskRequestCount", "routeName"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required start time of the statistics range. (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional end time; defaults to the current time when omitted. (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:    "pluginId",
+			Flag:    "plugin-id",
+			In:      "query",
+			GoType:  "string",
+			Help:    "Filter by security policy. (query, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST)",
+			Default: "GUARDRAILS_PLUGIN_UNSPECIFIED",
+			Enum:    []string{"GUARDRAILS_PLUGIN_UNSPECIFIED", "GUARDRAILS_PLUGIN_CONTAINS", "GUARDRAILS_PLUGIN_REGEX", "GUARDRAILS_PLUGIN_JSON_SCHEMA", "GUARDRAILS_PLUGIN_JWT", "GUARDRAILS_PLUGIN_MODEL_WHITELIST"},
+		}, runtime.ParamSpec{
+			Name:    "level",
+			Flag:    "level",
+			In:      "query",
+			GoType:  "string",
+			Help:    "Filter by risk level. (query, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW)",
+			Default: "GUARDRAILS_LEVEL_UNSPECIFIED",
+			Enum:    []string{"GUARDRAILS_LEVEL_UNSPECIFIED", "GUARDRAILS_LEVEL_HIGH", "GUARDRAILS_LEVEL_MEDIUM", "GUARDRAILS_LEVEL_LOW"},
+		}, runtime.ParamSpec{
+			Name:   "routeName",
+			Flag:   "route-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "Filter by route name. (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AIGuardrailsService",
 		Use:         "update-ai-guardrails-config",
 		Short:       "当前 API 模式：Any",
@@ -120,10 +309,108 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/ai-guardrails",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "config": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"blockStrategy": &runtime.SchemaSpec{Type: "string", Enum: []string{"BLOCK_STRATEGY_UNSPECIFIED", "BLOCK_STRATEGY_ANY", "BLOCK_STRATEGY_ALL"}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "contains": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"}}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "matchStrategy": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_STRATEGY_UNSPECIFIED", "MATCH_STRATEGY_ANY", "MATCH_STRATEGY_ALL"}}, "responses": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "words": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "creationTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}, "denyMessage": &runtime.SchemaSpec{Type: "string"}, "jsonSchema": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"}}, "enabled": &runtime.SchemaSpec{Type: "boolean"}}}, "jwt": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"}}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "headerKey": &runtime.SchemaSpec{Type: "string"}, "required": &runtime.SchemaSpec{Type: "boolean"}}}, "modelWhitelist": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"}}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "isBlocklist": &runtime.SchemaSpec{Type: "boolean"}, "models": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "regexMatch": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"}}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "matchStrategy": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_STRATEGY_UNSPECIFIED", "MATCH_STRATEGY_ANY", "MATCH_STRATEGY_ALL"}}, "patterns": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "responses": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "updateTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "config": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"blockStrategy": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"BLOCK_STRATEGY_UNSPECIFIED", "BLOCK_STRATEGY_ANY", "BLOCK_STRATEGY_ALL"},
+					}, "cluster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "contains": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"},
+						}, "enabled": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "matchStrategy": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_STRATEGY_UNSPECIFIED", "MATCH_STRATEGY_ANY", "MATCH_STRATEGY_ALL"},
+						}, "responses": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "words": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}},
+					}, "creationTime": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "date-time",
+					}, "denyMessage": &runtime.SchemaSpec{
+						Type: "string",
+					}, "jsonSchema": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"},
+						}, "enabled": &runtime.SchemaSpec{
+							Type: "boolean",
+						}},
+					}, "jwt": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"},
+						}, "enabled": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "headerKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "required": &runtime.SchemaSpec{
+							Type: "boolean",
+						}},
+					}, "modelWhitelist": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"},
+						}, "enabled": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "isBlocklist": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "models": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}},
+					}, "regexMatch": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PLUGIN_ACTION_UNSPECIFIED", "PLUGIN_ACTION_BLOCK", "PLUGIN_ACTION_LOG", "PLUGIN_ACTION_REPLACE_RANDOM", "PLUGIN_ACTION_REPLACE_MASK"},
+						}, "enabled": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "matchStrategy": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_STRATEGY_UNSPECIFIED", "MATCH_STRATEGY_ANY", "MATCH_STRATEGY_ALL"},
+						}, "patterns": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "responses": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}},
+					}, "updateTime": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "date-time",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "check-api-key-creation",
 		Short:       "校验是否可以创建 API Key",
@@ -132,10 +419,12 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/hydra.io/v1alpha1/apikeys/check-creation",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object"},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "create-api-key",
 		Short:       "当前 API 模式：CSP",
@@ -144,38 +433,56 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/hydra.io/v1alpha1/apikeys",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"expireTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}, "name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"expireTime": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "date-time",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "allowModels"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "delete-api-key",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "APIKeyManagement_DeleteAPIKey",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/apikeys/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object"},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "allowModels"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "get-api-key-secret",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "APIKeyManagement_GetAPIKeySecret",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/apikeys/{id}/secret",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "get-api-key-usage-statistics",
 		Short:       "protoc-gen-grpc-gateway-ts plugin is not support additional_bindings multiple methods (see: https://github.com/grpc-ecosystem/protoc-gen-grpc-gateway-ts/issues/32), but grpc-gateway support it.",
@@ -184,59 +491,167 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/hydra.io/v1alpha1/apikeys-stats",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}, "ids": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "models": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "period": &runtime.SchemaSpec{Type: "string", Enum: []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"}}, "startTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "date-time",
+				}, "ids": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "models": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "period": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"},
+				}, "startTime": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "date-time",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "dataPoints", DefaultColumns: []string{"model", "modelType", "timestamp"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "get-api-key-usage-statistics2",
 		Short:       "protoc-gen-grpc-gateway-ts plugin is not support additional_bindings multiple methods (see: https://github.com/grpc-ecosystem/protoc-gen-grpc-gateway-ts/issues/32), but grpc-gateway support it.",
 		OperationID: "APIKeyManagement_GetAPIKeyUsageStatistics2",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/apikeys-stats",
-		Params: []runtime.ParamSpec{
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "ids", Flag: "ids", In: "query", GoType: "[]string", Help: "ids (query)", Required: false},
-			{Name: "models", Flag: "models", In: "query", GoType: "[]string", Help: "models (query)", Required: false},
-			{Name: "period", Flag: "period", In: "query", GoType: "string", Help: "period (query, one of: TIME_PERIOD_UNSPECIFIED|TIME_PERIOD_HOUR|TIME_PERIOD_DAY|TIME_PERIOD_WEEK|TIME_PERIOD_MONTH)", Required: false, Default: "TIME_PERIOD_UNSPECIFIED", Enum: []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"}},
-		},
-		Output: runtime.OutputHints{ListPath: "dataPoints", DefaultColumns: []string{"model", "modelType", "timestamp"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "ids",
+			Flag:   "ids",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "ids (query)",
+		}, runtime.ParamSpec{
+			Name:   "models",
+			Flag:   "models",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "models (query)",
+		}, runtime.ParamSpec{
+			Name:    "period",
+			Flag:    "period",
+			In:      "query",
+			GoType:  "string",
+			Help:    "period (query, one of: TIME_PERIOD_UNSPECIFIED|TIME_PERIOD_HOUR|TIME_PERIOD_DAY|TIME_PERIOD_WEEK|TIME_PERIOD_MONTH)",
+			Default: "TIME_PERIOD_UNSPECIFIED",
+			Enum:    []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "list-api-key",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "APIKeyManagement_ListAPIKey",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/apikeys",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "APIKeyManagement",
 		Use:         "list-api-key-masked",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "APIKeyManagement_ListAPIKeyMasked",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/masked-apikeys",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "create-files-storage",
 		Short:       "当前 API 模式：Any",
@@ -245,297 +660,950 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "create-folder",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_CreateFolder",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{name}/folders/{folderName}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "folderName", Flag: "folder-name", In: "path", GoType: "string", Help: "New folder name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "folderName",
+			Flag:     "folder-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "New folder name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "create-pre-pull",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_CreatePrePull",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "path": &runtime.SchemaSpec{Type: "string"}, "prepullName": &runtime.SchemaSpec{Type: "string"}, "secretOptions": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}}}, "authType": &runtime.SchemaSpec{Type: "string", Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"}}, "basic": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{Type: "string"}, "privateKey": &runtime.SchemaSpec{Type: "string"}}}, "token": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{Type: "string"}}}}}, "source": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{Type: "string"}, "commit": &runtime.SchemaSpec{Type: "string"}, "depth": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "submodules": &runtime.SchemaSpec{Type: "boolean"}}}, "http": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "huggingFace": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "modelScope": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "s3": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "provider": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"}}, "region": &runtime.SchemaSpec{Type: "string"}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"}}, "uri": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "labels": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "path": &runtime.SchemaSpec{
+					Type: "string",
+				}, "prepullName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "secretOptions": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "secretKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "authType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"},
+					}, "basic": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+							Type: "string",
+						}, "username": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "ssh": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{
+							Type: "string",
+						}, "privateKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "token": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "source": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{
+								Type: "string",
+							}, "commit": &runtime.SchemaSpec{
+								Type: "string",
+							}, "depth": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "submodules": &runtime.SchemaSpec{
+								Type: "boolean",
+							}},
+						}, "http": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+								Type: "object",
+								AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+									Schema: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								},
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}, "huggingFace": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "modelScope": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "s3": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "provider": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"},
+							}, "region": &runtime.SchemaSpec{
+								Type: "string",
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}},
+					}, "type": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"},
+					}, "uri": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "create-sftp-access",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_CreateSFTPAccess",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/filesstorages/{storageName}/sftp-access",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"expirationDays": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "workspace": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"expirationDays": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "workspace": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "dataset-do-action",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_DatasetDoAction",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls/{prepullName}/actions",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"ACTION_UNSPECIFIED", "RERUN"}}, "cluster": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"ACTION_UNSPECIFIED", "RERUN"},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "delete-file",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_DeleteFile",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{name}/files/{fileName}:delete",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "fileName", Flag: "file-name", In: "path", GoType: "string", Help: "File name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "fileName",
+			Flag:     "file-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "File name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "delete-files-storage",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_DeleteFilesStorage",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "delete-pre-pull",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_DeletePrePull",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls/{prepullName}",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "get-files-storage",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_GetFilesStorage",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "get-pod-instance-list",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_GetPodInstanceList",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls/{prepullName}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "creationTimestamp", "cluster", "containerReadyCount"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "creationTimestamp", "cluster", "containerReadyCount"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "get-pre-pull",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_GetPrePull",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls/{prepullName}",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "get-pre-pull-sync-process",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_GetPrePullSyncProcess",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls/{prepullName}/sync-process",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "get-sftp-access",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_GetSFTPAccess",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/filesstorages/{storageName}/sftp-access",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "list-files",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_ListFiles",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{name}/files",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "path", Flag: "path", In: "query", GoType: "string", Help: "path (query)", Required: false},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "type (query, one of: ALL|FILE|DIR)", Required: false, Default: "ALL", Enum: []string{"ALL", "FILE", "DIR"}},
-			{Name: "searchKeyword", Flag: "search-keyword", In: "query", GoType: "string", Help: "searchKeyword (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "path",
+			Flag:   "path",
+			In:     "query",
+			GoType: "string",
+			Help:   "path (query)",
+		}, runtime.ParamSpec{
+			Name:    "type",
+			Flag:    "type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "type (query, one of: ALL|FILE|DIR)",
+			Default: "ALL",
+			Enum:    []string{"ALL", "FILE", "DIR"},
+		}, runtime.ParamSpec{
+			Name:   "searchKeyword",
+			Flag:   "search-keyword",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKeyword (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "files",
+			DefaultColumns: []string{"name", "type", "modificationTimestamp", "size"},
 		},
-		Output: runtime.OutputHints{ListPath: "files", DefaultColumns: []string{"name", "type", "modificationTimestamp", "size"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "list-files-storages",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_ListFilesStorages",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "status.phase", "capacity", "cluster", "createTime", "description"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "status.phase", "capacity", "cluster", "createTime", "description"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "list-pre-pull-events",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_ListPrePullEvents",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls/{prepullName}/events",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "count", "firstTimestamp", "lastTimestamp", "message", "objKind"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "count", "firstTimestamp", "lastTimestamp", "message", "objKind"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "list-pre-pulls",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_ListPrePulls",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "status.phase", "creationTimestamp", "cluster", "description"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "status.phase", "creationTimestamp", "cluster", "description"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "list-referenced-by",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_ListReferencedBy",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{name}/referencedby/{itemType}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "itemType", Flag: "item-type", In: "path", GoType: "string", Help: "Reference file storage resource type (path, required, one of: model|dataset)", Required: true, Enum: []string{"model", "dataset"}},
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "itemType",
+			Flag:     "item-type",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Reference file storage resource type (path, required, one of: model|dataset)",
+			Required: true,
+			Enum:     []string{"model", "dataset"},
+		}, runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "update-files-storage",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_UpdateFilesStorage",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "update-pre-pull",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminFilesStorageService_UpdatePrePull",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/{storageName}/prepulls/{prepullName}",
-		Params: []runtime.ParamSpec{
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "git": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{Type: "string"}, "commit": &runtime.SchemaSpec{Type: "string"}, "depth": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "submodules": &runtime.SchemaSpec{Type: "boolean"}}}, "http": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "huggingFace": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "modelScope": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "path": &runtime.SchemaSpec{Type: "string"}, "s3": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "provider": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"}}, "region": &runtime.SchemaSpec{Type: "string"}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "secretOptions": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}}}, "authType": &runtime.SchemaSpec{Type: "string", Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"}}, "basic": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{Type: "string"}, "privateKey": &runtime.SchemaSpec{Type: "string"}}}, "token": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{Type: "string"}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "git": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{
+						Type: "string",
+					}, "commit": &runtime.SchemaSpec{
+						Type: "string",
+					}, "depth": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "submodules": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "http": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "syncMode": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+					}},
+				}, "huggingFace": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+						Type: "string",
+					}, "exclude": &runtime.SchemaSpec{
+						Type: "string",
+					}, "include": &runtime.SchemaSpec{
+						Type: "string",
+					}, "repoType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+					}, "revision": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "labels": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "modelScope": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{
+						Type: "string",
+					}, "include": &runtime.SchemaSpec{
+						Type: "string",
+					}, "repoType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+					}, "revision": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "path": &runtime.SchemaSpec{
+					Type: "string",
+				}, "s3": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+						Type: "string",
+					}, "provider": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"},
+					}, "region": &runtime.SchemaSpec{
+						Type: "string",
+					}, "syncMode": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+					}},
+				}, "secretOptions": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "secretKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "authType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"},
+					}, "basic": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+							Type: "string",
+						}, "username": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "ssh": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{
+							Type: "string",
+						}, "privateKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "token": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminFilesStorageService",
 		Use:         "validate-data-source-secrets",
 		Short:       "当前 API 模式：Any",
@@ -544,26 +1612,211 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/filesstorages/validate-secrets",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secretOptions": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}}}, "authType": &runtime.SchemaSpec{Type: "string", Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"}}, "basic": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{Type: "string"}, "privateKey": &runtime.SchemaSpec{Type: "string"}}}, "token": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{Type: "string"}}}}}, "source": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{Type: "string"}, "commit": &runtime.SchemaSpec{Type: "string"}, "depth": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "submodules": &runtime.SchemaSpec{Type: "boolean"}}}, "http": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "huggingFace": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "modelScope": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "s3": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "provider": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"}}, "region": &runtime.SchemaSpec{Type: "string"}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"}}, "uri": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"secretOptions": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "secretKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "authType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"},
+					}, "basic": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+							Type: "string",
+						}, "username": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "ssh": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{
+							Type: "string",
+						}, "privateKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "token": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "source": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{
+								Type: "string",
+							}, "commit": &runtime.SchemaSpec{
+								Type: "string",
+							}, "depth": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "submodules": &runtime.SchemaSpec{
+								Type: "boolean",
+							}},
+						}, "http": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+								Type: "object",
+								AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+									Schema: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								},
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}, "huggingFace": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "modelScope": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "s3": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "provider": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"},
+							}, "region": &runtime.SchemaSpec{
+								Type: "string",
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}},
+					}, "type": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"},
+					}, "uri": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "add-deploy-templates",
 		Short:       "添加部署模板，只能对之前没有配置过部署模板的模型进行添加，否则会报 InvalidArgument 错误。",
 		OperationID: "AdminModelManagement_AddDeployTemplates",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/deploy_templates",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "模型ID (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "模型ID (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "distributed": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "env": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "inferenceRuntime": &runtime.SchemaSpec{
+							Type: "string",
+						}, "resourcesRequirements": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "gpuCores": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "gpuCount": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "gpuType": &runtime.SchemaSpec{
+								Type: "string",
+							}, "memory": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "perGpuMemory": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}},
+						}, "runtime": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+						}, "runtimeCommand": &runtime.SchemaSpec{
+							Type: "string",
+						}, "templateDescription": &runtime.SchemaSpec{
+							Type: "string",
+						}, "templateName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "versionRequired": &runtime.SchemaSpec{
+							Type: "string",
+						}, "workerCommand": &runtime.SchemaSpec{
+							Type: "string",
+						}, "workerEnv": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "batch-create-models",
 		Short:       "批量创建模型",
@@ -572,11 +1825,164 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models:batch_create",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"models": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"contextLength": &runtime.SchemaSpec{Type: "string", Enum: []string{"CONTEXT_LENGTH_RANGE_UNSPECIFIED", "CTX_0_32K", "CTX_32K_128K", "CTX_128K_256K", "CTX_256K_1M"}}, "hidden": &runtime.SchemaSpec{Type: "boolean"}, "modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "modelId": &runtime.SchemaSpec{Type: "string"}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelSupportFeature": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"}}}, "operationTags": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_OPERATION_TAG_UNSPECIFIED", "FEATURED", "HOT", "DEPRECATING"}}}, "parameterSize": &runtime.SchemaSpec{Type: "number", Format: "double"}, "providerId": &runtime.SchemaSpec{Type: "string"}, "providerName": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "publicAccessModelName": &runtime.SchemaSpec{Type: "string"}, "publicEndpointBaseUrl": &runtime.SchemaSpec{Type: "string"}, "publicEndpointEnabled": &runtime.SchemaSpec{Type: "boolean"}, "publicModelConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"rateLimit": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"duration": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "limit": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "limitedBy": &runtime.SchemaSpec{Type: "string", Enum: []string{"LIMITED_BY_UNSPECIFIED", "USER_ID", "API_KEY"}}}}}}, "readme": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "servingSpec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"models": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"contextLength": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"CONTEXT_LENGTH_RANGE_UNSPECIFIED", "CTX_0_32K", "CTX_32K_128K", "CTX_128K_256K", "CTX_256K_1M"},
+						}, "hidden": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "modelAvatar": &runtime.SchemaSpec{
+							Type: "string",
+						}, "modelDescription": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+								Type: "string",
+							}, "zhCn": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "modelId": &runtime.SchemaSpec{
+							Type: "string",
+						}, "modelName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "modelSupportFeature": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"},
+							},
+						}, "operationTags": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"MODEL_OPERATION_TAG_UNSPECIFIED", "FEATURED", "HOT", "DEPRECATING"},
+							},
+						}, "parameterSize": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "double",
+						}, "providerId": &runtime.SchemaSpec{
+							Type: "string",
+						}, "providerName": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+								Type: "string",
+							}, "zhCn": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "publicAccessModelName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "publicEndpointBaseUrl": &runtime.SchemaSpec{
+							Type: "string",
+						}, "publicEndpointEnabled": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "publicModelConfig": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"rateLimit": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"duration": &runtime.SchemaSpec{
+									Type:   "string",
+									Format: "int64",
+								}, "limit": &runtime.SchemaSpec{
+									Type:   "string",
+									Format: "int64",
+								}, "limitedBy": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"LIMITED_BY_UNSPECIFIED", "USER_ID", "API_KEY"},
+								}},
+							}},
+						}, "readme": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+								Type: "string",
+							}, "zhCn": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "servingSpec": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "distributed": &runtime.SchemaSpec{
+										Type: "boolean",
+									}, "env": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+												Type: "string",
+											}, "value": &runtime.SchemaSpec{
+												Type: "string",
+											}},
+										},
+									}, "inferenceRuntime": &runtime.SchemaSpec{
+										Type: "string",
+									}, "resourcesRequirements": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}, "gpuCores": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}, "gpuCount": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}, "gpuType": &runtime.SchemaSpec{
+											Type: "string",
+										}, "memory": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}, "perGpuMemory": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}},
+									}, "runtime": &runtime.SchemaSpec{
+										Type: "string",
+										Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+									}, "runtimeCommand": &runtime.SchemaSpec{
+										Type: "string",
+									}, "templateDescription": &runtime.SchemaSpec{
+										Type: "string",
+									}, "templateName": &runtime.SchemaSpec{
+										Type: "string",
+									}, "versionRequired": &runtime.SchemaSpec{
+										Type: "string",
+									}, "workerCommand": &runtime.SchemaSpec{
+										Type: "string",
+									}, "workerEnv": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+												Type: "string",
+											}, "value": &runtime.SchemaSpec{
+												Type: "string",
+											}},
+										},
+									}},
+								},
+							}},
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "hidden", "modelAvatar", "modelId"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "hidden", "modelAvatar", "modelId"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "create-model",
 		Short:       "创建模型",
@@ -585,65 +1991,266 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"contextLength": &runtime.SchemaSpec{Type: "string", Enum: []string{"CONTEXT_LENGTH_RANGE_UNSPECIFIED", "CTX_0_32K", "CTX_32K_128K", "CTX_128K_256K", "CTX_256K_1M"}}, "hidden": &runtime.SchemaSpec{Type: "boolean"}, "modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "modelId": &runtime.SchemaSpec{Type: "string"}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelSupportFeature": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"}}}, "operationTags": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_OPERATION_TAG_UNSPECIFIED", "FEATURED", "HOT", "DEPRECATING"}}}, "parameterSize": &runtime.SchemaSpec{Type: "number", Format: "double"}, "providerId": &runtime.SchemaSpec{Type: "string"}, "providerName": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "publicAccessModelName": &runtime.SchemaSpec{Type: "string"}, "publicEndpointBaseUrl": &runtime.SchemaSpec{Type: "string"}, "publicEndpointEnabled": &runtime.SchemaSpec{Type: "boolean"}, "publicModelConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"rateLimit": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"duration": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "limit": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "limitedBy": &runtime.SchemaSpec{Type: "string", Enum: []string{"LIMITED_BY_UNSPECIFIED", "USER_ID", "API_KEY"}}}}}}, "readme": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "servingSpec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"contextLength": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"CONTEXT_LENGTH_RANGE_UNSPECIFIED", "CTX_0_32K", "CTX_32K_128K", "CTX_128K_256K", "CTX_256K_1M"},
+				}, "hidden": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "modelAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "modelId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelSupportFeature": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"},
+					},
+				}, "operationTags": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MODEL_OPERATION_TAG_UNSPECIFIED", "FEATURED", "HOT", "DEPRECATING"},
+					},
+				}, "parameterSize": &runtime.SchemaSpec{
+					Type:   "number",
+					Format: "double",
+				}, "providerId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerName": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "publicAccessModelName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "publicEndpointBaseUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "publicEndpointEnabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "publicModelConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"rateLimit": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"duration": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "limit": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "limitedBy": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"LIMITED_BY_UNSPECIFIED", "USER_ID", "API_KEY"},
+						}},
+					}},
+				}, "readme": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "servingSpec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "distributed": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "env": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}, "inferenceRuntime": &runtime.SchemaSpec{
+								Type: "string",
+							}, "resourcesRequirements": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCores": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCount": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuType": &runtime.SchemaSpec{
+									Type: "string",
+								}, "memory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "perGpuMemory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							}, "runtime": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+							}, "runtimeCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateDescription": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "versionRequired": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerEnv": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "delete-model",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelManagement_DeleteModel",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "get-model",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelManagement_GetModel",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "list-model-servings-by-model",
 		Short:       "查询模型关联的模型服务，按工作空间分组",
 		OperationID: "AdminModelManagement_ListModelServingsByModel",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/servings",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"workspaceId", "workspaceName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"workspaceId", "workspaceName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "list-models",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelManagement_ListModels",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "showDeployTemplate", Flag: "show-deploy-template", In: "query", GoType: "bool", Help: "是否展示公共模型价格 (query)", Required: false},
-			{Name: "selector", Flag: "selector", In: "query", GoType: "string", Help: "是否只展示已配置过部署模板的模型 (query, one of: ALL|HAS_DEPLOY_TEMPLATE|NO_DEPLOY_TEMPLATE)", Required: false, Default: "ALL", Enum: []string{"ALL", "HAS_DEPLOY_TEMPLATE", "NO_DEPLOY_TEMPLATE"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "showDeployTemplate",
+			Flag:   "show-deploy-template",
+			In:     "query",
+			GoType: "bool",
+			Help:   "是否展示公共模型价格 (query)",
+		}, runtime.ParamSpec{
+			Name:    "selector",
+			Flag:    "selector",
+			In:      "query",
+			GoType:  "string",
+			Help:    "是否只展示已配置过部署模板的模型 (query, one of: ALL|HAS_DEPLOY_TEMPLATE|NO_DEPLOY_TEMPLATE)",
+			Default: "ALL",
+			Enum:    []string{"ALL", "HAS_DEPLOY_TEMPLATE", "NO_DEPLOY_TEMPLATE"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "hidden", "modelAvatar", "modelId"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "hidden", "modelAvatar", "modelId"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "parse-model-specs",
 		Short:       "解析导入的模型",
@@ -652,27 +2259,43 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models:parse",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"URL": &runtime.SchemaSpec{Type: "string"}, "YAML": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"URL": &runtime.SchemaSpec{
+					Type: "string",
+				}, "YAML": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"error", "exist"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"error", "exist"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "publish-model",
 		Short:       "上线到模型广场",
 		OperationID: "AdminModelManagement_PublishModel",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}:publish",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object"},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "sort-models",
 		Short:       "当前 API 模式：Any",
@@ -681,219 +2304,809 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models:sort",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelIds": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"modelIds": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "unpublish-model",
 		Short:       "从模型广场下线",
 		OperationID: "AdminModelManagement_UnpublishModel",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}:unpublish",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object"},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "update-deploy-templates",
 		Short:       "更新部署模板",
 		OperationID: "AdminModelManagement_UpdateDeployTemplates",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/deploy_templates",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "模型ID (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "模型ID (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "distributed": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "env": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "inferenceRuntime": &runtime.SchemaSpec{
+							Type: "string",
+						}, "resourcesRequirements": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "gpuCores": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "gpuCount": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "gpuType": &runtime.SchemaSpec{
+								Type: "string",
+							}, "memory": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "perGpuMemory": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}},
+						}, "runtime": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+						}, "runtimeCommand": &runtime.SchemaSpec{
+							Type: "string",
+						}, "templateDescription": &runtime.SchemaSpec{
+							Type: "string",
+						}, "templateName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "versionRequired": &runtime.SchemaSpec{
+							Type: "string",
+						}, "workerCommand": &runtime.SchemaSpec{
+							Type: "string",
+						}, "workerEnv": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelManagement",
 		Use:         "update-model",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelManagement_UpdateModel",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "模型ID (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "模型ID (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"contextLength": &runtime.SchemaSpec{Type: "string", Enum: []string{"CONTEXT_LENGTH_RANGE_UNSPECIFIED", "CTX_0_32K", "CTX_32K_128K", "CTX_128K_256K", "CTX_256K_1M"}}, "hidden": &runtime.SchemaSpec{Type: "boolean"}, "modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelSupportFeature": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"}}}, "operationTags": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_OPERATION_TAG_UNSPECIFIED", "FEATURED", "HOT", "DEPRECATING"}}}, "parameterSize": &runtime.SchemaSpec{Type: "number", Format: "double"}, "providerId": &runtime.SchemaSpec{Type: "string"}, "publicAccessModelName": &runtime.SchemaSpec{Type: "string"}, "publicEndpointBaseUrl": &runtime.SchemaSpec{Type: "string"}, "publicEndpointEnabled": &runtime.SchemaSpec{Type: "boolean"}, "publicModelConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"rateLimit": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"duration": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "limit": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "limitedBy": &runtime.SchemaSpec{Type: "string", Enum: []string{"LIMITED_BY_UNSPECIFIED", "USER_ID", "API_KEY"}}}}}}, "readme": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "servingSpec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"contextLength": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"CONTEXT_LENGTH_RANGE_UNSPECIFIED", "CTX_0_32K", "CTX_32K_128K", "CTX_128K_256K", "CTX_256K_1M"},
+				}, "hidden": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "modelAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "modelName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelSupportFeature": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"},
+					},
+				}, "operationTags": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MODEL_OPERATION_TAG_UNSPECIFIED", "FEATURED", "HOT", "DEPRECATING"},
+					},
+				}, "parameterSize": &runtime.SchemaSpec{
+					Type:   "number",
+					Format: "double",
+				}, "providerId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "publicAccessModelName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "publicEndpointBaseUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "publicEndpointEnabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "publicModelConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"rateLimit": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"duration": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "limit": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "limitedBy": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"LIMITED_BY_UNSPECIFIED", "USER_ID", "API_KEY"},
+						}},
+					}},
+				}, "readme": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "servingSpec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "distributed": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "env": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}, "inferenceRuntime": &runtime.SchemaSpec{
+								Type: "string",
+							}, "resourcesRequirements": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCores": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCount": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuType": &runtime.SchemaSpec{
+									Type: "string",
+								}, "memory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "perGpuMemory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							}, "runtime": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+							}, "runtimeCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateDescription": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "versionRequired": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerEnv": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelTemplateManagement",
 		Use:         "create-model-template",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelTemplateManagement_CreateModelTemplate",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/model-templates",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}, "workspace": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "distributed": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "env": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "inferenceRuntime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "resourcesRequirements": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCores": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCount": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuType": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "perGpuMemory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}, "runtime": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+					}, "runtimeCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateDescription": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "versionRequired": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerEnv": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}, "workspace": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelTemplateManagement",
 		Use:         "delete-model-template",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelTemplateManagement_DeleteModelTemplate",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/model-templates/{templateId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "Optional in WS; required for Admin paths that include {model_id}. (path, required)", Required: true},
-			{Name: "templateId", Flag: "template-id", In: "path", GoType: "string", Help: "templateId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Optional in WS; required for Admin paths that include {model_id}. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "templateId",
+			Flag:     "template-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "templateId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelTemplateManagement",
 		Use:         "get-model-template",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelTemplateManagement_GetModelTemplate",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/model-templates/{templateId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "Optional in WS; required for Admin paths that include {model_id}. (path, required)", Required: true},
-			{Name: "templateId", Flag: "template-id", In: "path", GoType: "string", Help: "templateId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Optional in WS; required for Admin paths that include {model_id}. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "templateId",
+			Flag:     "template-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "templateId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelTemplateManagement",
 		Use:         "list-model-templates",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelTemplateManagement_ListModelTemplates",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/model-templates",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
-			{Name: "inferenceRuntime", Flag: "inference-runtime", In: "query", GoType: "string", Help: "inferenceRuntime (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "distributed", Flag: "distributed", In: "query", GoType: "bool", Help: "过滤条件：true=只返回分布式模板, false=只返回单机模板, 不传=返回全部 (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "inferenceRuntime",
+			Flag:   "inference-runtime",
+			In:     "query",
+			GoType: "string",
+			Help:   "inferenceRuntime (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "distributed",
+			Flag:   "distributed",
+			In:     "query",
+			GoType: "bool",
+			Help:   "过滤条件：true=只返回分布式模板, false=只返回单机模板, 不传=返回全部 (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "modelId", "templateId", "updateTimestamp", "workspace"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "modelId", "templateId", "updateTimestamp", "workspace"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelTemplateManagement",
 		Use:         "update-model-template",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminModelTemplateManagement_UpdateModelTemplate",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/model-templates/{templateId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "Optional in WS; required for Admin paths that include {model_id}. (path, required)", Required: true},
-			{Name: "templateId", Flag: "template-id", In: "path", GoType: "string", Help: "templateId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Optional in WS; required for Admin paths that include {model_id}. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "templateId",
+			Flag:     "template-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "templateId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}, "workspace": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "distributed": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "env": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "inferenceRuntime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "resourcesRequirements": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCores": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCount": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuType": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "perGpuMemory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}, "runtime": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+					}, "runtimeCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateDescription": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "versionRequired": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerEnv": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}, "workspace": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelWeightsVolumeManagement",
 		Use:         "create-model-weights-volume",
 		Short:       "create a new model weights volume",
 		OperationID: "AdminModelWeightsVolumeManagement_CreateModelWeightsVolume",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/weights",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "id": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "id": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelTag": &runtime.SchemaSpec{
+					Type: "string",
+				}, "mountPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageRef": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+				}, "subPath": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelWeightsVolumeManagement",
 		Use:         "delete-model-weights-volume",
 		Short:       "delete a model weights volume by ID",
 		OperationID: "AdminModelWeightsVolumeManagement_DeleteModelWeightsVolume",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/weights/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelWeightsVolumeManagement",
 		Use:         "get-model-weights-volume",
 		Short:       "get a model weights volume by ID",
 		OperationID: "AdminModelWeightsVolumeManagement_GetModelWeightsVolume",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/weights/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelWeightsVolumeManagement",
 		Use:         "get-storage-source",
 		Short:       "get storage source types for model weights volumes",
 		OperationID: "AdminModelWeightsVolumeManagement_GetStorageSource",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/weights:storage-source",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelWeightsVolumeManagement",
 		Use:         "list-model-weights-volumes",
 		Short:       "list model weights volumes for a model",
 		OperationID: "AdminModelWeightsVolumeManagement_ListModelWeightsVolumes",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/weights",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "id", "clusterName", "modelId", "modelTag", "mountPath"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "id", "clusterName", "modelId", "modelTag", "mountPath"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminModelWeightsVolumeManagement",
 		Use:         "update-model-weights-volume",
 		Short:       "update an existing model weights volume",
 		OperationID: "AdminModelWeightsVolumeManagement_UpdateModelWeightsVolume",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/models/{modelId}/weights/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelTag": &runtime.SchemaSpec{
+					Type: "string",
+				}, "mountPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageRef": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+				}, "subPath": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminProviderManagement",
 		Use:         "batch-create-providers",
 		Short:       "Batch create providers",
@@ -902,11 +3115,45 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/providers:batch_create",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"duplicatePolicy": &runtime.SchemaSpec{Type: "string", Description: "- DUPLICATE_POLICY_SKIP: Skip duplicate providers (default)\n - DUPLICATE_POLICY_UPDATE: Update existing providers with new data", Enum: []string{"DUPLICATE_POLICY_SKIP", "DUPLICATE_POLICY_UPDATE"}}, "providers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{Type: "string"}, "providerDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "providerId": &runtime.SchemaSpec{Type: "string"}, "providerName": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"duplicatePolicy": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "- DUPLICATE_POLICY_SKIP: Skip duplicate providers (default)\n - DUPLICATE_POLICY_UPDATE: Update existing providers with new data",
+					Enum:        []string{"DUPLICATE_POLICY_SKIP", "DUPLICATE_POLICY_UPDATE"},
+				}, "providers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{
+							Type: "string",
+						}, "providerDescription": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+								Type: "string",
+							}, "zhCn": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "providerId": &runtime.SchemaSpec{
+							Type: "string",
+						}, "providerName": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+								Type: "string",
+							}, "zhCn": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"createTime", "providerAvatar", "providerId"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"createTime", "providerAvatar", "providerId"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminProviderManagement",
 		Use:         "create-provider",
 		Short:       "当前 API 模式：Any",
@@ -915,48 +3162,109 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/providers",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{Type: "string"}, "providerDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "providerId": &runtime.SchemaSpec{Type: "string"}, "providerName": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "providerId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerName": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminProviderManagement",
 		Use:         "delete-provider",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminProviderManagement_DeleteProvider",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/providers/{providerId}",
-		Params: []runtime.ParamSpec{
-			{Name: "providerId", Flag: "provider-id", In: "path", GoType: "string", Help: "providerId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "providerId",
+			Flag:     "provider-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "providerId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminProviderManagement",
 		Use:         "get-provider",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminProviderManagement_GetProvider",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/providers/{providerId}",
-		Params: []runtime.ParamSpec{
-			{Name: "providerId", Flag: "provider-id", In: "path", GoType: "string", Help: "providerId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "providerId",
+			Flag:     "provider-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "providerId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminProviderManagement",
 		Use:         "list-providers",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminProviderManagement_ListProviders",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/providers",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"createTime", "providerAvatar", "providerId"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"createTime", "providerAvatar", "providerId"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminProviderManagement",
 		Use:         "parse-provider-specs",
 		Short:       "Parse providers (preview, check existence)",
@@ -965,26 +3273,80 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/providers:parse",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"providers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{Type: "string"}, "providerDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "providerId": &runtime.SchemaSpec{Type: "string"}, "providerName": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"providers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{
+							Type: "string",
+						}, "providerDescription": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+								Type: "string",
+							}, "zhCn": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "providerId": &runtime.SchemaSpec{
+							Type: "string",
+						}, "providerName": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+								Type: "string",
+							}, "zhCn": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"error"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"error"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AdminProviderManagement",
 		Use:         "update-provider",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AdminProviderManagement_UpdateProvider",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/providers/{providerId}",
-		Params: []runtime.ParamSpec{
-			{Name: "providerId", Flag: "provider-id", In: "path", GoType: "string", Help: "提供者ID (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "providerId",
+			Flag:     "provider-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "提供者ID (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{Type: "string"}, "providerDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "providerName": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"providerAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "providerName": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AgentCommunicationService",
 		Use:         "report-eval-metrics",
 		Short:       "ReportEvalMetrics appends evaluation metrics to the corresponding job record.",
@@ -993,10 +3355,23 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/hydra.io/v1alpha1/agent/finetune/evaljob-metrics:report",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"jobId": &runtime.SchemaSpec{Type: "string"}, "metric": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "number", Format: "double"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"jobId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "metric": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "double",
+						},
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AgentCommunicationService",
 		Use:         "report-fine-tune-metrics",
 		Short:       "ReportFineTuneMetrics appends fine-tune loss metrics to the corresponding job record.",
@@ -1005,25 +3380,81 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/hydra.io/v1alpha1/agent/finetune/finetunejob-metrics:report",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"jobId": &runtime.SchemaSpec{Type: "string"}, "metric": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accuracy": &runtime.SchemaSpec{Type: "number", Format: "double"}, "currentSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "elapsedTime": &runtime.SchemaSpec{Type: "string"}, "epoch": &runtime.SchemaSpec{Type: "number", Format: "double"}, "evalLoss": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loss": &runtime.SchemaSpec{Type: "number", Format: "double"}, "lr": &runtime.SchemaSpec{Type: "number", Format: "double"}, "percentage": &runtime.SchemaSpec{Type: "number", Format: "double"}, "predictLoss": &runtime.SchemaSpec{Type: "number", Format: "double"}, "remainingTime": &runtime.SchemaSpec{Type: "string"}, "reward": &runtime.SchemaSpec{Type: "number", Format: "double"}, "totalSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"jobId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "metric": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"accuracy": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "currentSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "elapsedTime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "epoch": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "evalLoss": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loss": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "lr": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "percentage": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "predictLoss": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "remainingTime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "reward": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "totalSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "check-user-pvc-model",
 		Short:       "CheckUserPVCModel verifies a user PVC contains the expected model files",
 		OperationID: "AutoRouteManagement_CheckUserPVCModel",
 		Method:      "POST",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes/{cluster}/check-pvc-model",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Description: "CheckUserPVCModel verifies that a user-supplied PVC contains the expected\nmodel files for a given router model catalog entry. Used as a pre-flight\ncheck before creating/updating an AutoRoute in USER_PVC (offline) mode.", Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{Type: "string", Description: "RouterModel repo_id (same as RouterModelDownload.model_name)."}, "pvcName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type:        "object",
+				Description: "CheckUserPVCModel verifies that a user-supplied PVC contains the expected\nmodel files for a given router model catalog entry. Used as a pre-flight\ncheck before creating/updating an AutoRoute in USER_PVC (offline) mode.",
+				Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "RouterModel repo_id (same as RouterModelDownload.model_name).",
+				}, "pvcName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "create-auto-route",
 		Short:       "当前 API 模式：Any",
@@ -1032,155 +3463,839 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "spec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean", Description: "just for display in the UI, not used in routing.\nuse RPC UpdateAutoRouteStatus method to enable/disable the auto-route."}, "strategy": &runtime.SchemaSpec{Type: "string", Description: "Routing strategy. UNSPECIFIED defaults to VSR (normalized in validate).", Enum: []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"}}, "vsr": &runtime.SchemaSpec{Type: "object", Description: "VSR-specific config. Used when strategy == VSR.", Properties: map[string]*runtime.SchemaSpec{"classify": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "model": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{Type: "string"}, "pvcName": &runtime.SchemaSpec{Type: "string"}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"}}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"categories": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Description: "The 14 classification categories emitted by the mmbert intent classifier.", Enum: []string{"CLASSIFY_CATEGORY_UNSPECIFIED", "CLASSIFY_CATEGORY_MATH", "CLASSIFY_CATEGORY_PHYSICS", "CLASSIFY_CATEGORY_CHEMISTRY", "CLASSIFY_CATEGORY_BIOLOGY", "CLASSIFY_CATEGORY_COMPUTER_SCIENCE", "CLASSIFY_CATEGORY_HISTORY", "CLASSIFY_CATEGORY_ECONOMICS", "CLASSIFY_CATEGORY_BUSINESS", "CLASSIFY_CATEGORY_LAW", "CLASSIFY_CATEGORY_HEALTH", "CLASSIFY_CATEGORY_PSYCHOLOGY", "CLASSIFY_CATEGORY_PHILOSOPHY", "CLASSIFY_CATEGORY_OTHER", "CLASSIFY_CATEGORY_UNKNOWN"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}}}}}, "complexity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "model": &runtime.SchemaSpec{Type: "object", Description: "Optional. Model download for the complexity signal. Required when the\ncomplexity signal is enabled. Must be identical to embeddings.model when\nboth are enabled — complexity derives its vectors from the embedding model.", Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{Type: "string"}, "pvcName": &runtime.SchemaSpec{Type: "string"}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"}}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Description: "ComplexitySignal carries only hard/easy candidates + threshold. The level\n(easy/medium/hard) is NOT chosen at signal definition time; instead a\ndecision picks it via signal_refs[].complexity_level.", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "easyCandidates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "hardCandidates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "name": &runtime.SchemaSpec{Type: "string"}, "threshold": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}}}, "context": &runtime.SchemaSpec{Type: "object", Description: "Per-signal-class master switch.\nnone may be enabled, in which case only the fallback decision applies.", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "maxTokens": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "minTokens": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "name": &runtime.SchemaSpec{Type: "string"}}}}}}, "decisions": &runtime.SchemaSpec{Type: "array", Description: "Optional. User-defined routing rules; empty means only the fallback\ndecision applies.", Items: &runtime.SchemaSpec{Type: "object", Description: "Decision and fallback. fallback is the trailing empty-condition decision.", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string", Enum: []string{"SIGNAL_COMBINATION_OPERATOR_UNSPECIFIED", "SIGNAL_COMBINATION_OPERATOR_AND", "SIGNAL_COMBINATION_OPERATOR_OR", "SIGNAL_COMBINATION_OPERATOR_NOT"}}, "priority": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "signalRefs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"complexityLevel": &runtime.SchemaSpec{Type: "string", Description: "Required for complexity signals; must be unset for other signal kinds.", Enum: []string{"COMPLEXITY_LEVEL_UNSPECIFIED", "COMPLEXITY_LEVEL_EASY", "COMPLEXITY_LEVEL_MEDIUM", "COMPLEXITY_LEVEL_HARD"}}, "kind": &runtime.SchemaSpec{Type: "string", Enum: []string{"SIGNAL_KIND_UNSPECIFIED", "SIGNAL_KIND_CONTEXT", "SIGNAL_KIND_EMBEDDING", "SIGNAL_KIND_COMPLEXITY", "SIGNAL_KIND_DOMAIN"}}, "name": &runtime.SchemaSpec{Type: "string"}}}}, "target": &runtime.SchemaSpec{Type: "object", Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}}}}, "embeddings": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "model": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{Type: "string"}, "pvcName": &runtime.SchemaSpec{Type: "string"}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"}}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aggregationMethod": &runtime.SchemaSpec{Type: "string", Description: "AggregationMethod controls how multiple embedding candidate scores are\ncombined into a single match decision. Mirrors VSR's AggregationMethod.", Enum: []string{"AGGREGATION_METHOD_UNSPECIFIED", "AGGREGATION_METHOD_MEAN", "AGGREGATION_METHOD_MAX", "AGGREGATION_METHOD_ANY"}}, "candidates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "threshold": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}}}, "fallback": &runtime.SchemaSpec{Type: "object", Description: "Required. The empty-condition fallback decision target.", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}}}, "wasm": &runtime.SchemaSpec{Type: "object", Description: "WASM-specific config. Used when strategy == WASM.", Properties: map[string]*runtime.SchemaSpec{"fallback": &runtime.SchemaSpec{Type: "object", Description: "Required. The fallback model when no rule matches.", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Description: "A single WASM model-selection rule. The auto-model plugin reads \"name\"\n(not \"id\") as the rule identifier.", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "expression": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "target": &runtime.SchemaSpec{Type: "object", Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "spec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+						Type:        "boolean",
+						Description: "just for display in the UI, not used in routing.\nuse RPC UpdateAutoRouteStatus method to enable/disable the auto-route.",
+					}, "strategy": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "Routing strategy. UNSPECIFIED defaults to VSR (normalized in validate).",
+						Enum:        []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"},
+					}, "vsr": &runtime.SchemaSpec{
+						Type:        "object",
+						Description: "VSR-specific config. Used when strategy == VSR.",
+						Properties: map[string]*runtime.SchemaSpec{"classify": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "model": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "pvcName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "source": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"},
+								}},
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"categories": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type:        "string",
+											Description: "The 14 classification categories emitted by the mmbert intent classifier.",
+											Enum:        []string{"CLASSIFY_CATEGORY_UNSPECIFIED", "CLASSIFY_CATEGORY_MATH", "CLASSIFY_CATEGORY_PHYSICS", "CLASSIFY_CATEGORY_CHEMISTRY", "CLASSIFY_CATEGORY_BIOLOGY", "CLASSIFY_CATEGORY_COMPUTER_SCIENCE", "CLASSIFY_CATEGORY_HISTORY", "CLASSIFY_CATEGORY_ECONOMICS", "CLASSIFY_CATEGORY_BUSINESS", "CLASSIFY_CATEGORY_LAW", "CLASSIFY_CATEGORY_HEALTH", "CLASSIFY_CATEGORY_PSYCHOLOGY", "CLASSIFY_CATEGORY_PHILOSOPHY", "CLASSIFY_CATEGORY_OTHER", "CLASSIFY_CATEGORY_UNKNOWN"},
+										},
+									}, "description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						}, "complexity": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "model": &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "Optional. Model download for the complexity signal. Required when the\ncomplexity signal is enabled. Must be identical to embeddings.model when\nboth are enabled — complexity derives its vectors from the embedding model.",
+								Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "pvcName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "source": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"},
+								}},
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type:        "object",
+									Description: "ComplexitySignal carries only hard/easy candidates + threshold. The level\n(easy/medium/hard) is NOT chosen at signal definition time; instead a\ndecision picks it via signal_refs[].complexity_level.",
+									Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "easyCandidates": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "hardCandidates": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "threshold": &runtime.SchemaSpec{
+										Type:   "number",
+										Format: "double",
+									}},
+								},
+							}},
+						}, "context": &runtime.SchemaSpec{
+							Type:        "object",
+							Description: "Per-signal-class master switch.\nnone may be enabled, in which case only the fallback decision applies.",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "maxTokens": &runtime.SchemaSpec{
+										Type:   "integer",
+										Format: "int32",
+									}, "minTokens": &runtime.SchemaSpec{
+										Type:   "integer",
+										Format: "int32",
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						}, "decisions": &runtime.SchemaSpec{
+							Type:        "array",
+							Description: "Optional. User-defined routing rules; empty means only the fallback\ndecision applies.",
+							Items: &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "Decision and fallback. fallback is the trailing empty-condition decision.",
+								Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+									Type: "string",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "operator": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"SIGNAL_COMBINATION_OPERATOR_UNSPECIFIED", "SIGNAL_COMBINATION_OPERATOR_AND", "SIGNAL_COMBINATION_OPERATOR_OR", "SIGNAL_COMBINATION_OPERATOR_NOT"},
+								}, "priority": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "signalRefs": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"complexityLevel": &runtime.SchemaSpec{
+											Type:        "string",
+											Description: "Required for complexity signals; must be unset for other signal kinds.",
+											Enum:        []string{"COMPLEXITY_LEVEL_UNSPECIFIED", "COMPLEXITY_LEVEL_EASY", "COMPLEXITY_LEVEL_MEDIUM", "COMPLEXITY_LEVEL_HARD"},
+										}, "kind": &runtime.SchemaSpec{
+											Type: "string",
+											Enum: []string{"SIGNAL_KIND_UNSPECIFIED", "SIGNAL_KIND_CONTEXT", "SIGNAL_KIND_EMBEDDING", "SIGNAL_KIND_COMPLEXITY", "SIGNAL_KIND_DOMAIN"},
+										}, "name": &runtime.SchemaSpec{
+											Type: "string",
+										}},
+									},
+								}, "target": &runtime.SchemaSpec{
+									Type:        "object",
+									Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).",
+									Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+									}, "maasModelId": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+									}},
+								}},
+							},
+						}, "embeddings": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "model": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "pvcName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "source": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"},
+								}},
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"aggregationMethod": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "AggregationMethod controls how multiple embedding candidate scores are\ncombined into a single match decision. Mirrors VSR's AggregationMethod.",
+										Enum:        []string{"AGGREGATION_METHOD_UNSPECIFIED", "AGGREGATION_METHOD_MEAN", "AGGREGATION_METHOD_MAX", "AGGREGATION_METHOD_ANY"},
+									}, "candidates": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "threshold": &runtime.SchemaSpec{
+										Type:   "number",
+										Format: "double",
+									}},
+								},
+							}},
+						}, "fallback": &runtime.SchemaSpec{
+							Type:        "object",
+							Description: "Required. The empty-condition fallback decision target.",
+							Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+							}, "maasModelId": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+							}},
+						}},
+					}, "wasm": &runtime.SchemaSpec{
+						Type:        "object",
+						Description: "WASM-specific config. Used when strategy == WASM.",
+						Properties: map[string]*runtime.SchemaSpec{"fallback": &runtime.SchemaSpec{
+							Type:        "object",
+							Description: "Required. The fallback model when no rule matches.",
+							Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+							}, "maasModelId": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+							}},
+						}, "rules": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "A single WASM model-selection rule. The auto-model plugin reads \"name\"\n(not \"id\") as the rule identifier.",
+								Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+									Type: "string",
+								}, "enabled": &runtime.SchemaSpec{
+									Type: "boolean",
+								}, "expression": &runtime.SchemaSpec{
+									Type: "string",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "target": &runtime.SchemaSpec{
+									Type:        "object",
+									Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).",
+									Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+									}, "maasModelId": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+									}},
+								}},
+							},
+						}},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "delete-auto-route",
 		Short:       "DeleteAutoRoute removes the AutoRoute from a cluster: deletes the",
 		OperationID: "AutoRouteManagement_DeleteAutoRoute",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes/{cluster}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "strategy", Flag: "strategy", In: "query", GoType: "string", Help: "strategy (query, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM)", Required: false, Default: "STRATEGY_UNSPECIFIED", Enum: []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "strategy",
+			Flag:    "strategy",
+			In:      "query",
+			GoType:  "string",
+			Help:    "strategy (query, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM)",
+			Default: "STRATEGY_UNSPECIFIED",
+			Enum:    []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "get-auto-route",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AutoRouteManagement_GetAutoRoute",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes/{cluster}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "strategy", Flag: "strategy", In: "query", GoType: "string", Help: "strategy (query, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM)", Required: false, Default: "STRATEGY_UNSPECIFIED", Enum: []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "strategy",
+			Flag:    "strategy",
+			In:      "query",
+			GoType:  "string",
+			Help:    "strategy (query, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM)",
+			Default: "STRATEGY_UNSPECIFIED",
+			Enum:    []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "list-auto-routes",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AutoRouteManagement_ListAutoRoutes",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "strategy", Flag: "strategy", In: "query", GoType: "string", Help: "Optional filter by strategy. UNSPECIFIED means list all strategies. (query, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM)", Required: false, Default: "STRATEGY_UNSPECIFIED", Enum: []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:    "strategy",
+			Flag:    "strategy",
+			In:      "query",
+			GoType:  "string",
+			Help:    "Optional filter by strategy. UNSPECIFIED means list all strategies. (query, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM)",
+			Default: "STRATEGY_UNSPECIFIED",
+			Enum:    []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"status.phase", "cluster", "createdAt", "updatedAt"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"status.phase", "cluster", "createdAt", "updatedAt"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "list-model-servings",
 		Short:       "Lists WS self-deployed model servings in a cluster (cluster-scoped, no",
 		OperationID: "AutoRouteManagement_ListModelServings",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes/{cluster}/model-servings",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "accessModelName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "accessModelName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "list-router-models",
 		Short:       "Returns the router model catalog (embedding + classify) for the frontend",
 		OperationID: "AutoRouteManagement_ListRouterModels",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-route-models",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"category", "modelPath", "modelType", "repoId"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"category", "modelPath", "modelType", "repoId"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "update-auto-route",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AutoRouteManagement_UpdateAutoRoute",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes/{cluster}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean", Description: "just for display in the UI, not used in routing.\nuse RPC UpdateAutoRouteStatus method to enable/disable the auto-route."}, "strategy": &runtime.SchemaSpec{Type: "string", Description: "Routing strategy. UNSPECIFIED defaults to VSR (normalized in validate).", Enum: []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"}}, "vsr": &runtime.SchemaSpec{Type: "object", Description: "VSR-specific config. Used when strategy == VSR.", Properties: map[string]*runtime.SchemaSpec{"classify": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "model": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{Type: "string"}, "pvcName": &runtime.SchemaSpec{Type: "string"}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"}}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"categories": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Description: "The 14 classification categories emitted by the mmbert intent classifier.", Enum: []string{"CLASSIFY_CATEGORY_UNSPECIFIED", "CLASSIFY_CATEGORY_MATH", "CLASSIFY_CATEGORY_PHYSICS", "CLASSIFY_CATEGORY_CHEMISTRY", "CLASSIFY_CATEGORY_BIOLOGY", "CLASSIFY_CATEGORY_COMPUTER_SCIENCE", "CLASSIFY_CATEGORY_HISTORY", "CLASSIFY_CATEGORY_ECONOMICS", "CLASSIFY_CATEGORY_BUSINESS", "CLASSIFY_CATEGORY_LAW", "CLASSIFY_CATEGORY_HEALTH", "CLASSIFY_CATEGORY_PSYCHOLOGY", "CLASSIFY_CATEGORY_PHILOSOPHY", "CLASSIFY_CATEGORY_OTHER", "CLASSIFY_CATEGORY_UNKNOWN"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}}}}}, "complexity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "model": &runtime.SchemaSpec{Type: "object", Description: "Optional. Model download for the complexity signal. Required when the\ncomplexity signal is enabled. Must be identical to embeddings.model when\nboth are enabled — complexity derives its vectors from the embedding model.", Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{Type: "string"}, "pvcName": &runtime.SchemaSpec{Type: "string"}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"}}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Description: "ComplexitySignal carries only hard/easy candidates + threshold. The level\n(easy/medium/hard) is NOT chosen at signal definition time; instead a\ndecision picks it via signal_refs[].complexity_level.", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "easyCandidates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "hardCandidates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "name": &runtime.SchemaSpec{Type: "string"}, "threshold": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}}}, "context": &runtime.SchemaSpec{Type: "object", Description: "Per-signal-class master switch.\nnone may be enabled, in which case only the fallback decision applies.", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "maxTokens": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "minTokens": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "name": &runtime.SchemaSpec{Type: "string"}}}}}}, "decisions": &runtime.SchemaSpec{Type: "array", Description: "Optional. User-defined routing rules; empty means only the fallback\ndecision applies.", Items: &runtime.SchemaSpec{Type: "object", Description: "Decision and fallback. fallback is the trailing empty-condition decision.", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string", Enum: []string{"SIGNAL_COMBINATION_OPERATOR_UNSPECIFIED", "SIGNAL_COMBINATION_OPERATOR_AND", "SIGNAL_COMBINATION_OPERATOR_OR", "SIGNAL_COMBINATION_OPERATOR_NOT"}}, "priority": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "signalRefs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"complexityLevel": &runtime.SchemaSpec{Type: "string", Description: "Required for complexity signals; must be unset for other signal kinds.", Enum: []string{"COMPLEXITY_LEVEL_UNSPECIFIED", "COMPLEXITY_LEVEL_EASY", "COMPLEXITY_LEVEL_MEDIUM", "COMPLEXITY_LEVEL_HARD"}}, "kind": &runtime.SchemaSpec{Type: "string", Enum: []string{"SIGNAL_KIND_UNSPECIFIED", "SIGNAL_KIND_CONTEXT", "SIGNAL_KIND_EMBEDDING", "SIGNAL_KIND_COMPLEXITY", "SIGNAL_KIND_DOMAIN"}}, "name": &runtime.SchemaSpec{Type: "string"}}}}, "target": &runtime.SchemaSpec{Type: "object", Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}}}}, "embeddings": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "model": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{Type: "string"}, "pvcName": &runtime.SchemaSpec{Type: "string"}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"}}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aggregationMethod": &runtime.SchemaSpec{Type: "string", Description: "AggregationMethod controls how multiple embedding candidate scores are\ncombined into a single match decision. Mirrors VSR's AggregationMethod.", Enum: []string{"AGGREGATION_METHOD_UNSPECIFIED", "AGGREGATION_METHOD_MEAN", "AGGREGATION_METHOD_MAX", "AGGREGATION_METHOD_ANY"}}, "candidates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "threshold": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}}}, "fallback": &runtime.SchemaSpec{Type: "object", Description: "Required. The empty-condition fallback decision target.", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}}}, "wasm": &runtime.SchemaSpec{Type: "object", Description: "WASM-specific config. Used when strategy == WASM.", Properties: map[string]*runtime.SchemaSpec{"fallback": &runtime.SchemaSpec{Type: "object", Description: "Required. The fallback model when no rule matches.", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Description: "A single WASM model-selection rule. The auto-model plugin reads \"name\"\n(not \"id\") as the rule identifier.", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "expression": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "target": &runtime.SchemaSpec{Type: "object", Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).", Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{Type: "string", Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster."}, "maasModelId": &runtime.SchemaSpec{Type: "string", Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name."}}}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+						Type:        "boolean",
+						Description: "just for display in the UI, not used in routing.\nuse RPC UpdateAutoRouteStatus method to enable/disable the auto-route.",
+					}, "strategy": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "Routing strategy. UNSPECIFIED defaults to VSR (normalized in validate).",
+						Enum:        []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"},
+					}, "vsr": &runtime.SchemaSpec{
+						Type:        "object",
+						Description: "VSR-specific config. Used when strategy == VSR.",
+						Properties: map[string]*runtime.SchemaSpec{"classify": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "model": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "pvcName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "source": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"},
+								}},
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"categories": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type:        "string",
+											Description: "The 14 classification categories emitted by the mmbert intent classifier.",
+											Enum:        []string{"CLASSIFY_CATEGORY_UNSPECIFIED", "CLASSIFY_CATEGORY_MATH", "CLASSIFY_CATEGORY_PHYSICS", "CLASSIFY_CATEGORY_CHEMISTRY", "CLASSIFY_CATEGORY_BIOLOGY", "CLASSIFY_CATEGORY_COMPUTER_SCIENCE", "CLASSIFY_CATEGORY_HISTORY", "CLASSIFY_CATEGORY_ECONOMICS", "CLASSIFY_CATEGORY_BUSINESS", "CLASSIFY_CATEGORY_LAW", "CLASSIFY_CATEGORY_HEALTH", "CLASSIFY_CATEGORY_PSYCHOLOGY", "CLASSIFY_CATEGORY_PHILOSOPHY", "CLASSIFY_CATEGORY_OTHER", "CLASSIFY_CATEGORY_UNKNOWN"},
+										},
+									}, "description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						}, "complexity": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "model": &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "Optional. Model download for the complexity signal. Required when the\ncomplexity signal is enabled. Must be identical to embeddings.model when\nboth are enabled — complexity derives its vectors from the embedding model.",
+								Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "pvcName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "source": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"},
+								}},
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type:        "object",
+									Description: "ComplexitySignal carries only hard/easy candidates + threshold. The level\n(easy/medium/hard) is NOT chosen at signal definition time; instead a\ndecision picks it via signal_refs[].complexity_level.",
+									Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "easyCandidates": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "hardCandidates": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "threshold": &runtime.SchemaSpec{
+										Type:   "number",
+										Format: "double",
+									}},
+								},
+							}},
+						}, "context": &runtime.SchemaSpec{
+							Type:        "object",
+							Description: "Per-signal-class master switch.\nnone may be enabled, in which case only the fallback decision applies.",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "maxTokens": &runtime.SchemaSpec{
+										Type:   "integer",
+										Format: "int32",
+									}, "minTokens": &runtime.SchemaSpec{
+										Type:   "integer",
+										Format: "int32",
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						}, "decisions": &runtime.SchemaSpec{
+							Type:        "array",
+							Description: "Optional. User-defined routing rules; empty means only the fallback\ndecision applies.",
+							Items: &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "Decision and fallback. fallback is the trailing empty-condition decision.",
+								Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+									Type: "string",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "operator": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"SIGNAL_COMBINATION_OPERATOR_UNSPECIFIED", "SIGNAL_COMBINATION_OPERATOR_AND", "SIGNAL_COMBINATION_OPERATOR_OR", "SIGNAL_COMBINATION_OPERATOR_NOT"},
+								}, "priority": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "signalRefs": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"complexityLevel": &runtime.SchemaSpec{
+											Type:        "string",
+											Description: "Required for complexity signals; must be unset for other signal kinds.",
+											Enum:        []string{"COMPLEXITY_LEVEL_UNSPECIFIED", "COMPLEXITY_LEVEL_EASY", "COMPLEXITY_LEVEL_MEDIUM", "COMPLEXITY_LEVEL_HARD"},
+										}, "kind": &runtime.SchemaSpec{
+											Type: "string",
+											Enum: []string{"SIGNAL_KIND_UNSPECIFIED", "SIGNAL_KIND_CONTEXT", "SIGNAL_KIND_EMBEDDING", "SIGNAL_KIND_COMPLEXITY", "SIGNAL_KIND_DOMAIN"},
+										}, "name": &runtime.SchemaSpec{
+											Type: "string",
+										}},
+									},
+								}, "target": &runtime.SchemaSpec{
+									Type:        "object",
+									Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).",
+									Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+									}, "maasModelId": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+									}},
+								}},
+							},
+						}, "embeddings": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "model": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"modelName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "pvcName": &runtime.SchemaSpec{
+									Type: "string",
+								}, "source": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"ROUTER_MODEL_SOURCE_UNSPECIFIED", "ROUTER_MODEL_SOURCE_DATASET", "ROUTER_MODEL_SOURCE_USER_PVC"},
+								}},
+							}, "rules": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"aggregationMethod": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "AggregationMethod controls how multiple embedding candidate scores are\ncombined into a single match decision. Mirrors VSR's AggregationMethod.",
+										Enum:        []string{"AGGREGATION_METHOD_UNSPECIFIED", "AGGREGATION_METHOD_MEAN", "AGGREGATION_METHOD_MAX", "AGGREGATION_METHOD_ANY"},
+									}, "candidates": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "description": &runtime.SchemaSpec{
+										Type: "string",
+									}, "name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "threshold": &runtime.SchemaSpec{
+										Type:   "number",
+										Format: "double",
+									}},
+								},
+							}},
+						}, "fallback": &runtime.SchemaSpec{
+							Type:        "object",
+							Description: "Required. The empty-condition fallback decision target.",
+							Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+							}, "maasModelId": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+							}},
+						}},
+					}, "wasm": &runtime.SchemaSpec{
+						Type:        "object",
+						Description: "WASM-specific config. Used when strategy == WASM.",
+						Properties: map[string]*runtime.SchemaSpec{"fallback": &runtime.SchemaSpec{
+							Type:        "object",
+							Description: "Required. The fallback model when no rule matches.",
+							Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+							}, "maasModelId": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+							}},
+						}, "rules": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "A single WASM model-selection rule. The auto-model plugin reads \"name\"\n(not \"id\") as the rule identifier.",
+								Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+									Type: "string",
+								}, "enabled": &runtime.SchemaSpec{
+									Type: "boolean",
+								}, "expression": &runtime.SchemaSpec{
+									Type: "string",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "target": &runtime.SchemaSpec{
+									Type:        "object",
+									Description: "RouteTarget intentionally avoids oneof: CSP mode keeps the two fields mutually\nexclusive, but WS mode allows both to coexist (one target may set maas_model_id\nfor the metered path AND custom_model_name for the self-hosted path).",
+									Properties: map[string]*runtime.SchemaSpec{"customModelName": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "WS / self-hosted non-metered path. Must be a model name Knoway can already\nroute in the target cluster.",
+									}, "maasModelId": &runtime.SchemaSpec{
+										Type:        "string",
+										Description: "CSP/MAAS metered path. Accepts either a Hydra MAAS model ID, or pre-resolved public/<id> name.",
+									}},
+								}},
+							},
+						}},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "AutoRouteManagement",
 		Use:         "update-auto-route-status",
 		Short:       "当前 API 模式：Any",
 		OperationID: "AutoRouteManagement_UpdateAutoRouteStatus",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/auto-routes/{cluster}/status",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "strategy": &runtime.SchemaSpec{Type: "string", Enum: []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "strategy": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"STRATEGY_UNSPECIFIED", "STRATEGY_VSR", "STRATEGY_WASM"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-prerequisite",
 		Short:       "当前 API 模式：WS",
 		OperationID: "Cluster_GetPrerequisite",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/prerequisites/{prerequisite}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "prerequisite", Flag: "prerequisite", In: "path", GoType: "string", Help: "prerequisite (path, required, one of: PREREQUISITE_UNSPECIFIED|PREREQUISITE_PREFLIGHT)", Required: true, Enum: []string{"PREREQUISITE_UNSPECIFIED", "PREREQUISITE_PREFLIGHT"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prerequisite",
+			Flag:     "prerequisite",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prerequisite (path, required, one of: PREREQUISITE_UNSPECIFIED|PREREQUISITE_PREFLIGHT)",
+			Required: true,
+			Enum:     []string{"PREREQUISITE_UNSPECIFIED", "PREREQUISITE_PREFLIGHT"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Core",
 		Use:         "list-role-permissions-by-workspace-for-current-user",
 		Short:       "当前 API 模式：WS",
 		OperationID: "Core_ListRolePermissionsByWorkspaceForCurrentUser",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/permissions",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "permissions",
 		},
-		Output: runtime.OutputHints{ListPath: "permissions"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "admin-list-cluster",
 		Short:       "当前 API 模式：Any",
 		OperationID: "CoreService_AdminListCluster",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/clusters",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "agentInstalled", "baseUrl", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "agentInstalled", "baseUrl", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "admin-list-constants",
 		Short:       "当前 API 模式：Any",
@@ -1188,24 +4303,60 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/constants",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "admin-list-persistent-volume-claims",
 		Short:       "AdminListPersistentVolumeClaims lists PVCs in a cluster.",
 		OperationID: "CoreService_AdminListPersistentVolumeClaims",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/clusters/{cluster}/persistentvolumeclaims",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "capacity", "createdAt", "storageClassName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "capacity", "createdAt", "storageClassName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "get-analysis-uri",
 		Short:       "当前 API 模式：Any",
@@ -1213,51 +4364,73 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/analysis-uri",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "get-export-uri",
 		Short:       "当前 API 模式：Any",
 		OperationID: "CoreService_GetExportURI",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/export-uri",
-		Params: []runtime.ParamSpec{
-			{Name: "module", Flag: "module", In: "query", GoType: "string", Help: "module (query, one of: EXPORT_MODULE_UNSPECIFIED|EXPORT_MODULE_AI_AUDIT_LOG)", Required: false, Default: "EXPORT_MODULE_UNSPECIFIED", Enum: []string{"EXPORT_MODULE_UNSPECIFIED", "EXPORT_MODULE_AI_AUDIT_LOG"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "module",
+			Flag:    "module",
+			In:      "query",
+			GoType:  "string",
+			Help:    "module (query, one of: EXPORT_MODULE_UNSPECIFIED|EXPORT_MODULE_AI_AUDIT_LOG)",
+			Default: "EXPORT_MODULE_UNSPECIFIED",
+			Enum:    []string{"EXPORT_MODULE_UNSPECIFIED", "EXPORT_MODULE_AI_AUDIT_LOG"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "list-model-gpu-info",
 		Short:       "ListModelGPUInfo returns the mapping between model access names and their deployed GPU types.",
 		OperationID: "CoreService_ListModelGPUInfo",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/model-gpu-info",
-		Params: []runtime.ParamSpec{
-			{Name: "accessModelName", Flag: "access-model-name", In: "query", GoType: "string", Help: "accessModelName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "accessModelName",
+			Flag:   "access-model-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "accessModelName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "accessModelName", "cluster", "lwsName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "accessModelName", "cluster", "lwsName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "list-node-gpu-info",
 		Short:       "ListNodeGPUInfo returns GPU hardware info (product, memory) for all nodes across clusters.",
 		OperationID: "CoreService_ListNodeGPUInfo",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/node-gpu-info",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"clusterName", "gpuCount", "gpuMemory", "gpuProduct", "nodeName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"clusterName", "gpuCount", "gpuMemory", "gpuProduct", "nodeName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CoreService",
 		Use:         "list-platform-role-permissions-for-current-user",
 		Short:       "当前 API 模式：Any",
 		OperationID: "CoreService_ListPlatformRolePermissionsForCurrentUser",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/permissions",
-		Output:      runtime.OutputHints{ListPath: "permissions"},
+		Output: runtime.OutputHints{
+			ListPath: "permissions",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CostMockConfigManagement",
 		Use:         "create-cost-mock-config",
 		Short:       "当前 API 模式：Any",
@@ -1266,29 +4439,141 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/cost-mock-config",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"config": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"excludedGpuCostKeys": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "gpus": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "count": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "depreciationStartTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}, "depreciationStatus": &runtime.SchemaSpec{Type: "string", Description: "depreciation_status and hourly_depreciation are calculated when the\nconfiguration is returned and must not be persisted from user input.", Enum: []string{"DEPRECIATION_STATUS_UNSPECIFIED", "PENDING", "ACTIVE", "EXPIRED"}}, "hourlyDepreciation": &runtime.SchemaSpec{Type: "number", Format: "double"}, "memory": &runtime.SchemaSpec{Type: "string"}, "nodeName": &runtime.SchemaSpec{Type: "string"}, "price": &runtime.SchemaSpec{Type: "number", Format: "double"}, "product": &runtime.SchemaSpec{Type: "string"}, "purchasePrice": &runtime.SchemaSpec{Type: "number", Description: "purchase_price and residual_value are amounts for one physical GPU.", Format: "double"}, "residualValue": &runtime.SchemaSpec{Type: "number", Format: "double"}, "usefulLifeMonths": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "upstreamTokenPrices": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cachedPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputAudioPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputImagePrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "maasModelName": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "outPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputAudioPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputImagePrice": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}, "upstreamTotalTokenPrices": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cachedTokenHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "expirationTime": &runtime.SchemaSpec{Type: "string"}, "inputAudioHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputImageHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputTokenHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "maasModelName": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "outputAudioHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputImageHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputTokenHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"config": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"excludedGpuCostKeys": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "gpus": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "count": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "depreciationStartTime": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "date-time",
+							}, "depreciationStatus": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "depreciation_status and hourly_depreciation are calculated when the\nconfiguration is returned and must not be persisted from user input.",
+								Enum:        []string{"DEPRECIATION_STATUS_UNSPECIFIED", "PENDING", "ACTIVE", "EXPIRED"},
+							}, "hourlyDepreciation": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "memory": &runtime.SchemaSpec{
+								Type: "string",
+							}, "nodeName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "price": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "product": &runtime.SchemaSpec{
+								Type: "string",
+							}, "purchasePrice": &runtime.SchemaSpec{
+								Type:        "number",
+								Description: "purchase_price and residual_value are amounts for one physical GPU.",
+								Format:      "double",
+							}, "residualValue": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "usefulLifeMonths": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}},
+						},
+					}, "upstreamTokenPrices": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"cachedPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputAudioPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputImagePrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "maasModelName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "outPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputAudioPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputImagePrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}},
+						},
+					}, "upstreamTotalTokenPrices": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"cachedTokenHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "expirationTime": &runtime.SchemaSpec{
+								Type: "string",
+							}, "inputAudioHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputImageHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputTokenHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "maasModelName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "outputAudioHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputImageHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputTokenHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}},
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "excludedGpuCostKeys"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CostMockConfigManagement",
 		Use:         "delete-cost-mock-config",
 		Short:       "当前 API 模式：Any",
 		OperationID: "CostMockConfigManagement_DeleteCostMockConfig",
 		Method:      "DELETE",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/cost-mock-config",
-		Output:      runtime.OutputHints{ListPath: "excludedGpuCostKeys"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CostMockConfigManagement",
 		Use:         "get-cost-mock-config",
 		Short:       "当前 API 模式：Any",
 		OperationID: "CostMockConfigManagement_GetCostMockConfig",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/cost-mock-config",
-		Output:      runtime.OutputHints{ListPath: "excludedGpuCostKeys"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CostMockConfigManagement",
 		Use:         "update-cost-mock-config",
 		Short:       "当前 API 模式：Any",
@@ -1297,11 +4582,125 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/cost-mock-config",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"config": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"excludedGpuCostKeys": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "gpus": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "count": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "depreciationStartTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}, "depreciationStatus": &runtime.SchemaSpec{Type: "string", Description: "depreciation_status and hourly_depreciation are calculated when the\nconfiguration is returned and must not be persisted from user input.", Enum: []string{"DEPRECIATION_STATUS_UNSPECIFIED", "PENDING", "ACTIVE", "EXPIRED"}}, "hourlyDepreciation": &runtime.SchemaSpec{Type: "number", Format: "double"}, "memory": &runtime.SchemaSpec{Type: "string"}, "nodeName": &runtime.SchemaSpec{Type: "string"}, "price": &runtime.SchemaSpec{Type: "number", Format: "double"}, "product": &runtime.SchemaSpec{Type: "string"}, "purchasePrice": &runtime.SchemaSpec{Type: "number", Description: "purchase_price and residual_value are amounts for one physical GPU.", Format: "double"}, "residualValue": &runtime.SchemaSpec{Type: "number", Format: "double"}, "usefulLifeMonths": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "upstreamTokenPrices": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cachedPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputAudioPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputImagePrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "maasModelName": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "outPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputAudioPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputImagePrice": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}, "upstreamTotalTokenPrices": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cachedTokenHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "expirationTime": &runtime.SchemaSpec{Type: "string"}, "inputAudioHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputImageHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "inputTokenHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "maasModelName": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "outputAudioHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputImageHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}, "outputTokenHourlyPrice": &runtime.SchemaSpec{Type: "number", Format: "double"}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"config": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"excludedGpuCostKeys": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "gpus": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "count": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "depreciationStartTime": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "date-time",
+							}, "depreciationStatus": &runtime.SchemaSpec{
+								Type:        "string",
+								Description: "depreciation_status and hourly_depreciation are calculated when the\nconfiguration is returned and must not be persisted from user input.",
+								Enum:        []string{"DEPRECIATION_STATUS_UNSPECIFIED", "PENDING", "ACTIVE", "EXPIRED"},
+							}, "hourlyDepreciation": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "memory": &runtime.SchemaSpec{
+								Type: "string",
+							}, "nodeName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "price": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "product": &runtime.SchemaSpec{
+								Type: "string",
+							}, "purchasePrice": &runtime.SchemaSpec{
+								Type:        "number",
+								Description: "purchase_price and residual_value are amounts for one physical GPU.",
+								Format:      "double",
+							}, "residualValue": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "usefulLifeMonths": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}},
+						},
+					}, "upstreamTokenPrices": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"cachedPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputAudioPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputImagePrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "maasModelName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "outPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputAudioPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputImagePrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}},
+						},
+					}, "upstreamTotalTokenPrices": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"cachedTokenHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "expirationTime": &runtime.SchemaSpec{
+								Type: "string",
+							}, "inputAudioHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputImageHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "inputTokenHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "maasModelName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "outputAudioHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputImageHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}, "outputTokenHourlyPrice": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "double",
+							}},
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "excludedGpuCostKeys"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "detect-kangaroo",
 		Short:       "DetectKangaroo returns whether the kangaroo is installed.",
@@ -1309,111 +4708,343 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/registries/kangaroo",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "get-image-info",
 		Short:       "GetImageInfo parses an image reference and resolves its registry metadata.",
 		OperationID: "Image_GetImageInfo",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/imageinfo",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "image", Flag: "image", In: "query", GoType: "string", Help: "image is the full image reference to resolve, e.g. \"registry.example.com/project/repo:tag\". (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "image",
+			Flag:   "image",
+			In:     "query",
+			GoType: "string",
+			Help:   "image is the full image reference to resolve, e.g. \"registry.example.com/project/repo:tag\". (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-artifacts",
 		Short:       "ListArtifacts returns a list of tags of specified image",
 		OperationID: "Image_ListArtifacts",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/registries/{registry}/repositories/{repository}/artifacts",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "registry", Flag: "registry", In: "path", GoType: "string", Help: "Registry is registry name. (path, required)", Required: true},
-			{Name: "repository", Flag: "repository", In: "path", GoType: "string", Help: "Repository is image name. (path, required)", Required: true},
-			{Name: "project", Flag: "project", In: "query", GoType: "string", Help: "Project is the project to request. (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "registry",
+			Flag:     "registry",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Registry is registry name. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "repository",
+			Flag:     "repository",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Repository is image name. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "project",
+			Flag:   "project",
+			In:     "query",
+			GoType: "string",
+			Help:   "Project is the project to request. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "digest", "imageSize"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "digest", "imageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-projects",
 		Short:       "ListProjects returns a list of projects of specified registry",
 		OperationID: "Image_ListProjects",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/registries/{registry}/projects",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "registry", Flag: "registry", In: "path", GoType: "string", Help: "Registry is registry name. (path, required)", Required: true},
-			{Name: "public", Flag: "public", In: "query", GoType: "bool", Help: "Public is distinguish public projects and private projects. (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "onlyBind", Flag: "only-bind", In: "query", GoType: "bool", Help: "if true only return bound data. (query)", Required: false},
-			{Name: "all", Flag: "all", In: "query", GoType: "bool", Help: "if true return all projects. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "registry",
+			Flag:     "registry",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Registry is registry name. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "public",
+			Flag:   "public",
+			In:     "query",
+			GoType: "bool",
+			Help:   "Public is distinguish public projects and private projects. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "onlyBind",
+			Flag:   "only-bind",
+			In:     "query",
+			GoType: "bool",
+			Help:   "if true only return bound data. (query)",
+		}, runtime.ParamSpec{
+			Name:   "all",
+			Flag:   "all",
+			In:     "query",
+			GoType: "bool",
+			Help:   "if true return all projects. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "visible"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "visible"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-registries",
 		Short:       "ListRegistries returns a list of registries",
 		OperationID: "Image_ListRegistries",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/registries",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "global", Flag: "global", In: "query", GoType: "bool", Help: "Global is to list all global registries. (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "global",
+			Flag:   "global",
+			In:     "query",
+			GoType: "bool",
+			Help:   "Global is to list all global registries. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "host", "scope"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "host", "scope"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-repositories",
 		Short:       "ListRepositories returns a list of image names of specified project",
 		OperationID: "Image_ListRepositories",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/registries/{registry}/repositories",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "registry", Flag: "registry", In: "path", GoType: "string", Help: "Registry is registry name. (path, required)", Required: true},
-			{Name: "project", Flag: "project", In: "query", GoType: "string", Help: "Project is the project to request, \"/\" is a possible value. (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "registry",
+			Flag:     "registry",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Registry is registry name. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "project",
+			Flag:   "project",
+			In:     "query",
+			GoType: "string",
+			Help:   "Project is the project to request, \"/\" is a possible value. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "updateTimestamp"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "updateTimestamp"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-secrets",
 		Short:       "ListSecrets lists a secret under the namespaces of a specific cluster",
 		OperationID: "Image_ListSecrets",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/secrets",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "Cluster represents which cluster the secret belongs to. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "Namespace is the metadata.namespace of the referenced secret. (path, required)", Required: true},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "Type is used to filter secrets by type. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Cluster represents which cluster the secret belongs to. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Namespace is the metadata.namespace of the referenced secret. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "type",
+			Flag:   "type",
+			In:     "query",
+			GoType: "string",
+			Help:   "Type is used to filter secrets by type. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "type", "cluster"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "type", "cluster"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "MAASService",
 		Use:         "create-maas-model",
 		Short:       "当前 API 模式：Any",
@@ -1422,71 +5053,341 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/maas-models",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capabilityRoutes": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capabilities": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "upstreams": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{Type: "string"}, "baseUrl": &runtime.SchemaSpec{Type: "string"}, "capabilityPaths": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "modelId": &runtime.SchemaSpec{Type: "string"}, "status": &runtime.SchemaSpec{Type: "string", Enum: []string{"MAAS_BACKEND_STATUS_UNSPECIFIED", "MAAS_BACKEND_STATUS_HEALTHY", "MAAS_BACKEND_STATUS_FAILED"}}}}}}}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "loadBalanceConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"strategy": &runtime.SchemaSpec{Type: "string", Enum: []string{"LOAD_BALANCE_STRATEGY_UNSPECIFIED", "LOAD_BALANCE_STRATEGY_ROUND_ROBIN", "LOAD_BALANCE_STRATEGY_RANDOM", "LOAD_BALANCE_STRATEGY_WEIGHTED"}}, "weightedConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoints": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{Type: "string"}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}}}}, "modelId": &runtime.SchemaSpec{Type: "string"}, "ratelimitConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{Type: "string"}, "baseOn": &runtime.SchemaSpec{Type: "string", Enum: []string{"RATE_LIMIT_BASE_ON_UNSPECIFIED", "RATE_LIMIT_BASE_ON_API_KEY", "RATE_LIMIT_BASE_ON_WS"}}, "duration": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "limit": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "workspace": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}}, "tokenWeight": &runtime.SchemaSpec{Type: "string"}, "upstreamModels": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{Type: "string"}, "endpoint": &runtime.SchemaSpec{Type: "string"}, "modelId": &runtime.SchemaSpec{Type: "string"}, "status": &runtime.SchemaSpec{Type: "string", Enum: []string{"STATUS_UNSPECIFIED", "STATUS_HEALTHY", "STATUS_FAILED"}}}}}, "workspaceVisibility": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"scope": &runtime.SchemaSpec{Type: "string", Enum: []string{"MAAS_WORKSPACE_VISIBILITY_SCOPE_UNSPECIFIED", "MAAS_WORKSPACE_VISIBILITY_SCOPE_ALL", "MAAS_WORKSPACE_VISIBILITY_SCOPE_SPECIFIED"}}, "workspaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"capabilityRoutes": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"capabilities": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "upstreams": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{
+									Type: "string",
+								}, "baseUrl": &runtime.SchemaSpec{
+									Type: "string",
+								}, "capabilityPaths": &runtime.SchemaSpec{
+									Type: "object",
+									AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+										Schema: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									},
+								}, "modelId": &runtime.SchemaSpec{
+									Type: "string",
+								}, "status": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"MAAS_BACKEND_STATUS_UNSPECIFIED", "MAAS_BACKEND_STATUS_HEALTHY", "MAAS_BACKEND_STATUS_FAILED"},
+								}},
+							},
+						}},
+					},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "loadBalanceConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"strategy": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"LOAD_BALANCE_STRATEGY_UNSPECIFIED", "LOAD_BALANCE_STRATEGY_ROUND_ROBIN", "LOAD_BALANCE_STRATEGY_RANDOM", "LOAD_BALANCE_STRATEGY_WEIGHTED"},
+					}, "weightedConfig": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"endpoints": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{
+									Type: "string",
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}},
+					}},
+				}, "modelId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "ratelimitConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "rules": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{
+								Type: "string",
+							}, "baseOn": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"RATE_LIMIT_BASE_ON_UNSPECIFIED", "RATE_LIMIT_BASE_ON_API_KEY", "RATE_LIMIT_BASE_ON_WS"},
+							}, "duration": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "limit": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "workspace": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}},
+						},
+					}},
+				}, "tokenWeight": &runtime.SchemaSpec{
+					Type: "string",
+				}, "upstreamModels": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "endpoint": &runtime.SchemaSpec{
+							Type: "string",
+						}, "modelId": &runtime.SchemaSpec{
+							Type: "string",
+						}, "status": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"STATUS_UNSPECIFIED", "STATUS_HEALTHY", "STATUS_FAILED"},
+						}},
+					},
+				}, "workspaceVisibility": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"scope": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MAAS_WORKSPACE_VISIBILITY_SCOPE_UNSPECIFIED", "MAAS_WORKSPACE_VISIBILITY_SCOPE_ALL", "MAAS_WORKSPACE_VISIBILITY_SCOPE_SPECIFIED"},
+					}, "workspaces": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "capabilityRoutes"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "MAASService",
 		Use:         "get-maas-model",
 		Short:       "当前 API 模式：Any",
 		OperationID: "MAASService_GetMAASModel",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/maas-models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "模型ID (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "capabilityRoutes"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "模型ID (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "MAASService",
 		Use:         "list-maas-models",
 		Short:       "当前 API 模式：Any",
 		OperationID: "MAASService_ListMAASModels",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/maas-models",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "cluster", "enabled", "gatewayStatus", "tokenWeight"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "cluster", "enabled", "gatewayStatus", "tokenWeight"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "MAASService",
 		Use:         "update-maas-model",
 		Short:       "更新MAAS模型的限流，负载均衡配置",
 		OperationID: "MAASService_UpdateMAASModel",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/maas-models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "模型ID (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "模型ID (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capabilityRoutes": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capabilities": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "upstreams": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{Type: "string"}, "baseUrl": &runtime.SchemaSpec{Type: "string"}, "capabilityPaths": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "modelId": &runtime.SchemaSpec{Type: "string"}, "status": &runtime.SchemaSpec{Type: "string", Enum: []string{"MAAS_BACKEND_STATUS_UNSPECIFIED", "MAAS_BACKEND_STATUS_HEALTHY", "MAAS_BACKEND_STATUS_FAILED"}}}}}}}}, "loadBalanceConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"strategy": &runtime.SchemaSpec{Type: "string", Enum: []string{"LOAD_BALANCE_STRATEGY_UNSPECIFIED", "LOAD_BALANCE_STRATEGY_ROUND_ROBIN", "LOAD_BALANCE_STRATEGY_RANDOM", "LOAD_BALANCE_STRATEGY_WEIGHTED"}}, "weightedConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoints": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{Type: "string"}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}}}}, "ratelimitConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{Type: "string"}, "baseOn": &runtime.SchemaSpec{Type: "string", Enum: []string{"RATE_LIMIT_BASE_ON_UNSPECIFIED", "RATE_LIMIT_BASE_ON_API_KEY", "RATE_LIMIT_BASE_ON_WS"}}, "duration": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "limit": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "workspace": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}}, "tokenWeight": &runtime.SchemaSpec{Type: "string"}, "upstreamModels": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{Type: "string"}, "endpoint": &runtime.SchemaSpec{Type: "string"}, "modelId": &runtime.SchemaSpec{Type: "string"}, "status": &runtime.SchemaSpec{Type: "string", Enum: []string{"STATUS_UNSPECIFIED", "STATUS_HEALTHY", "STATUS_FAILED"}}}}}, "workspaceVisibility": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"scope": &runtime.SchemaSpec{Type: "string", Enum: []string{"MAAS_WORKSPACE_VISIBILITY_SCOPE_UNSPECIFIED", "MAAS_WORKSPACE_VISIBILITY_SCOPE_ALL", "MAAS_WORKSPACE_VISIBILITY_SCOPE_SPECIFIED"}}, "workspaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"capabilityRoutes": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"capabilities": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "upstreams": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{
+									Type: "string",
+								}, "baseUrl": &runtime.SchemaSpec{
+									Type: "string",
+								}, "capabilityPaths": &runtime.SchemaSpec{
+									Type: "object",
+									AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+										Schema: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									},
+								}, "modelId": &runtime.SchemaSpec{
+									Type: "string",
+								}, "status": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"MAAS_BACKEND_STATUS_UNSPECIFIED", "MAAS_BACKEND_STATUS_HEALTHY", "MAAS_BACKEND_STATUS_FAILED"},
+								}},
+							},
+						}},
+					},
+				}, "loadBalanceConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"strategy": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"LOAD_BALANCE_STRATEGY_UNSPECIFIED", "LOAD_BALANCE_STRATEGY_ROUND_ROBIN", "LOAD_BALANCE_STRATEGY_RANDOM", "LOAD_BALANCE_STRATEGY_WEIGHTED"},
+					}, "weightedConfig": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"endpoints": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{
+									Type: "string",
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}},
+					}},
+				}, "ratelimitConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "rules": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{
+								Type: "string",
+							}, "baseOn": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"RATE_LIMIT_BASE_ON_UNSPECIFIED", "RATE_LIMIT_BASE_ON_API_KEY", "RATE_LIMIT_BASE_ON_WS"},
+							}, "duration": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "limit": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "workspace": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}},
+						},
+					}},
+				}, "tokenWeight": &runtime.SchemaSpec{
+					Type: "string",
+				}, "upstreamModels": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"apiKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "endpoint": &runtime.SchemaSpec{
+							Type: "string",
+						}, "modelId": &runtime.SchemaSpec{
+							Type: "string",
+						}, "status": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"STATUS_UNSPECIFIED", "STATUS_HEALTHY", "STATUS_FAILED"},
+						}},
+					},
+				}, "workspaceVisibility": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"scope": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MAAS_WORKSPACE_VISIBILITY_SCOPE_UNSPECIFIED", "MAAS_WORKSPACE_VISIBILITY_SCOPE_ALL", "MAAS_WORKSPACE_VISIBILITY_SCOPE_SPECIFIED"},
+					}, "workspaces": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "capabilityRoutes"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "MAASService",
 		Use:         "update-maas-model-status",
 		Short:       "启用/禁用MAAS模型的体验功能",
 		OperationID: "MAASService_UpdateMAASModelStatus",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/maas-models/{modelId}/status",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "模型ID (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "模型ID (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enable": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enable": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "capabilityRoutes"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Management",
 		Use:         "get-web-search-agent-config",
 		Short:       "当前 API 模式：Any",
@@ -1494,25 +5395,31 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/web-search-agent/config",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Management",
 		Use:         "list-gpu-types",
 		Short:       "当前 API 模式：Any",
 		OperationID: "Management_ListGPUTypes",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/gpu-types",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"gpuName", "gpuType"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"gpuName", "gpuType"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Management",
 		Use:         "list-inference-runtimes",
 		Short:       "当前 API 模式：Any",
 		OperationID: "Management_ListInferenceRuntimes",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/inference-runtimes",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"distributedSupported", "leaderCommand", "runtimeCommand", "workerCommand"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"distributedSupported", "leaderCommand", "runtimeCommand", "workerCommand"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelConfigManagement",
 		Use:         "get-model-support-feature-config",
 		Short:       "当前 API 模式：Any",
@@ -1520,36 +5427,75 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-support-features/config",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelManagement",
 		Use:         "get-model",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ModelManagement_GetModel",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelManagement",
 		Use:         "list-models",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ModelManagement_ListModels",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "showPublicModelPrice", Flag: "show-public-model-price", In: "query", GoType: "bool", Help: "是否展示公共模型价格 (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "showPublicModelPrice",
+			Flag:   "show-public-model-price",
+			In:     "query",
+			GoType: "bool",
+			Help:   "是否展示公共模型价格 (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "finetune", "modelAvatar", "modelDeploymentsExists"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "finetune", "modelAvatar", "modelDeploymentsExists"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelServingManagement",
 		Use:         "create-model-serving",
 		Short:       "当前 API 模式：CSP",
@@ -1558,225 +5504,578 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-serving",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enableMetrics": &runtime.SchemaSpec{Type: "boolean"}, "modelId": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "paymentMethods": &runtime.SchemaSpec{Type: "string", Enum: []string{"PAYMENT_METHOD_UNSPECIFIED", "PAY_AS_YOU_GO"}}, "region": &runtime.SchemaSpec{Type: "string"}, "replicas": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "skuId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enableMetrics": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "modelId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "paymentMethods": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"PAYMENT_METHOD_UNSPECIFIED", "PAY_AS_YOU_GO"},
+				}, "region": &runtime.SchemaSpec{
+					Type: "string",
+				}, "replicas": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "skuId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelServingManagement",
 		Use:         "delete-model-serving",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ModelServingManagement_DeleteModelServing",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-serving/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object"},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelServingManagement",
 		Use:         "do-model-serving-action",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ModelServingManagement_DoModelServingAction",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-serving/{id}/actions",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_SERVING_ACTION_UNSPECIFIED", "START", "STOP"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"MODEL_SERVING_ACTION_UNSPECIFIED", "START", "STOP"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelServingManagement",
 		Use:         "get-model-serving",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ModelServingManagement_GetModelServing",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-serving/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelServingManagement",
 		Use:         "list-model-serving",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ModelServingManagement_ListModelServing",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-serving",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "creationTimestamp", "id", "modelName", "accessModelName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "creationTimestamp", "id", "modelName", "accessModelName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ModelServingManagement",
 		Use:         "update-model-serving-replicas",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ModelServingManagement_UpdateModelServingReplicas",
 		Method:      "PATCH",
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-serving/{id}/replicas",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"replicas": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"replicas": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ProviderManagement",
 		Use:         "get-provider",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ProviderManagement_GetProvider",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/providers/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ProviderManagement",
 		Use:         "list-provider",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "ProviderManagement_ListProvider",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/providers",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"createTime", "providerAvatar", "providerId"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"createTime", "providerAvatar", "providerId"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "QueueManagement",
 		Use:         "check-queue",
 		Short:       "当前 API 模式：WS",
 		OperationID: "QueueManagement_CheckQueue",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/queues/{name}/capacites",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "队列类型 (query, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE)", Required: false, Default: "QUEUE_TYPE_UNSPECIFIED", Enum: []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"}},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "type",
+			Flag:    "type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "队列类型 (query, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE)",
+			Default: "QUEUE_TYPE_UNSPECIFIED",
+			Enum:    []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"},
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "QueueManagement",
 		Use:         "create-local-queue",
 		Short:       "当前 API 模式：WS",
 		OperationID: "QueueManagement_CreateLocalQueue",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/localqueues",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "QueueManagement",
 		Use:         "list-queues",
 		Short:       "当前 API 模式：WS",
 		OperationID: "QueueManagement_ListQueues",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/queues",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "type (query, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE)", Required: false, Default: "QUEUE_TYPE_UNSPECIFIED", Enum: []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"}},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:    "type",
+			Flag:    "type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "type (query, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE)",
+			Default: "QUEUE_TYPE_UNSPECIFIED",
+			Enum:    []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"},
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "status.phase", "type", "cluster", "description", "preemptionWithinClusterQueue"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "status.phase", "type", "cluster", "description", "preemptionWithinClusterQueue"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "QueueManagement",
 		Use:         "list-queues2",
 		Short:       "当前 API 模式：WS",
 		OperationID: "QueueManagement_ListQueues2",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspace/{workspace}/queues",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "type (query, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE)", Required: false, Default: "QUEUE_TYPE_UNSPECIFIED", Enum: []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"}},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:    "type",
+			Flag:    "type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "type (query, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE)",
+			Default: "QUEUE_TYPE_UNSPECIFIED",
+			Enum:    []string{"QUEUE_TYPE_UNSPECIFIED", "KUEUE"},
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "status.phase", "type", "cluster", "description", "preemptionWithinClusterQueue"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "status.phase", "type", "cluster", "description", "preemptionWithinClusterQueue"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SKUManagement",
 		Use:         "get-region",
 		Short:       "当前 API 模式：CSP",
 		OperationID: "SKUManagement_GetRegion",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/regions/{region}",
-		Params: []runtime.ParamSpec{
-			{Name: "region", Flag: "region", In: "path", GoType: "string", Help: "region (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "region",
+			Flag:     "region",
+			In:       "path",
+			GoType:   "string",
+			Help:     "region (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SKUManagement",
 		Use:         "list-regions",
 		Short:       "获取地区信息。",
 		OperationID: "SKUManagement_ListRegions",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/regions",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"baseUrl", "region"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"baseUrl", "region"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SKUManagement",
 		Use:         "list-sk-us",
 		Short:       "获取  SKU 信息。",
 		OperationID: "SKUManagement_ListSKUs",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/skus",
-		Params: []runtime.ParamSpec{
-			{Name: "region", Flag: "region", In: "query", GoType: "string", Help: "region (query)", Required: false},
-			{Name: "resourceType", Flag: "resource-type", In: "query", GoType: "string", Help: "resourceType (query, one of: RESOURCE_TYPE_UNSPECIFIED|MODEL)", Required: false, Default: "RESOURCE_TYPE_UNSPECIFIED", Enum: []string{"RESOURCE_TYPE_UNSPECIFIED", "MODEL"}},
-			{Name: "resourceId", Flag: "resource-id", In: "query", GoType: "string", Help: "resourceId (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "region",
+			Flag:   "region",
+			In:     "query",
+			GoType: "string",
+			Help:   "region (query)",
+		}, runtime.ParamSpec{
+			Name:    "resourceType",
+			Flag:    "resource-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "resourceType (query, one of: RESOURCE_TYPE_UNSPECIFIED|MODEL)",
+			Default: "RESOURCE_TYPE_UNSPECIFIED",
+			Enum:    []string{"RESOURCE_TYPE_UNSPECIFIED", "MODEL"},
+		}, runtime.ParamSpec{
+			Name:   "resourceId",
+			Flag:   "resource-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceId (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "available", "description", "paymentMethod", "priceCurrency", "pricePerUnit"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "available", "description", "paymentMethod", "priceCurrency", "pricePerUnit"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "UserService",
 		Use:         "current-user",
 		Short:       "获取用户信息",
@@ -1784,1468 +6083,5479 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/current-user",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "create-wsapi-key",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_CreateWSAPIKey",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"expireTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}, "name": &runtime.SchemaSpec{Type: "string"}, "quota": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "unlimitedQuota": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"expireTime": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "date-time",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "quota": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "unlimitedQuota": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "allowModels"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "delete-wsapi-key",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_DeleteWSAPIKey",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object"},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "allowModels"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "get-api-key-usage-statistics",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_GetAPIKeyUsageStatistics",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys-stats",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}, "ids": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "models": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "period": &runtime.SchemaSpec{Type: "string", Enum: []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"}}, "startTime": &runtime.SchemaSpec{Type: "string", Format: "date-time"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "date-time",
+				}, "ids": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "models": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "period": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"},
+				}, "startTime": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "date-time",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "dataPoints", DefaultColumns: []string{"model", "modelType", "timestamp"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "get-api-key-usage-statistics2",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_GetAPIKeyUsageStatistics2",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys-stats",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "ids", Flag: "ids", In: "query", GoType: "[]string", Help: "ids (query)", Required: false},
-			{Name: "models", Flag: "models", In: "query", GoType: "[]string", Help: "models (query)", Required: false},
-			{Name: "period", Flag: "period", In: "query", GoType: "string", Help: "period (query, one of: TIME_PERIOD_UNSPECIFIED|TIME_PERIOD_HOUR|TIME_PERIOD_DAY|TIME_PERIOD_WEEK|TIME_PERIOD_MONTH)", Required: false, Default: "TIME_PERIOD_UNSPECIFIED", Enum: []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"}},
-		},
-		Output: runtime.OutputHints{ListPath: "dataPoints", DefaultColumns: []string{"model", "modelType", "timestamp"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "ids",
+			Flag:   "ids",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "ids (query)",
+		}, runtime.ParamSpec{
+			Name:   "models",
+			Flag:   "models",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "models (query)",
+		}, runtime.ParamSpec{
+			Name:    "period",
+			Flag:    "period",
+			In:      "query",
+			GoType:  "string",
+			Help:    "period (query, one of: TIME_PERIOD_UNSPECIFIED|TIME_PERIOD_HOUR|TIME_PERIOD_DAY|TIME_PERIOD_WEEK|TIME_PERIOD_MONTH)",
+			Default: "TIME_PERIOD_UNSPECIFIED",
+			Enum:    []string{"TIME_PERIOD_UNSPECIFIED", "TIME_PERIOD_HOUR", "TIME_PERIOD_DAY", "TIME_PERIOD_WEEK", "TIME_PERIOD_MONTH"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "get-wsapi-key-secret",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_GetWSAPIKeySecret",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys/{id}/secret",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "list-my-wsapi-keys",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_ListMyWSAPIKeys",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/my-apikeys",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "list-wsapi-key",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_ListWSAPIKey",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "list-wsapi-key-masked",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_ListWSAPIKeyMasked",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/masked-apikeys",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "creationTimestamp", "id", "createBy", "disabled", "expireTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "update-wsapi-key-quota",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_UpdateWSAPIKeyQuota",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys/{id}/quota",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"quota": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "unlimitedQuota": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"quota": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "unlimitedQuota": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "allowModels"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSAPIKeyManagement",
 		Use:         "update-wsapi-key-status",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSAPIKeyManagement_UpdateWSAPIKeyStatus",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/apikeys/{id}/status",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"disabled": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"disabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "allowModels"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDashboardManagement",
 		Use:         "get-ws-dashboard-summary",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDashboardManagement_GetWSDashboardSummary",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/dashboard/summary",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "compareStartTime", Flag: "compare-start-time", In: "query", GoType: "string", Help: "compareStartTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "compareEndTime", Flag: "compare-end-time", In: "query", GoType: "string", Help: "compareEndTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "timezone", Flag: "timezone", In: "query", GoType: "string", Help: "timezone (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "compareStartTime",
+			Flag:   "compare-start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "compareStartTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "compareEndTime",
+			Flag:   "compare-end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "compareEndTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "timezone",
+			Flag:   "timezone",
+			In:     "query",
+			GoType: "string",
+			Help:   "timezone (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDashboardManagement",
 		Use:         "list-ws-instance-token-usage",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDashboardManagement_ListWSInstanceTokenUsage",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/dashboard/instances/token-usage",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "sortOrder", Flag: "sort-order", In: "query", GoType: "string", Help: "sortOrder (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "sortOrder",
+			Flag:   "sort-order",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortOrder (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"modelName", "apiKeyId", "cachedTokens", "inputTokens", "instanceName", "lastUsedTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"modelName", "apiKeyId", "cachedTokens", "inputTokens", "instanceName", "lastUsedTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDashboardManagement",
 		Use:         "list-ws-user-token-usage",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDashboardManagement_ListWSUserTokenUsage",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/dashboard/users/token-usage",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, date-time)", Required: false, Format: "date-time"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "sortOrder", Flag: "sort-order", In: "query", GoType: "string", Help: "sortOrder (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, date-time)",
+			Format: "date-time",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "sortOrder",
+			Flag:   "sort-order",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortOrder (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"cachedTokens", "inputTokens", "lastUsedTime", "outputTokens", "requestCount", "totalTokens"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"cachedTokens", "inputTokens", "lastUsedTime", "outputTokens", "requestCount", "totalTokens"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetManagement",
 		Use:         "create-private-dataset",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDatasetManagement_CreatePrivateDataset",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-datasets",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"datasetAvatar": &runtime.SchemaSpec{Type: "string"}, "datasetDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "datasetName": &runtime.SchemaSpec{Type: "string"}, "readme": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"datasetAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "datasetDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "datasetName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "readme": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetManagement",
 		Use:         "delete-private-dataset",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDatasetManagement_DeletePrivateDataset",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-datasets/{datasetId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetManagement",
 		Use:         "get-private-dataset",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDatasetManagement_GetPrivateDataset",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-datasets/{datasetId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetManagement",
 		Use:         "get-ws-dataset-template",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDatasetManagement_GetWSDatasetTemplate",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/datasets:template",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "framework", Flag: "framework", In: "query", GoType: "string", Help: "framework (query, one of: DATASET_FRAMEWORK_UNSPECIFIED|DATASET_FRAMEWORK_LLAMAFACTORY)", Required: false, Default: "DATASET_FRAMEWORK_UNSPECIFIED", Enum: []string{"DATASET_FRAMEWORK_UNSPECIFIED", "DATASET_FRAMEWORK_LLAMAFACTORY"}},
-			{Name: "format", Flag: "format", In: "query", GoType: "string", Help: "format (query, one of: DATASET_FORMAT_UNSPECIFIED|DATASET_FORMAT_ALPACA|DATASET_FORMAT_SHAREGPT)", Required: false, Default: "DATASET_FORMAT_UNSPECIFIED", Enum: []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"}},
-			{Name: "usageType", Flag: "usage-type", In: "query", GoType: "string", Help: "usageType (query, one of: DATASET_USAGE_TYPE_UNSPECIFIED|DATASET_USAGE_TYPE_SFT|DATASET_USAGE_TYPE_KTO|DATASET_USAGE_TYPE_PREFERENCE)", Required: false, Default: "DATASET_USAGE_TYPE_UNSPECIFIED", Enum: []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "framework",
+			Flag:    "framework",
+			In:      "query",
+			GoType:  "string",
+			Help:    "framework (query, one of: DATASET_FRAMEWORK_UNSPECIFIED|DATASET_FRAMEWORK_LLAMAFACTORY)",
+			Default: "DATASET_FRAMEWORK_UNSPECIFIED",
+			Enum:    []string{"DATASET_FRAMEWORK_UNSPECIFIED", "DATASET_FRAMEWORK_LLAMAFACTORY"},
+		}, runtime.ParamSpec{
+			Name:    "format",
+			Flag:    "format",
+			In:      "query",
+			GoType:  "string",
+			Help:    "format (query, one of: DATASET_FORMAT_UNSPECIFIED|DATASET_FORMAT_ALPACA|DATASET_FORMAT_SHAREGPT)",
+			Default: "DATASET_FORMAT_UNSPECIFIED",
+			Enum:    []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"},
+		}, runtime.ParamSpec{
+			Name:    "usageType",
+			Flag:    "usage-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "usageType (query, one of: DATASET_USAGE_TYPE_UNSPECIFIED|DATASET_USAGE_TYPE_SFT|DATASET_USAGE_TYPE_KTO|DATASET_USAGE_TYPE_PREFERENCE)",
+			Default: "DATASET_USAGE_TYPE_UNSPECIFIED",
+			Enum:    []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetManagement",
 		Use:         "list-private-datasets",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDatasetManagement_ListPrivateDatasets",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-datasets",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "datasetAvatar", "datasetId", "datasetName", "providerId", "source"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "datasetAvatar", "datasetId", "datasetName", "providerId", "source"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetManagement",
 		Use:         "update-private-dataset",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSDatasetManagement_UpdatePrivateDataset",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-datasets/{datasetId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"datasetAvatar": &runtime.SchemaSpec{Type: "string"}, "datasetDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "datasetName": &runtime.SchemaSpec{Type: "string"}, "readme": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"datasetAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "datasetDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "datasetName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "readme": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetVolumeManagement",
 		Use:         "create-ws-dataset-volume",
 		Short:       "create a new dataset volume in a workspace",
 		OperationID: "WSDatasetVolumeManagement_CreateWSDatasetVolume",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/datasets/{datasetId}/workspaces/{workspace}/volumes",
-		Params: []runtime.ParamSpec{
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "datasetFormat": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"}}, "datasetTag": &runtime.SchemaSpec{Type: "string"}, "datasetUsageType": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"}}, "id": &runtime.SchemaSpec{Type: "string"}, "lfDatasetInfoJson": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "datasetFormat": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"},
+				}, "datasetTag": &runtime.SchemaSpec{
+					Type: "string",
+				}, "datasetUsageType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"},
+				}, "id": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lfDatasetInfoJson": &runtime.SchemaSpec{
+					Type: "string",
+				}, "mountPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageRef": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+				}, "subPath": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetVolumeManagement",
 		Use:         "delete-ws-dataset-volume",
 		Short:       "delete a dataset volume by ID in a workspace",
 		OperationID: "WSDatasetVolumeManagement_DeleteWSDatasetVolume",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/datasets/{datasetId}/workspaces/{workspace}/volumes/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetVolumeManagement",
 		Use:         "get-ws-dataset-storage-source",
 		Short:       "get storage source types for dataset volumes in a workspace",
 		OperationID: "WSDatasetVolumeManagement_GetWSDatasetStorageSource",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/datasets/{datasetId}/workspaces/{workspace}/volumes:storage-source",
-		Params: []runtime.ParamSpec{
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetVolumeManagement",
 		Use:         "get-ws-dataset-volume",
 		Short:       "get a dataset volume by ID in a workspace",
 		OperationID: "WSDatasetVolumeManagement_GetWSDatasetVolume",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/datasets/{datasetId}/workspaces/{workspace}/volumes/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetVolumeManagement",
 		Use:         "list-ws-dataset-volumes",
 		Short:       "list dataset volumes for a dataset in a workspace",
 		OperationID: "WSDatasetVolumeManagement_ListWSDatasetVolumes",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/datasets/{datasetId}/workspaces/{workspace}/volumes",
-		Params: []runtime.ParamSpec{
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "datasetFormat", Flag: "dataset-format", In: "query", GoType: "string", Help: "datasetFormat (query, one of: DATASET_FORMAT_UNSPECIFIED|DATASET_FORMAT_ALPACA|DATASET_FORMAT_SHAREGPT)", Required: false, Default: "DATASET_FORMAT_UNSPECIFIED", Enum: []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"}},
-			{Name: "datasetUsageType", Flag: "dataset-usage-type", In: "query", GoType: "string", Help: "datasetUsageType (query, one of: DATASET_USAGE_TYPE_UNSPECIFIED|DATASET_USAGE_TYPE_SFT|DATASET_USAGE_TYPE_KTO|DATASET_USAGE_TYPE_PREFERENCE)", Required: false, Default: "DATASET_USAGE_TYPE_UNSPECIFIED", Enum: []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:    "datasetFormat",
+			Flag:    "dataset-format",
+			In:      "query",
+			GoType:  "string",
+			Help:    "datasetFormat (query, one of: DATASET_FORMAT_UNSPECIFIED|DATASET_FORMAT_ALPACA|DATASET_FORMAT_SHAREGPT)",
+			Default: "DATASET_FORMAT_UNSPECIFIED",
+			Enum:    []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"},
+		}, runtime.ParamSpec{
+			Name:    "datasetUsageType",
+			Flag:    "dataset-usage-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "datasetUsageType (query, one of: DATASET_USAGE_TYPE_UNSPECIFIED|DATASET_USAGE_TYPE_SFT|DATASET_USAGE_TYPE_KTO|DATASET_USAGE_TYPE_PREFERENCE)",
+			Default: "DATASET_USAGE_TYPE_UNSPECIFIED",
+			Enum:    []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "id", "clusterName", "datasetFormat", "datasetId", "datasetTag"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "id", "clusterName", "datasetFormat", "datasetId", "datasetTag"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSDatasetVolumeManagement",
 		Use:         "update-ws-dataset-volume",
 		Short:       "update a dataset volume by ID in a workspace",
 		OperationID: "WSDatasetVolumeManagement_UpdateWSDatasetVolume",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/datasets/{datasetId}/workspaces/{workspace}/volumes/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "datasetId", Flag: "dataset-id", In: "path", GoType: "string", Help: "datasetId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "datasetId",
+			Flag:     "dataset-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "datasetId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "datasetFormat": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"}}, "datasetTag": &runtime.SchemaSpec{Type: "string"}, "datasetUsageType": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"}}, "lfDatasetInfoJson": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "datasetFormat": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"DATASET_FORMAT_UNSPECIFIED", "DATASET_FORMAT_ALPACA", "DATASET_FORMAT_SHAREGPT"},
+				}, "datasetTag": &runtime.SchemaSpec{
+					Type: "string",
+				}, "datasetUsageType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"DATASET_USAGE_TYPE_UNSPECIFIED", "DATASET_USAGE_TYPE_SFT", "DATASET_USAGE_TYPE_KTO", "DATASET_USAGE_TYPE_PREFERENCE"},
+				}, "lfDatasetInfoJson": &runtime.SchemaSpec{
+					Type: "string",
+				}, "mountPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageRef": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+				}, "subPath": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSEvalJobManagement",
 		Use:         "create-ws-eval-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSEvalJobManagement_CreateWSEvalJob",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-evaljobs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "datasetId": &runtime.SchemaSpec{Type: "string"}, "datasetVolumeId": &runtime.SchemaSpec{Type: "string"}, "ddpTimeout": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "env": &runtime.SchemaSpec{Type: "array", Description: "env holds the user-supplied environment variables to inject into the\neval job container.", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "finetuneConfigName": &runtime.SchemaSpec{Type: "string"}, "finetuneJobName": &runtime.SchemaSpec{Type: "string"}, "maxSamples": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "name": &runtime.SchemaSpec{Type: "string"}, "overwriteCache": &runtime.SchemaSpec{Type: "boolean"}, "perDeviceEvalBatchSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "predictWithGenerate": &runtime.SchemaSpec{Type: "boolean"}, "preprocessingNumWorkers": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "resources": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "datasetId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "datasetVolumeId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "ddpTimeout": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "env": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "env holds the user-supplied environment variables to inject into the\neval job container.",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "finetuneConfigName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "finetuneJobName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "maxSamples": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "overwriteCache": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "perDeviceEvalBatchSize": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "predictWithGenerate": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "preprocessingNumWorkers": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "resources": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCores": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCount": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "memory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "perGpuMemory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "env", DefaultColumns: []string{"name", "value"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSEvalJobManagement",
 		Use:         "default-eval-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSEvalJobManagement_DefaultEvalJob",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/finetune-evaljobs:default",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
-		Output: runtime.OutputHints{ListPath: "env", DefaultColumns: []string{"name", "value"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSEvalJobManagement",
 		Use:         "delete-ws-eval-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSEvalJobManagement_DeleteWSEvalJob",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-evaljobs/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSEvalJobManagement",
 		Use:         "get-ws-eval-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSEvalJobManagement_GetWSEvalJob",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-evaljobs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "env", DefaultColumns: []string{"name", "value"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSEvalJobManagement",
 		Use:         "get-ws-eval-metrics",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSEvalJobManagement_GetWSEvalMetrics",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/finetune-evaljobs/{id}/metrics",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSEvalJobManagement",
 		Use:         "list-ws-eval-jobs",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSEvalJobManagement_ListWSEvalJobs",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-evaljobs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "finetuneJobId", Flag: "finetune-job-id", In: "query", GoType: "string", Help: "finetuneJobId (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "finetuneJobId",
+			Flag:   "finetune-job-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "finetuneJobId (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "creationTimestamp", "id", "cluster"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "creationTimestamp", "id", "cluster"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSExportJobService",
 		Use:         "creat-export-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSExportJobService_CreatExportJob",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-exportjobs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "ID of the workspace to which the resource belongs. (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "The cluster where the K8s job is deployed. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "The namespace where the K8s job is deployed. (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "ID of the workspace to which the resource belongs. (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The cluster where the K8s job is deployed. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The namespace where the K8s job is deployed. (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"exportDevice": &runtime.SchemaSpec{Type: "string", Description: "The device to use for the export job.", Enum: []string{"cpu", "auto"}}, "exportLegacyFormat": &runtime.SchemaSpec{Type: "boolean", Description: "If true, save in .bin format. Otherwise, save in .safetensors format."}, "exportSize": &runtime.SchemaSpec{Type: "integer", Description: "The size number of file fragments.", Format: "int32"}, "exportSubdir": &runtime.SchemaSpec{Type: "string", Description: "The subdirectory where the export files are stored.\nIt is a subdirectory for the filesStorageName."}, "filesStorageName": &runtime.SchemaSpec{Type: "string", Description: "The name of the files storage."}, "finetuneConfigName": &runtime.SchemaSpec{Type: "string", Description: "The name of the finetune config."}, "finetuneJobName": &runtime.SchemaSpec{Type: "string", Description: "The name of the finetune job, which is associated with the finetuneConfigName."}, "name": &runtime.SchemaSpec{Type: "string", Description: "Name of the export job."}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"exportDevice": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "The device to use for the export job.",
+					Enum:        []string{"cpu", "auto"},
+				}, "exportLegacyFormat": &runtime.SchemaSpec{
+					Type:        "boolean",
+					Description: "If true, save in .bin format. Otherwise, save in .safetensors format.",
+				}, "exportSize": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "The size number of file fragments.",
+					Format:      "int32",
+				}, "exportSubdir": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "The subdirectory where the export files are stored.\nIt is a subdirectory for the filesStorageName.",
+				}, "filesStorageName": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "The name of the files storage.",
+				}, "finetuneConfigName": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "The name of the finetune config.",
+				}, "finetuneJobName": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "The name of the finetune job, which is associated with the finetuneConfigName.",
+				}, "name": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Name of the export job.",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSExportJobService",
 		Use:         "default-export-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSExportJobService_DefaultExportJob",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/finetune-exportjobs:default",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSExportJobService",
 		Use:         "delete-export-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSExportJobService_DeleteExportJob",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-exportjobs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "ID of the workspace to which the resource belongs. (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "The cluster where the K8s job is deployed. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "The namespace where the K8s job is deployed. (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "Name of the export job. (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "ID of the workspace to which the resource belongs. (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The cluster where the K8s job is deployed. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The namespace where the K8s job is deployed. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Name of the export job. (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSExportJobService",
 		Use:         "get-export-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSExportJobService_GetExportJob",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-exportjobs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "ID of the workspace to which the resource belongs. (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "The cluster where the K8s job is deployed. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "The namespace where the K8s job is deployed. (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "Name of the export job. (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "ID of the workspace to which the resource belongs. (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The cluster where the K8s job is deployed. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The namespace where the K8s job is deployed. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Name of the export job. (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSExportJobService",
 		Use:         "list-export-job",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSExportJobService_ListExportJob",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters/{cluster}/namespaces/{namespace}/finetune-exportjobs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "ID of the workspace to which the resource belongs. (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "The cluster where the K8s job is deployed. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "The namespace where the K8s job is deployed. (path, required)", Required: true},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "finetuneJobId", Flag: "finetune-job-id", In: "query", GoType: "string", Help: "finetuneJobId (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "ID of the workspace to which the resource belongs. (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The cluster where the K8s job is deployed. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "The namespace where the K8s job is deployed. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "finetuneJobId",
+			Flag:   "finetune-job-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "finetuneJobId (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "exportJobs",
+			DefaultColumns: []string{"name", "namespace", "cluster", "creationTime", "exportDevice", "exportLegacyFormat"},
 		},
-		Output: runtime.OutputHints{ListPath: "exportJobs", DefaultColumns: []string{"name", "namespace", "cluster", "creationTime", "exportDevice", "exportLegacyFormat"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "create-ws-files-storage",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_CreateWSFilesStorage",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "create-ws-folder",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_CreateWSFolder",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{name}/folders/{folderName}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "folderName", Flag: "folder-name", In: "path", GoType: "string", Help: "New folder name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "folderName",
+			Flag:     "folder-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "New folder name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "delete-ws-file",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_DeleteWSFile",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{name}/files/{fileName}:delete",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "fileName", Flag: "file-name", In: "path", GoType: "string", Help: "File name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "fileName",
+			Flag:     "file-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "File name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"path": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "delete-ws-files-storage",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_DeleteWSFilesStorage",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "get-ws-files-storage",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_GetWSFilesStorage",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "list-ws-files",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_ListWSFiles",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{name}/files",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "path", Flag: "path", In: "query", GoType: "string", Help: "path (query)", Required: false},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "type (query, one of: ALL|FILE|DIR)", Required: false, Default: "ALL", Enum: []string{"ALL", "FILE", "DIR"}},
-			{Name: "searchKeyword", Flag: "search-keyword", In: "query", GoType: "string", Help: "searchKeyword (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "path",
+			Flag:   "path",
+			In:     "query",
+			GoType: "string",
+			Help:   "path (query)",
+		}, runtime.ParamSpec{
+			Name:    "type",
+			Flag:    "type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "type (query, one of: ALL|FILE|DIR)",
+			Default: "ALL",
+			Enum:    []string{"ALL", "FILE", "DIR"},
+		}, runtime.ParamSpec{
+			Name:   "searchKeyword",
+			Flag:   "search-keyword",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKeyword (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "files",
+			DefaultColumns: []string{"name", "type", "modificationTimestamp", "size"},
 		},
-		Output: runtime.OutputHints{ListPath: "files", DefaultColumns: []string{"name", "type", "modificationTimestamp", "size"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "list-ws-files-storages",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_ListWSFilesStorages",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "status.phase", "capacity", "cluster", "createTime", "description"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "status.phase", "capacity", "cluster", "createTime", "description"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "list-ws-referenced-by",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_ListWSReferencedBy",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{name}/referencedby/{itemType}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "itemType", Flag: "item-type", In: "path", GoType: "string", Help: "Reference file storage resource type (path, required, one of: model|dataset)", Required: true, Enum: []string{"model", "dataset"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "itemType",
+			Flag:     "item-type",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Reference file storage resource type (path, required, one of: model|dataset)",
+			Required: true,
+			Enum:     []string{"model", "dataset"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "update-ws-files-storage",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_UpdateWSFilesStorage",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-create-pre-pull",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSCreatePrePull",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "path": &runtime.SchemaSpec{Type: "string"}, "prepullName": &runtime.SchemaSpec{Type: "string"}, "secretOptions": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}}}, "authType": &runtime.SchemaSpec{Type: "string", Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"}}, "basic": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{Type: "string"}, "privateKey": &runtime.SchemaSpec{Type: "string"}}}, "token": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{Type: "string"}}}}}, "source": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{Type: "string"}, "commit": &runtime.SchemaSpec{Type: "string"}, "depth": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "submodules": &runtime.SchemaSpec{Type: "boolean"}}}, "http": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "huggingFace": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "modelScope": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "s3": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "provider": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"}}, "region": &runtime.SchemaSpec{Type: "string"}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"}}, "uri": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "labels": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "path": &runtime.SchemaSpec{
+					Type: "string",
+				}, "prepullName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "secretOptions": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "secretKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "authType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"},
+					}, "basic": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+							Type: "string",
+						}, "username": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "ssh": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{
+							Type: "string",
+						}, "privateKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "token": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "source": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{
+								Type: "string",
+							}, "commit": &runtime.SchemaSpec{
+								Type: "string",
+							}, "depth": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "submodules": &runtime.SchemaSpec{
+								Type: "boolean",
+							}},
+						}, "http": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+								Type: "object",
+								AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+									Schema: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								},
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}, "huggingFace": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "modelScope": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "s3": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "provider": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"},
+							}, "region": &runtime.SchemaSpec{
+								Type: "string",
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}},
+					}, "type": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"},
+					}, "uri": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-create-sftp-access",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSCreateSFTPAccess",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/sftp-access",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"expirationDays": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"expirationDays": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-dataset-do-action",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSDatasetDoAction",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls/{prepullName}/actions",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"ACTION_UNSPECIFIED", "RERUN"}}, "cluster": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"ACTION_UNSPECIFIED", "RERUN"},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-delete-pre-pull",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSDeletePrePull",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls/{prepullName}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-get-pod-instance-list",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSGetPodInstanceList",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls/{prepullName}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "creationTimestamp", "cluster", "containerReadyCount"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "creationTimestamp", "cluster", "containerReadyCount"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-get-pre-pull",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSGetPrePull",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls/{prepullName}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-get-pre-pull-sync-process",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSGetPrePullSyncProcess",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls/{prepullName}/sync-process",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-get-sftp-access",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSGetSFTPAccess",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/sftp-access",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-list-pre-pull-events",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSListPrePullEvents",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls/{prepullName}/events",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "storageName (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "storageName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "count", "firstTimestamp", "lastTimestamp", "message", "objKind"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "count", "firstTimestamp", "lastTimestamp", "message", "objKind"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-list-pre-pulls",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSListPrePulls",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "status.phase", "creationTimestamp", "cluster", "description"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "status.phase", "creationTimestamp", "cluster", "description"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-update-pre-pull",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSUpdatePrePull",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/{storageName}/prepulls/{prepullName}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "storageName", Flag: "storage-name", In: "path", GoType: "string", Help: "FilesStorage name (path, required)", Required: true},
-			{Name: "prepullName", Flag: "prepull-name", In: "path", GoType: "string", Help: "prepullName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "storageName",
+			Flag:     "storage-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "FilesStorage name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "prepullName",
+			Flag:     "prepull-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "prepullName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "git": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{Type: "string"}, "commit": &runtime.SchemaSpec{Type: "string"}, "depth": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "submodules": &runtime.SchemaSpec{Type: "boolean"}}}, "http": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "huggingFace": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "modelScope": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "path": &runtime.SchemaSpec{Type: "string"}, "s3": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "provider": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"}}, "region": &runtime.SchemaSpec{Type: "string"}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "secretOptions": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}}}, "authType": &runtime.SchemaSpec{Type: "string", Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"}}, "basic": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{Type: "string"}, "privateKey": &runtime.SchemaSpec{Type: "string"}}}, "token": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{Type: "string"}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "git": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{
+						Type: "string",
+					}, "commit": &runtime.SchemaSpec{
+						Type: "string",
+					}, "depth": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "submodules": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "http": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "syncMode": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+					}},
+				}, "huggingFace": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+						Type: "string",
+					}, "exclude": &runtime.SchemaSpec{
+						Type: "string",
+					}, "include": &runtime.SchemaSpec{
+						Type: "string",
+					}, "repoType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+					}, "revision": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "labels": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "modelScope": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{
+						Type: "string",
+					}, "include": &runtime.SchemaSpec{
+						Type: "string",
+					}, "repoType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+					}, "revision": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "path": &runtime.SchemaSpec{
+					Type: "string",
+				}, "s3": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+						Type: "string",
+					}, "provider": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"},
+					}, "region": &runtime.SchemaSpec{
+						Type: "string",
+					}, "syncMode": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+					}},
+				}, "secretOptions": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "secretKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "authType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"},
+					}, "basic": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+							Type: "string",
+						}, "username": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "ssh": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{
+							Type: "string",
+						}, "privateKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "token": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFilesStorageService",
 		Use:         "ws-validate-data-source-secrets",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSFilesStorageService_WSValidateDataSourceSecrets",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/filesstorages/validate-secrets",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secretOptions": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}}}, "authType": &runtime.SchemaSpec{Type: "string", Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"}}, "basic": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{Type: "string"}, "privateKey": &runtime.SchemaSpec{Type: "string"}}}, "token": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{Type: "string"}}}}}, "source": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{Type: "string"}, "commit": &runtime.SchemaSpec{Type: "string"}, "depth": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "submodules": &runtime.SchemaSpec{Type: "boolean"}}}, "http": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}, "huggingFace": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "modelScope": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{Type: "string"}, "include": &runtime.SchemaSpec{Type: "string"}, "repoType": &runtime.SchemaSpec{Type: "string", Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"}}, "revision": &runtime.SchemaSpec{Type: "string"}}}, "s3": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{Type: "string"}, "provider": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"}}, "region": &runtime.SchemaSpec{Type: "string"}, "syncMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"}}}}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"}}, "uri": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"secretOptions": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"akSk": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+							Type: "string",
+						}, "secretKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "authType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"AUTH_TYPE_UNSPECIFIED", "BASIC", "SSH", "TOKEN", "AK_SK"},
+					}, "basic": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+							Type: "string",
+						}, "username": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "ssh": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"passphrase": &runtime.SchemaSpec{
+							Type: "string",
+						}, "privateKey": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "token": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"token": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "source": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"options": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"git": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"branch": &runtime.SchemaSpec{
+								Type: "string",
+							}, "commit": &runtime.SchemaSpec{
+								Type: "string",
+							}, "depth": &runtime.SchemaSpec{
+								Type:   "integer",
+								Format: "int32",
+							}, "submodules": &runtime.SchemaSpec{
+								Type: "boolean",
+							}},
+						}, "http": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+								Type: "object",
+								AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+									Schema: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								},
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}, "huggingFace": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "modelScope": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"exclude": &runtime.SchemaSpec{
+								Type: "string",
+							}, "include": &runtime.SchemaSpec{
+								Type: "string",
+							}, "repoType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"REPO_TYPE_UNSPECIFIED", "MODEL", "DATASET"},
+							}, "revision": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "s3": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"endpoint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "provider": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"PROVIDER_UNSPECIFIED", "AWS", "MINIO"},
+							}, "region": &runtime.SchemaSpec{
+								Type: "string",
+							}, "syncMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SYNC_MODE_UNSPECIFIED", "copy", "sync"},
+							}},
+						}},
+					}, "type": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"DATA_SOURCE_TYPE_UNSPECIFIED", "GIT", "S3", "HTTP", "HUGGING_FACE", "MODEL_SCOPE"},
+					}, "uri": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneConfigManagement",
 		Use:         "create-ws-fine-tune-config",
 		Short:       "CreateWSFineTuneConfig creates a new fine-tune config CR",
 		OperationID: "WSFineTuneConfigManagement_CreateWSFineTuneConfig",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/train-configs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "dataset": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "datasetId": &runtime.SchemaSpec{Type: "string"}, "datasetName": &runtime.SchemaSpec{Type: "string"}, "datasetTag": &runtime.SchemaSpec{Type: "string"}, "datasetVolumeId": &runtime.SchemaSpec{Type: "string"}, "maxSamples": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "valSize": &runtime.SchemaSpec{Type: "number", Format: "double"}}}, "dpo": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dpoLabelSmoothing": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefBeta": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefFtx": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefLoss": &runtime.SchemaSpec{Type: "string"}, "refModel": &runtime.SchemaSpec{Type: "string"}}}, "finetuningType": &runtime.SchemaSpec{Type: "string", Enum: []string{"FINE_TUNING_TYPE_UNSPECIFIED", "LORA", "FULL", "FREEZE"}}, "lora": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"additionalTarget": &runtime.SchemaSpec{Type: "string"}, "booster": &runtime.SchemaSpec{Type: "string"}, "createNewAdapter": &runtime.SchemaSpec{Type: "boolean"}, "loraAlpha": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "loraDropout": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraPlusLrEmbedding": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraPlusLrRatio": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraRank": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "loraTarget": &runtime.SchemaSpec{Type: "string"}, "pissaConvert": &runtime.SchemaSpec{Type: "boolean"}, "pissaInit": &runtime.SchemaSpec{Type: "boolean"}, "pissaIter": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "quantizationBit": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "quantizationMethod": &runtime.SchemaSpec{Type: "string", Description: "QuantizationMethodType defines the quantization algorithm.\nLF accepts \"bitsandbytes\", \"hqq\", \"eetq\" as documented values.", Enum: []string{"QUANTIZATION_METHOD_TYPE_UNSPECIFIED", "BITSANDBYTES", "HQQ", "EETQ"}}, "ropeScaling": &runtime.SchemaSpec{Type: "string"}, "useDora": &runtime.SchemaSpec{Type: "boolean"}, "useRslora": &runtime.SchemaSpec{Type: "boolean"}}}, "model": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelId": &runtime.SchemaSpec{Type: "string"}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "modelVolumeId": &runtime.SchemaSpec{Type: "string"}, "template": &runtime.SchemaSpec{Type: "string"}, "trustRemoteCode": &runtime.SchemaSpec{Type: "boolean"}}}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "resources": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "stage": &runtime.SchemaSpec{Type: "string", Enum: []string{"TRAINING_STAGE_UNSPECIFIED", "SFT", "DPO"}}, "training": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"computeType": &runtime.SchemaSpec{Type: "string", Enum: []string{"COMPUTE_TYPE_UNSPECIFIED", "BF16", "FP16", "FP32", "PURE_BF16"}}, "ddpTimeout": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "deepspeedOffload": &runtime.SchemaSpec{Type: "boolean"}, "deepspeedStage": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gradientAccumulationSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gradientCheckpointing": &runtime.SchemaSpec{Type: "boolean"}, "learningRate": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loggingSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "lrSchedulerType": &runtime.SchemaSpec{Type: "string", Enum: []string{"LR_SCHEDULER_TYPE_UNSPECIFIED", "COSINE", "LINEAR", "COSINE_WITH_RESTARTS", "POLYNOMIAL", "CONSTANT", "CONSTANT_WITH_WARMUP", "INVERSE_SQRT", "REDUCE_LR_ON_PLATEAU", "COSINE_WITH_MIN_LR", "WARMUP_STABLE_DECAY"}}, "maxGradNorm": &runtime.SchemaSpec{Type: "number", Format: "double"}, "neftAlpha": &runtime.SchemaSpec{Type: "number", Format: "double"}, "numTrainEpochs": &runtime.SchemaSpec{Type: "number", Format: "double"}, "optimizer": &runtime.SchemaSpec{Type: "string", Enum: []string{"OPTIMIZER_TYPE_UNSPECIFIED", "ADAMW_TORCH", "ADAMW_HF", "SGD", "ADAFACTOR", "ADAGRAD"}}, "outputSubPath": &runtime.SchemaSpec{Type: "string"}, "perDeviceTrainBatchSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "saveSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "seed": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "warmupRatio": &runtime.SchemaSpec{Type: "number", Format: "double"}, "warmupSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "dataset": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "datasetId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetVolumeId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "maxSamples": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "valSize": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}},
+				}, "dpo": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dpoLabelSmoothing": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefBeta": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefFtx": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefLoss": &runtime.SchemaSpec{
+						Type: "string",
+					}, "refModel": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "finetuningType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"FINE_TUNING_TYPE_UNSPECIFIED", "LORA", "FULL", "FREEZE"},
+				}, "lora": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"additionalTarget": &runtime.SchemaSpec{
+						Type: "string",
+					}, "booster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "createNewAdapter": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "loraAlpha": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "loraDropout": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraPlusLrEmbedding": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraPlusLrRatio": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraRank": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "loraTarget": &runtime.SchemaSpec{
+						Type: "string",
+					}, "pissaConvert": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "pissaInit": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "pissaIter": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "quantizationBit": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "quantizationMethod": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "QuantizationMethodType defines the quantization algorithm.\nLF accepts \"bitsandbytes\", \"hqq\", \"eetq\" as documented values.",
+						Enum:        []string{"QUANTIZATION_METHOD_TYPE_UNSPECIFIED", "BITSANDBYTES", "HQQ", "EETQ"},
+					}, "ropeScaling": &runtime.SchemaSpec{
+						Type: "string",
+					}, "useDora": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "useRslora": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "model": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelVolumeId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "template": &runtime.SchemaSpec{
+						Type: "string",
+					}, "trustRemoteCode": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resources": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCores": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCount": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "memory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "perGpuMemory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}, "stage": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TRAINING_STAGE_UNSPECIFIED", "SFT", "DPO"},
+				}, "training": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"computeType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"COMPUTE_TYPE_UNSPECIFIED", "BF16", "FP16", "FP32", "PURE_BF16"},
+					}, "ddpTimeout": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "deepspeedOffload": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "deepspeedStage": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gradientAccumulationSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gradientCheckpointing": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "learningRate": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loggingSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "lrSchedulerType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"LR_SCHEDULER_TYPE_UNSPECIFIED", "COSINE", "LINEAR", "COSINE_WITH_RESTARTS", "POLYNOMIAL", "CONSTANT", "CONSTANT_WITH_WARMUP", "INVERSE_SQRT", "REDUCE_LR_ON_PLATEAU", "COSINE_WITH_MIN_LR", "WARMUP_STABLE_DECAY"},
+					}, "maxGradNorm": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "neftAlpha": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "numTrainEpochs": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "optimizer": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"OPTIMIZER_TYPE_UNSPECIFIED", "ADAMW_TORCH", "ADAMW_HF", "SGD", "ADAFACTOR", "ADAGRAD"},
+					}, "outputSubPath": &runtime.SchemaSpec{
+						Type: "string",
+					}, "perDeviceTrainBatchSize": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "saveSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "seed": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "warmupRatio": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "warmupSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneConfigManagement",
 		Use:         "delete-ws-fine-tune-config",
 		Short:       "DeleteWSFineTuneConfig deletes a fine-tune config CR",
 		OperationID: "WSFineTuneConfigManagement_DeleteWSFineTuneConfig",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/train-configs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneConfigManagement",
 		Use:         "get-ws-fine-tune-config",
 		Short:       "GetWSFineTuneConfig retrieves a fine-tune config CR by name",
 		OperationID: "WSFineTuneConfigManagement_GetWSFineTuneConfig",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/train-configs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneConfigManagement",
 		Use:         "list-ws-fine-tune-configs",
 		Short:       "ListWSFineTuneConfigs lists all fine-tune config CRs",
 		OperationID: "WSFineTuneConfigManagement_ListWSFineTuneConfigs",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/train-configs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "datasetId", Flag: "dataset-id", In: "query", GoType: "string", Help: "datasetId (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "datasetId",
+			Flag:   "dataset-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "datasetId (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "cluster", "createdAt", "finetuningType", "modelSource"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "cluster", "createdAt", "finetuningType", "modelSource"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneConfigManagement",
 		Use:         "update-ws-fine-tune-config",
 		Short:       "UpdateWSFineTuneConfig updates an existing fine-tune config CR",
 		OperationID: "WSFineTuneConfigManagement_UpdateWSFineTuneConfig",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/train-configs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "dataset": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "datasetId": &runtime.SchemaSpec{Type: "string"}, "datasetName": &runtime.SchemaSpec{Type: "string"}, "datasetTag": &runtime.SchemaSpec{Type: "string"}, "datasetVolumeId": &runtime.SchemaSpec{Type: "string"}, "maxSamples": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "valSize": &runtime.SchemaSpec{Type: "number", Format: "double"}}}, "dpo": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dpoLabelSmoothing": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefBeta": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefFtx": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefLoss": &runtime.SchemaSpec{Type: "string"}, "refModel": &runtime.SchemaSpec{Type: "string"}}}, "finetuningType": &runtime.SchemaSpec{Type: "string", Enum: []string{"FINE_TUNING_TYPE_UNSPECIFIED", "LORA", "FULL", "FREEZE"}}, "lora": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"additionalTarget": &runtime.SchemaSpec{Type: "string"}, "booster": &runtime.SchemaSpec{Type: "string"}, "createNewAdapter": &runtime.SchemaSpec{Type: "boolean"}, "loraAlpha": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "loraDropout": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraPlusLrEmbedding": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraPlusLrRatio": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraRank": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "loraTarget": &runtime.SchemaSpec{Type: "string"}, "pissaConvert": &runtime.SchemaSpec{Type: "boolean"}, "pissaInit": &runtime.SchemaSpec{Type: "boolean"}, "pissaIter": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "quantizationBit": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "quantizationMethod": &runtime.SchemaSpec{Type: "string", Description: "QuantizationMethodType defines the quantization algorithm.\nLF accepts \"bitsandbytes\", \"hqq\", \"eetq\" as documented values.", Enum: []string{"QUANTIZATION_METHOD_TYPE_UNSPECIFIED", "BITSANDBYTES", "HQQ", "EETQ"}}, "ropeScaling": &runtime.SchemaSpec{Type: "string"}, "useDora": &runtime.SchemaSpec{Type: "boolean"}, "useRslora": &runtime.SchemaSpec{Type: "boolean"}}}, "model": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelId": &runtime.SchemaSpec{Type: "string"}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "modelVolumeId": &runtime.SchemaSpec{Type: "string"}, "template": &runtime.SchemaSpec{Type: "string"}, "trustRemoteCode": &runtime.SchemaSpec{Type: "boolean"}}}, "namespace": &runtime.SchemaSpec{Type: "string"}, "resources": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "stage": &runtime.SchemaSpec{Type: "string", Enum: []string{"TRAINING_STAGE_UNSPECIFIED", "SFT", "DPO"}}, "training": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"computeType": &runtime.SchemaSpec{Type: "string", Enum: []string{"COMPUTE_TYPE_UNSPECIFIED", "BF16", "FP16", "FP32", "PURE_BF16"}}, "ddpTimeout": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "deepspeedOffload": &runtime.SchemaSpec{Type: "boolean"}, "deepspeedStage": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gradientAccumulationSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gradientCheckpointing": &runtime.SchemaSpec{Type: "boolean"}, "learningRate": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loggingSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "lrSchedulerType": &runtime.SchemaSpec{Type: "string", Enum: []string{"LR_SCHEDULER_TYPE_UNSPECIFIED", "COSINE", "LINEAR", "COSINE_WITH_RESTARTS", "POLYNOMIAL", "CONSTANT", "CONSTANT_WITH_WARMUP", "INVERSE_SQRT", "REDUCE_LR_ON_PLATEAU", "COSINE_WITH_MIN_LR", "WARMUP_STABLE_DECAY"}}, "maxGradNorm": &runtime.SchemaSpec{Type: "number", Format: "double"}, "neftAlpha": &runtime.SchemaSpec{Type: "number", Format: "double"}, "numTrainEpochs": &runtime.SchemaSpec{Type: "number", Format: "double"}, "optimizer": &runtime.SchemaSpec{Type: "string", Enum: []string{"OPTIMIZER_TYPE_UNSPECIFIED", "ADAMW_TORCH", "ADAMW_HF", "SGD", "ADAFACTOR", "ADAGRAD"}}, "outputSubPath": &runtime.SchemaSpec{Type: "string"}, "perDeviceTrainBatchSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "saveSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "seed": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "warmupRatio": &runtime.SchemaSpec{Type: "number", Format: "double"}, "warmupSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "dataset": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "datasetId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetVolumeId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "maxSamples": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "valSize": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}},
+				}, "dpo": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dpoLabelSmoothing": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefBeta": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefFtx": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefLoss": &runtime.SchemaSpec{
+						Type: "string",
+					}, "refModel": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "finetuningType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"FINE_TUNING_TYPE_UNSPECIFIED", "LORA", "FULL", "FREEZE"},
+				}, "lora": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"additionalTarget": &runtime.SchemaSpec{
+						Type: "string",
+					}, "booster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "createNewAdapter": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "loraAlpha": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "loraDropout": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraPlusLrEmbedding": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraPlusLrRatio": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraRank": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "loraTarget": &runtime.SchemaSpec{
+						Type: "string",
+					}, "pissaConvert": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "pissaInit": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "pissaIter": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "quantizationBit": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "quantizationMethod": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "QuantizationMethodType defines the quantization algorithm.\nLF accepts \"bitsandbytes\", \"hqq\", \"eetq\" as documented values.",
+						Enum:        []string{"QUANTIZATION_METHOD_TYPE_UNSPECIFIED", "BITSANDBYTES", "HQQ", "EETQ"},
+					}, "ropeScaling": &runtime.SchemaSpec{
+						Type: "string",
+					}, "useDora": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "useRslora": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "model": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelVolumeId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "template": &runtime.SchemaSpec{
+						Type: "string",
+					}, "trustRemoteCode": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resources": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCores": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCount": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "memory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "perGpuMemory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}, "stage": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TRAINING_STAGE_UNSPECIFIED", "SFT", "DPO"},
+				}, "training": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"computeType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"COMPUTE_TYPE_UNSPECIFIED", "BF16", "FP16", "FP32", "PURE_BF16"},
+					}, "ddpTimeout": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "deepspeedOffload": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "deepspeedStage": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gradientAccumulationSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gradientCheckpointing": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "learningRate": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loggingSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "lrSchedulerType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"LR_SCHEDULER_TYPE_UNSPECIFIED", "COSINE", "LINEAR", "COSINE_WITH_RESTARTS", "POLYNOMIAL", "CONSTANT", "CONSTANT_WITH_WARMUP", "INVERSE_SQRT", "REDUCE_LR_ON_PLATEAU", "COSINE_WITH_MIN_LR", "WARMUP_STABLE_DECAY"},
+					}, "maxGradNorm": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "neftAlpha": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "numTrainEpochs": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "optimizer": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"OPTIMIZER_TYPE_UNSPECIFIED", "ADAMW_TORCH", "ADAMW_HF", "SGD", "ADAFACTOR", "ADAGRAD"},
+					}, "outputSubPath": &runtime.SchemaSpec{
+						Type: "string",
+					}, "perDeviceTrainBatchSize": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "saveSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "seed": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "warmupRatio": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "warmupSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneJobManagement",
 		Use:         "create-ws-fine-tune-job",
 		Short:       "CreateWSFineTuneJob creates a fine-tune job in the specified workspace.",
 		OperationID: "WSFineTuneJobManagement_CreateWSFineTuneJob",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/finetune/jobs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "dataset": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "datasetId": &runtime.SchemaSpec{Type: "string"}, "datasetName": &runtime.SchemaSpec{Type: "string"}, "datasetTag": &runtime.SchemaSpec{Type: "string"}, "datasetVolumeId": &runtime.SchemaSpec{Type: "string"}, "maxSamples": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "valSize": &runtime.SchemaSpec{Type: "number", Format: "double"}}}, "dpo": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dpoLabelSmoothing": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefBeta": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefFtx": &runtime.SchemaSpec{Type: "number", Format: "double"}, "prefLoss": &runtime.SchemaSpec{Type: "string"}, "refModel": &runtime.SchemaSpec{Type: "string"}}}, "env": &runtime.SchemaSpec{Type: "array", Description: "env holds the user-supplied environment variables to inject into the\ntraining job container.", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "finetuningType": &runtime.SchemaSpec{Type: "string", Enum: []string{"FINE_TUNING_TYPE_UNSPECIFIED", "LORA", "FULL", "FREEZE"}}, "lora": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"additionalTarget": &runtime.SchemaSpec{Type: "string"}, "booster": &runtime.SchemaSpec{Type: "string"}, "createNewAdapter": &runtime.SchemaSpec{Type: "boolean"}, "loraAlpha": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "loraDropout": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraPlusLrEmbedding": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraPlusLrRatio": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loraRank": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "loraTarget": &runtime.SchemaSpec{Type: "string"}, "pissaConvert": &runtime.SchemaSpec{Type: "boolean"}, "pissaInit": &runtime.SchemaSpec{Type: "boolean"}, "pissaIter": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "quantizationBit": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "quantizationMethod": &runtime.SchemaSpec{Type: "string", Description: "QuantizationMethodType defines the quantization algorithm.\nLF accepts \"bitsandbytes\", \"hqq\", \"eetq\" as documented values.", Enum: []string{"QUANTIZATION_METHOD_TYPE_UNSPECIFIED", "BITSANDBYTES", "HQQ", "EETQ"}}, "ropeScaling": &runtime.SchemaSpec{Type: "string"}, "useDora": &runtime.SchemaSpec{Type: "boolean"}, "useRslora": &runtime.SchemaSpec{Type: "boolean"}}}, "model": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelId": &runtime.SchemaSpec{Type: "string"}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "modelVolumeId": &runtime.SchemaSpec{Type: "string"}, "template": &runtime.SchemaSpec{Type: "string"}, "trustRemoteCode": &runtime.SchemaSpec{Type: "boolean"}}}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "resources": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "stage": &runtime.SchemaSpec{Type: "string", Enum: []string{"TRAINING_STAGE_UNSPECIFIED", "SFT", "DPO"}}, "training": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"computeType": &runtime.SchemaSpec{Type: "string", Enum: []string{"COMPUTE_TYPE_UNSPECIFIED", "BF16", "FP16", "FP32", "PURE_BF16"}}, "ddpTimeout": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "deepspeedOffload": &runtime.SchemaSpec{Type: "boolean"}, "deepspeedStage": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gradientAccumulationSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gradientCheckpointing": &runtime.SchemaSpec{Type: "boolean"}, "learningRate": &runtime.SchemaSpec{Type: "number", Format: "double"}, "loggingSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "lrSchedulerType": &runtime.SchemaSpec{Type: "string", Enum: []string{"LR_SCHEDULER_TYPE_UNSPECIFIED", "COSINE", "LINEAR", "COSINE_WITH_RESTARTS", "POLYNOMIAL", "CONSTANT", "CONSTANT_WITH_WARMUP", "INVERSE_SQRT", "REDUCE_LR_ON_PLATEAU", "COSINE_WITH_MIN_LR", "WARMUP_STABLE_DECAY"}}, "maxGradNorm": &runtime.SchemaSpec{Type: "number", Format: "double"}, "neftAlpha": &runtime.SchemaSpec{Type: "number", Format: "double"}, "numTrainEpochs": &runtime.SchemaSpec{Type: "number", Format: "double"}, "optimizer": &runtime.SchemaSpec{Type: "string", Enum: []string{"OPTIMIZER_TYPE_UNSPECIFIED", "ADAMW_TORCH", "ADAMW_HF", "SGD", "ADAFACTOR", "ADAGRAD"}}, "outputSubPath": &runtime.SchemaSpec{Type: "string"}, "perDeviceTrainBatchSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "saveSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "seed": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "warmupRatio": &runtime.SchemaSpec{Type: "number", Format: "double"}, "warmupSteps": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "dataset": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cutoffLen": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "datasetId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "datasetVolumeId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "maxSamples": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "valSize": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}},
+				}, "dpo": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dpoLabelSmoothing": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefBeta": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefFtx": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "prefLoss": &runtime.SchemaSpec{
+						Type: "string",
+					}, "refModel": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "env": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "env holds the user-supplied environment variables to inject into the\ntraining job container.",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "finetuningType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"FINE_TUNING_TYPE_UNSPECIFIED", "LORA", "FULL", "FREEZE"},
+				}, "lora": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"additionalTarget": &runtime.SchemaSpec{
+						Type: "string",
+					}, "booster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "createNewAdapter": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "loraAlpha": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "loraDropout": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraPlusLrEmbedding": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraPlusLrRatio": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loraRank": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "loraTarget": &runtime.SchemaSpec{
+						Type: "string",
+					}, "pissaConvert": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "pissaInit": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "pissaIter": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "quantizationBit": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "quantizationMethod": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "QuantizationMethodType defines the quantization algorithm.\nLF accepts \"bitsandbytes\", \"hqq\", \"eetq\" as documented values.",
+						Enum:        []string{"QUANTIZATION_METHOD_TYPE_UNSPECIFIED", "BITSANDBYTES", "HQQ", "EETQ"},
+					}, "ropeScaling": &runtime.SchemaSpec{
+						Type: "string",
+					}, "useDora": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "useRslora": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "model": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelVolumeId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "template": &runtime.SchemaSpec{
+						Type: "string",
+					}, "trustRemoteCode": &runtime.SchemaSpec{
+						Type: "boolean",
+					}},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resources": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCores": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCount": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "memory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "perGpuMemory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}, "stage": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TRAINING_STAGE_UNSPECIFIED", "SFT", "DPO"},
+				}, "training": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"computeType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"COMPUTE_TYPE_UNSPECIFIED", "BF16", "FP16", "FP32", "PURE_BF16"},
+					}, "ddpTimeout": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "deepspeedOffload": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "deepspeedStage": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gradientAccumulationSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gradientCheckpointing": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "learningRate": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "loggingSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "lrSchedulerType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"LR_SCHEDULER_TYPE_UNSPECIFIED", "COSINE", "LINEAR", "COSINE_WITH_RESTARTS", "POLYNOMIAL", "CONSTANT", "CONSTANT_WITH_WARMUP", "INVERSE_SQRT", "REDUCE_LR_ON_PLATEAU", "COSINE_WITH_MIN_LR", "WARMUP_STABLE_DECAY"},
+					}, "maxGradNorm": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "neftAlpha": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "numTrainEpochs": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "optimizer": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"OPTIMIZER_TYPE_UNSPECIFIED", "ADAMW_TORCH", "ADAMW_HF", "SGD", "ADAFACTOR", "ADAGRAD"},
+					}, "outputSubPath": &runtime.SchemaSpec{
+						Type: "string",
+					}, "perDeviceTrainBatchSize": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "saveSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "seed": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "warmupRatio": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}, "warmupSteps": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "env", DefaultColumns: []string{"name", "value"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneJobManagement",
 		Use:         "delete-ws-fine-tune-job",
 		Short:       "DeleteWSFineTuneJob deletes the specified fine-tune job and its runtime resources.",
 		OperationID: "WSFineTuneJobManagement_DeleteWSFineTuneJob",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/finetune/jobs/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneJobManagement",
 		Use:         "get-ws-fine-tune-job",
 		Short:       "GetWSFineTuneJob returns a single fine-tune job by id.",
 		OperationID: "WSFineTuneJobManagement_GetWSFineTuneJob",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/finetune/jobs/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "env", DefaultColumns: []string{"name", "value"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSFineTuneJobManagement",
 		Use:         "list-ws-fine-tune-jobs",
 		Short:       "ListWSFineTuneJobs lists fine-tune jobs in the specified workspace.",
 		OperationID: "WSFineTuneJobManagement_ListWSFineTuneJobs",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/finetune/jobs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "creationTimestamp", "id", "cluster", "completionTimestamp"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "creationTimestamp", "id", "cluster", "completionTimestamp"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelManagement",
 		Use:         "create-private-model",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelManagement_CreatePrivateModel",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-models",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelSupportFeature": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"}}}, "readme": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "servingSpec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "modelName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelSupportFeature": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"},
+					},
+				}, "readme": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "servingSpec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "distributed": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "env": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}, "inferenceRuntime": &runtime.SchemaSpec{
+								Type: "string",
+							}, "resourcesRequirements": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCores": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCount": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuType": &runtime.SchemaSpec{
+									Type: "string",
+								}, "memory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "perGpuMemory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							}, "runtime": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+							}, "runtimeCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateDescription": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "versionRequired": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerEnv": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelManagement",
 		Use:         "delete-private-model",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelManagement_DeletePrivateModel",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelManagement",
 		Use:         "get-private-model",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelManagement_GetPrivateModel",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelManagement",
 		Use:         "get-ws-model",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelManagement_GetWSModel",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelManagement",
 		Use:         "list-private-models",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelManagement_ListPrivateModels",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-models",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "finetune", "modelAvatar", "modelDeploymentsExists"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "finetune", "modelAvatar", "modelDeploymentsExists"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelManagement",
 		Use:         "list-ws-models",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelManagement_ListWSModels",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/models",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "finetune", "modelAvatar", "modelDeploymentsExists"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "modelName", "contextLength", "finetune", "modelAvatar", "modelDeploymentsExists"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelManagement",
 		Use:         "update-private-model",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelManagement_UpdatePrivateModel",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/private-models/{modelId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{Type: "string"}, "modelDescription": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "modelName": &runtime.SchemaSpec{Type: "string"}, "modelSupportFeature": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"}}}, "readme": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{Type: "string"}, "zhCn": &runtime.SchemaSpec{Type: "string"}}}, "servingSpec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"modelAvatar": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelDescription": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "modelName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelSupportFeature": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"MODEL_SUPPORT_TYPE_UNSPECIFIED", "TEXT_GENERATION", "VIDEO_TO_TEXT", "TEXT_TO_VIDEO", "IMAGE_TO_IMAGE", "IMAGE_TO_TEXT", "TEXT_TO_IMAGE", "EMBEDDING", "RERANK_MODEL", "AUDIO_TO_AUDIO", "AUDIO_TO_TEXT", "TOOLS", "TEXT_TO_AUDIO"},
+					},
+				}, "readme": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enUs": &runtime.SchemaSpec{
+						Type: "string",
+					}, "zhCn": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "servingSpec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"deployTemplates": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "distributed": &runtime.SchemaSpec{
+								Type: "boolean",
+							}, "env": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}, "inferenceRuntime": &runtime.SchemaSpec{
+								Type: "string",
+							}, "resourcesRequirements": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCores": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuCount": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "gpuType": &runtime.SchemaSpec{
+									Type: "string",
+								}, "memory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}, "perGpuMemory": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							}, "runtime": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+							}, "runtimeCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateDescription": &runtime.SchemaSpec{
+								Type: "string",
+							}, "templateName": &runtime.SchemaSpec{
+								Type: "string",
+							}, "versionRequired": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerCommand": &runtime.SchemaSpec{
+								Type: "string",
+							}, "workerEnv": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+										Type: "string",
+									}, "value": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}},
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "modelSupportFeature"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "create-ws-model-serving",
 		Short:       "创建工作空间模型服务",
 		OperationID: "WSModelServingManagement_CreateWSModelServing",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/model-serving",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "configMapMounts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"configMapName": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "subPath": &runtime.SchemaSpec{Type: "string"}}}}, "enableMetrics": &runtime.SchemaSpec{Type: "boolean"}, "healthCheck": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"livenessProbe": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"checkType": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROBE_CHECK_TYPE_UNSPECIFIED", "PROBE_CHECK_HTTP", "PROBE_CHECK_TCP", "PROBE_CHECK_EXEC"}}, "command": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "failureThreshold": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "host": &runtime.SchemaSpec{Type: "string"}, "httpHeaders": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "initialDelaySeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "path": &runtime.SchemaSpec{Type: "string"}, "periodSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "port": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "scheme": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROBE_SCHEME_UNSPECIFIED", "PROBE_SCHEME_HTTP", "PROBE_SCHEME_HTTPS"}}, "successThreshold": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "timeoutSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "readinessProbe": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"checkType": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROBE_CHECK_TYPE_UNSPECIFIED", "PROBE_CHECK_HTTP", "PROBE_CHECK_TCP", "PROBE_CHECK_EXEC"}}, "command": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "failureThreshold": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "host": &runtime.SchemaSpec{Type: "string"}, "httpHeaders": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "initialDelaySeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "path": &runtime.SchemaSpec{Type: "string"}, "periodSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "port": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "scheme": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROBE_SCHEME_UNSPECIFIED", "PROBE_SCHEME_HTTP", "PROBE_SCHEME_HTTPS"}}, "successThreshold": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "timeoutSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "startupProbe": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"checkType": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROBE_CHECK_TYPE_UNSPECIFIED", "PROBE_CHECK_HTTP", "PROBE_CHECK_TCP", "PROBE_CHECK_EXEC"}}, "command": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "failureThreshold": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "host": &runtime.SchemaSpec{Type: "string"}, "httpHeaders": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "initialDelaySeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "path": &runtime.SchemaSpec{Type: "string"}, "periodSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "port": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "scheme": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROBE_SCHEME_UNSPECIFIED", "PROBE_SCHEME_HTTP", "PROBE_SCHEME_HTTPS"}}, "successThreshold": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "timeoutSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}, "modelId": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "nodeSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "preflight": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "nodeCheckBusbwThresholdGbps": &runtime.SchemaSpec{Type: "string"}, "nodeCheckIbHcas": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "replicas": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "resourceConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtimeConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "imagePullSecretName": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "runtimeImage": &runtime.SchemaSpec{Type: "string"}, "runtimeType": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}, "schedulingConfig": &runtime.SchemaSpec{Type: "object", Description: "SchedulingConfig is the configuration for queue scheduling.", Properties: map[string]*runtime.SchemaSpec{"placementPolicy": &runtime.SchemaSpec{Type: "string", Description: "PlacementPolicy is the placement policy for model serving instances, which will be translated to TAS scheduling annotations.\n\n - BALANCED: Balanced placement, which tries to balance the instances across the cluster.\n - GROUPED: Grouped placement, which tries to group the instances together to improve communication performance.", Enum: []string{"PLACEMENT_POLICY_UNSPECIFIED", "BALANCED", "GROUPED"}}, "priorityClass": &runtime.SchemaSpec{Type: "string"}, "queueName": &runtime.SchemaSpec{Type: "string"}}}, "tokenWeight": &runtime.SchemaSpec{Type: "string"}, "weightVolumeConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}}, "weightVolumeId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "configMapMounts": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"configMapName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "mountPath": &runtime.SchemaSpec{
+							Type: "string",
+						}, "subPath": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "enableMetrics": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "healthCheck": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"livenessProbe": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"checkType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PROBE_CHECK_TYPE_UNSPECIFIED", "PROBE_CHECK_HTTP", "PROBE_CHECK_TCP", "PROBE_CHECK_EXEC"},
+						}, "command": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "failureThreshold": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "host": &runtime.SchemaSpec{
+							Type: "string",
+						}, "httpHeaders": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "initialDelaySeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "path": &runtime.SchemaSpec{
+							Type: "string",
+						}, "periodSeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "port": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "scheme": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PROBE_SCHEME_UNSPECIFIED", "PROBE_SCHEME_HTTP", "PROBE_SCHEME_HTTPS"},
+						}, "successThreshold": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "timeoutSeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}, "readinessProbe": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"checkType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PROBE_CHECK_TYPE_UNSPECIFIED", "PROBE_CHECK_HTTP", "PROBE_CHECK_TCP", "PROBE_CHECK_EXEC"},
+						}, "command": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "failureThreshold": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "host": &runtime.SchemaSpec{
+							Type: "string",
+						}, "httpHeaders": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "initialDelaySeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "path": &runtime.SchemaSpec{
+							Type: "string",
+						}, "periodSeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "port": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "scheme": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PROBE_SCHEME_UNSPECIFIED", "PROBE_SCHEME_HTTP", "PROBE_SCHEME_HTTPS"},
+						}, "successThreshold": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "timeoutSeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}, "startupProbe": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"checkType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PROBE_CHECK_TYPE_UNSPECIFIED", "PROBE_CHECK_HTTP", "PROBE_CHECK_TCP", "PROBE_CHECK_EXEC"},
+						}, "command": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "failureThreshold": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "host": &runtime.SchemaSpec{
+							Type: "string",
+						}, "httpHeaders": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "initialDelaySeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "path": &runtime.SchemaSpec{
+							Type: "string",
+						}, "periodSeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "port": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "scheme": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"PROBE_SCHEME_UNSPECIFIED", "PROBE_SCHEME_HTTP", "PROBE_SCHEME_HTTPS"},
+						}, "successThreshold": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "timeoutSeconds": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}},
+				}, "modelId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "nodeSize": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "preflight": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "nodeCheckBusbwThresholdGbps": &runtime.SchemaSpec{
+						Type: "string",
+					}, "nodeCheckIbHcas": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "replicas": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "resourceConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCores": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCount": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "memory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "perGpuMemory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}, "runtimeConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"env": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "imagePullSecretName": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "runtimeCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "runtimeImage": &runtime.SchemaSpec{
+						Type: "string",
+					}, "runtimeType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "versionRequired": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerEnv": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}, "schedulingConfig": &runtime.SchemaSpec{
+					Type:        "object",
+					Description: "SchedulingConfig is the configuration for queue scheduling.",
+					Properties: map[string]*runtime.SchemaSpec{"placementPolicy": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "PlacementPolicy is the placement policy for model serving instances, which will be translated to TAS scheduling annotations.\n\n - BALANCED: Balanced placement, which tries to balance the instances across the cluster.\n - GROUPED: Grouped placement, which tries to group the instances together to improve communication performance.",
+						Enum:        []string{"PLACEMENT_POLICY_UNSPECIFIED", "BALANCED", "GROUPED"},
+					}, "priorityClass": &runtime.SchemaSpec{
+						Type: "string",
+					}, "queueName": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "tokenWeight": &runtime.SchemaSpec{
+					Type: "string",
+				}, "weightVolumeConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "mountPath": &runtime.SchemaSpec{
+						Type: "string",
+					}, "storageRef": &runtime.SchemaSpec{
+						Type: "string",
+					}, "storageSource": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+					}, "subPath": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "weightVolumeId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "configMapMounts", DefaultColumns: []string{"configMapName", "mountPath", "subPath"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "delete-ws-model-serving",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelServingManagement_DeleteWSModelServing",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/model-serving/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "configMapMounts", DefaultColumns: []string{"configMapName", "mountPath", "subPath"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "detect-ws-model-serving",
 		Short:       "检测模型服务是否可部署",
 		OperationID: "WSModelServingManagement_DetectWSModelServing",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/model-serving/detect",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "modelId": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "nodeSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "resourceConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtimeConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "imagePullSecretName": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "runtimeImage": &runtime.SchemaSpec{Type: "string"}, "runtimeType": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}, "schedulingConfig": &runtime.SchemaSpec{Type: "object", Description: "SchedulingConfig is the configuration for queue scheduling.", Properties: map[string]*runtime.SchemaSpec{"placementPolicy": &runtime.SchemaSpec{Type: "string", Description: "PlacementPolicy is the placement policy for model serving instances, which will be translated to TAS scheduling annotations.\n\n - BALANCED: Balanced placement, which tries to balance the instances across the cluster.\n - GROUPED: Grouped placement, which tries to group the instances together to improve communication performance.", Enum: []string{"PLACEMENT_POLICY_UNSPECIFIED", "BALANCED", "GROUPED"}}, "priorityClass": &runtime.SchemaSpec{Type: "string"}, "queueName": &runtime.SchemaSpec{Type: "string"}}}, "weightVolumeConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}}, "weightVolumeId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "nodeSize": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "resourceConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCores": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuCount": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "gpuType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "memory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "perGpuMemory": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}, "runtimeConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"env": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "imagePullSecretName": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "runtimeCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "runtimeImage": &runtime.SchemaSpec{
+						Type: "string",
+					}, "runtimeType": &runtime.SchemaSpec{
+						Type: "string",
+					}, "versionRequired": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerEnv": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}, "schedulingConfig": &runtime.SchemaSpec{
+					Type:        "object",
+					Description: "SchedulingConfig is the configuration for queue scheduling.",
+					Properties: map[string]*runtime.SchemaSpec{"placementPolicy": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "PlacementPolicy is the placement policy for model serving instances, which will be translated to TAS scheduling annotations.\n\n - BALANCED: Balanced placement, which tries to balance the instances across the cluster.\n - GROUPED: Grouped placement, which tries to group the instances together to improve communication performance.",
+						Enum:        []string{"PLACEMENT_POLICY_UNSPECIFIED", "BALANCED", "GROUPED"},
+					}, "priorityClass": &runtime.SchemaSpec{
+						Type: "string",
+					}, "queueName": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "weightVolumeConfig": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"modelId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "modelTag": &runtime.SchemaSpec{
+						Type: "string",
+					}, "mountPath": &runtime.SchemaSpec{
+						Type: "string",
+					}, "storageRef": &runtime.SchemaSpec{
+						Type: "string",
+					}, "storageSource": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+					}, "subPath": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "weightVolumeId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "conditions", DefaultColumns: []string{"type", "message", "ready"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "do-model-ws-serving-action",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelServingManagement_DoModelWSServingAction",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/model-serving/{id}/actions",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"MODEL_SERVING_ACTION_UNSPECIFIED", "START", "STOP"}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"MODEL_SERVING_ACTION_UNSPECIFIED", "START", "STOP"},
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "configMapMounts", DefaultColumns: []string{"configMapName", "mountPath", "subPath"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "get-ws-model-serving",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelServingManagement_GetWSModelServing",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/model-serving/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "configMapMounts", DefaultColumns: []string{"configMapName", "mountPath", "subPath"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "list-builtin-env-vars",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelServingManagement_ListBuiltinEnvVars",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/model-serving/builtin-env-vars",
-		Output:      runtime.OutputHints{ListPath: "leader", DefaultColumns: []string{"name", "example"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "list-ws-model-serving",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelServingManagement_ListWSModelServing",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/model-serving",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Optional, if namespace was empty, the server will find all visible namespaces (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional, if namespace was empty, the server will find all visible namespaces (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "creationTimestamp", "id", "modelName", "accessModelName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "creationTimestamp", "id", "modelName", "accessModelName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelServingManagement",
 		Use:         "update-ws-model-serving-replicas",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelServingManagement_UpdateWSModelServingReplicas",
 		Method:      "PATCH",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/model-serving/{id}/replicas",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "replicas": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "replicas": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "configMapMounts", DefaultColumns: []string{"configMapName", "mountPath", "subPath"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelTemplateManagement",
 		Use:         "create-ws-model-template",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelTemplateManagement_CreateWSModelTemplate",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/models/{modelId}/model-templates",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "distributed": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "env": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "inferenceRuntime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "resourcesRequirements": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCores": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCount": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuType": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "perGpuMemory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}, "runtime": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+					}, "runtimeCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateDescription": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "versionRequired": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerEnv": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelTemplateManagement",
 		Use:         "delete-ws-model-template",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelTemplateManagement_DeleteWSModelTemplate",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/models/{modelId}/model-templates/{templateId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "Optional in WS; required for Admin paths that include {model_id}. (path, required)", Required: true},
-			{Name: "templateId", Flag: "template-id", In: "path", GoType: "string", Help: "templateId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Optional in WS; required for Admin paths that include {model_id}. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "templateId",
+			Flag:     "template-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "templateId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelTemplateManagement",
 		Use:         "get-ws-model-template",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelTemplateManagement_GetWSModelTemplate",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/models/{modelId}/model-templates/{templateId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "Optional in WS; required for Admin paths that include {model_id}. (path, required)", Required: true},
-			{Name: "templateId", Flag: "template-id", In: "path", GoType: "string", Help: "templateId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Optional in WS; required for Admin paths that include {model_id}. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "templateId",
+			Flag:     "template-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "templateId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelTemplateManagement",
 		Use:         "list-ws-model-templates",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelTemplateManagement_ListWSModelTemplates",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/models/{modelId}/model-templates",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "inferenceRuntime", Flag: "inference-runtime", In: "query", GoType: "string", Help: "inferenceRuntime (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "distributed", Flag: "distributed", In: "query", GoType: "bool", Help: "过滤条件：true=只返回分布式模板, false=只返回单机模板, 不传=返回全部 (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "inferenceRuntime",
+			Flag:   "inference-runtime",
+			In:     "query",
+			GoType: "string",
+			Help:   "inferenceRuntime (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "distributed",
+			Flag:   "distributed",
+			In:     "query",
+			GoType: "bool",
+			Help:   "过滤条件：true=只返回分布式模板, false=只返回单机模板, 不传=返回全部 (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "modelId", "templateId", "updateTimestamp", "workspace"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "modelId", "templateId", "updateTimestamp", "workspace"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelTemplateManagement",
 		Use:         "update-ws-model-template",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSModelTemplateManagement_UpdateWSModelTemplate",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/models/{modelId}/model-templates/{templateId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "Optional in WS; required for Admin paths that include {model_id}. (path, required)", Required: true},
-			{Name: "templateId", Flag: "template-id", In: "path", GoType: "string", Help: "templateId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Optional in WS; required for Admin paths that include {model_id}. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "templateId",
+			Flag:     "template-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "templateId (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "distributed": &runtime.SchemaSpec{Type: "boolean"}, "env": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "inferenceRuntime": &runtime.SchemaSpec{Type: "string"}, "resourcesRequirements": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCores": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "gpuType": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "perGpuMemory": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "runtime": &runtime.SchemaSpec{Type: "string", Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"}}, "runtimeCommand": &runtime.SchemaSpec{Type: "string"}, "templateDescription": &runtime.SchemaSpec{Type: "string"}, "templateName": &runtime.SchemaSpec{Type: "string"}, "versionRequired": &runtime.SchemaSpec{Type: "string"}, "workerCommand": &runtime.SchemaSpec{Type: "string"}, "workerEnv": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"spec": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"customDeployArgs": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "distributed": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "env": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "inferenceRuntime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "resourcesRequirements": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cpu": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCores": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuCount": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "gpuType": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "perGpuMemory": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}, "runtime": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"INFERENCE_RUNTIME_UNSPECIFIED", "VLLM", "SGLANG", "IMAGE_GEN"},
+					}, "runtimeCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateDescription": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "versionRequired": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerCommand": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workerEnv": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "value": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelWeightsVolumeManagement",
 		Use:         "create-ws-model-weights-volume",
 		Short:       "create a new model weights volume in a workspace",
 		OperationID: "WSModelWeightsVolumeManagement_CreateWSModelWeightsVolume",
 		Method:      "POST",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models/{modelId}/workspaces/{workspace}/weights",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "id": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "id": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelTag": &runtime.SchemaSpec{
+					Type: "string",
+				}, "mountPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageRef": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+				}, "subPath": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelWeightsVolumeManagement",
 		Use:         "delete-ws-model-weights-volume",
 		Short:       "delete a model weights volume by ID in a workspace",
 		OperationID: "WSModelWeightsVolumeManagement_DeleteWSModelWeightsVolume",
 		Method:      "DELETE",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models/{modelId}/workspaces/{workspace}/weights/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelWeightsVolumeManagement",
 		Use:         "get-ws-model-weights-volume",
 		Short:       "get a model weights volume by ID in a workspace",
 		OperationID: "WSModelWeightsVolumeManagement_GetWSModelWeightsVolume",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models/{modelId}/workspaces/{workspace}/weights/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelWeightsVolumeManagement",
 		Use:         "get-ws-storage-source",
 		Short:       "get storage source types for model weights volumes in a workspace",
 		OperationID: "WSModelWeightsVolumeManagement_GetWSStorageSource",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models/{modelId}/workspaces/{workspace}/weights:storage-source",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelWeightsVolumeManagement",
 		Use:         "list-ws-model-weights-volumes",
 		Short:       "list model weights volumes for a model in a workspace",
 		OperationID: "WSModelWeightsVolumeManagement_ListWSModelWeightsVolumes",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models/{modelId}/workspaces/{workspace}/weights",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "id", "clusterName", "modelId", "modelTag", "mountPath"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "id", "clusterName", "modelId", "modelTag", "mountPath"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSModelWeightsVolumeManagement",
 		Use:         "update-ws-model-weights-volume",
 		Short:       "update a model weights volume by ID in a workspace",
 		OperationID: "WSModelWeightsVolumeManagement_UpdateWSModelWeightsVolume",
 		Method:      "PUT",
 		PathTpl:     "/apis/hydra.io/v1alpha1/models/{modelId}/workspaces/{workspace}/weights/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "modelId", Flag: "model-id", In: "path", GoType: "string", Help: "modelId (path, required)", Required: true},
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "modelId",
+			Flag:     "model-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "modelId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "modelTag": &runtime.SchemaSpec{Type: "string"}, "mountPath": &runtime.SchemaSpec{Type: "string"}, "storageRef": &runtime.SchemaSpec{Type: "string"}, "storageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"}}, "subPath": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "modelTag": &runtime.SchemaSpec{
+					Type: "string",
+				}, "mountPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageRef": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"STORAGE_SOURCE_TYPE_UNSPECIFIED", "FILES_STORAGE", "PVC_STORAGE"},
+				}, "subPath": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSProviderManagement",
 		Use:         "get-ws-provider",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSProviderManagement_GetWSProvider",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/providers/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WSProviderManagement",
 		Use:         "list-ws-provider",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WSProviderManagement_ListWSProvider",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/providers",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"creationTimestamp", "providerAvatar", "providerId", "workspace"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"creationTimestamp", "providerAvatar", "providerId", "workspace"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WebSearchAgentService",
 		Use:         "get-agent-address",
 		Short:       "GetAgentAddress retrieves the address of the web search agent.",
@@ -3253,123 +11563,351 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/web-search-agent/address",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WorkspaceQuotaService",
 		Use:         "list-workspace-quotas",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WorkspaceQuotaService_ListWorkspaceQuotas",
 		Method:      "GET",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/workspace-quotas",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "workspace", Flag: "workspace", In: "query", GoType: "int64", Help: "workspace (query, int32)", Required: false, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "workspace",
+			Flag:   "workspace",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspace (query, int32)",
+			Format: "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"allocatedQuota", "nextRefreshTime", "quota", "refreshCycle", "unlimitedQuota", "updateTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"allocatedQuota", "nextRefreshTime", "quota", "refreshCycle", "unlimitedQuota", "updateTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WorkspaceQuotaService",
 		Use:         "update-workspace-quota",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WorkspaceQuotaService_UpdateWorkspaceQuota",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/workspace-quotas/{workspace}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"quota": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "unlimitedQuota": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"quota": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "unlimitedQuota": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WorkspaceQuotaService",
 		Use:         "update-workspace-quota-refresh-cycle",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WorkspaceQuotaService_UpdateWorkspaceQuotaRefreshCycle",
 		Method:      "PUT",
 		PathTpl:     "/apis/admin.hydra.io/v1alpha1/workspace-quotas/{workspace}/refresh-cycle",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"refreshCycle": &runtime.SchemaSpec{Type: "string", Enum: []string{"REFRESH_CYCLE_UNSPECIFIED", "REFRESH_CYCLE_DAY", "REFRESH_CYCLE_WEEK", "REFRESH_CYCLE_MONTH"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"refreshCycle": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"REFRESH_CYCLE_UNSPECIFIED", "REFRESH_CYCLE_DAY", "REFRESH_CYCLE_WEEK", "REFRESH_CYCLE_MONTH"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WorkspaceService",
 		Use:         "list-cluster-namespaces",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WorkspaceService_ListClusterNamespaces",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/cluster-namespaces",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "集群名称，如果不传递，表示查询所有集群 (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "集群名称，如果不传递，表示查询所有集群 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "cluster"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "cluster"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WorkspaceService",
 		Use:         "list-clusters",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WorkspaceService_ListClusters",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/clusters",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "agentInstalled", "baseUrl", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "agentInstalled", "baseUrl", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WorkspaceService",
 		Use:         "list-config-maps",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WorkspaceService_ListConfigMaps",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces/{workspace}/configmaps",
-		Params: []runtime.ParamSpec{
-			{Name: "workspace", Flag: "workspace", In: "path", GoType: "string", Help: "workspace (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "name (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspace",
+			Flag:     "workspace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspace (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "name (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "WorkspaceService",
 		Use:         "list-workspaces",
 		Short:       "当前 API 模式：WS",
 		OperationID: "WorkspaceService_ListWorkspaces",
 		Method:      "GET",
 		PathTpl:     "/apis/hydra.io/v1alpha1/workspaces",
-		Params: []runtime.ParamSpec{
-			{Name: "page.total", Flag: "page.total", In: "query", GoType: "int64", Help: "总共有多少条目，请求时可以不用传递 (query, int64)", Required: false, Format: "int64"},
-			{Name: "page.page", Flag: "page.page", In: "query", GoType: "int64", Help: "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.pageSize", Flag: "page.page-size", In: "query", GoType: "int64", Help: "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)", Required: false, Format: "int32"},
-			{Name: "page.sort", Flag: "page.sort", In: "query", GoType: "string", Help: "排序规则，支持字符串和数字类型的字段进行排序 (query)", Required: false},
-			{Name: "page.search", Flag: "page.search", In: "query", GoType: "string", Help: "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)", Required: false},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page.total",
+			Flag:   "page.total",
+			In:     "query",
+			GoType: "int64",
+			Help:   "总共有多少条目，请求时可以不用传递 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "page.page",
+			Flag:   "page.page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.pageSize",
+			Flag:   "page.page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值 (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page.sort",
+			Flag:   "page.sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "排序规则，支持字符串和数字类型的字段进行排序 (query)",
+		}, runtime.ParamSpec{
+			Name:   "page.search",
+			Flag:   "page.search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字，支持模糊搜索,精准匹配和高级搜索. (query)",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"alias", "workspaceId"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"alias", "workspaceId"}},
 	},
 }

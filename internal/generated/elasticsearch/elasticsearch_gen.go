@@ -3,12 +3,11 @@
 package elasticsearch
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/lathe-cli/lathe/pkg/runtime"
+	"github.com/spf13/cobra"
 )
 
-const generatedSchemaVersion = 17
+const generatedSchemaVersion = 27
 
 func Mount(root *cobra.Command) error {
 	if err := runtime.AssertSchema(generatedSchemaVersion); err != nil {
@@ -25,7 +24,7 @@ func MountFlat(root *cobra.Command) error {
 }
 
 var Specs = []runtime.CommandSpec{
-	{
+	runtime.CommandSpec{
 		Group:       "CloudShellService",
 		Use:         "create-cloud-shell",
 		Short:       "CloudShellService_CreateCloudShell",
@@ -34,677 +33,3588 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/cloudshells",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "container": &runtime.SchemaSpec{Type: "string"}, "data": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"metadata": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "cluster": &runtime.SchemaSpec{Type: "string"}, "creationTimestamp": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "deletionTimestamp": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "ownerReferences": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"controller": &runtime.SchemaSpec{Type: "boolean"}, "kind": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "uid": &runtime.SchemaSpec{Type: "string"}}}}, "resourceVersion": &runtime.SchemaSpec{Type: "string"}, "uid": &runtime.SchemaSpec{Type: "string"}, "workspaceAlias": &runtime.SchemaSpec{Type: "string"}}}, "spec": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cleanup": &runtime.SchemaSpec{Type: "boolean"}, "commandAction": &runtime.SchemaSpec{Type: "string"}, "configMapName": &runtime.SchemaSpec{Type: "string"}, "once": &runtime.SchemaSpec{Type: "boolean"}, "ttl": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "status": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessUrl": &runtime.SchemaSpec{Type: "string"}, "phase": &runtime.SchemaSpec{Type: "string"}}}}}, "filePath": &runtime.SchemaSpec{Type: "string"}, "logCount": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "podName": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"TYPE_UNSPECIFIED", "bash", "exec", "logs", "upload", "download"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "container": &runtime.SchemaSpec{
+					Type: "string",
+				}, "data": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"metadata": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "cluster": &runtime.SchemaSpec{
+							Type: "string",
+						}, "creationTimestamp": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "deletionTimestamp": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "labels": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "namespace": &runtime.SchemaSpec{
+							Type: "string",
+						}, "ownerReferences": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"controller": &runtime.SchemaSpec{
+									Type: "boolean",
+								}, "kind": &runtime.SchemaSpec{
+									Type: "string",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "uid": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "resourceVersion": &runtime.SchemaSpec{
+							Type: "string",
+						}, "uid": &runtime.SchemaSpec{
+							Type: "string",
+						}, "workspaceAlias": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "spec": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cleanup": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "commandAction": &runtime.SchemaSpec{
+							Type: "string",
+						}, "configMapName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "once": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "ttl": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					}, "status": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"accessUrl": &runtime.SchemaSpec{
+							Type: "string",
+						}, "phase": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "filePath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "logCount": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "podName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TYPE_UNSPECIFIED", "bash", "exec", "logs", "upload", "download"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CloudShellService",
 		Use:         "delete-cloud-shell",
 		Short:       "DeleteCloudShell delete a cloudshell in golobal cluster.",
 		OperationID: "CloudShellService_DeleteCloudShell",
 		Method:      "DELETE",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/cloudshells/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "CloudShellService",
 		Use:         "get-cloud-shell",
 		Short:       "GetCloudShell get a cloudshell in golobal cluster.",
 		OperationID: "CloudShellService_GetCloudShell",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/cloudshells/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-all-event-kinds-list",
 		Short:       "Cluster_GetAllEventKindsList",
 		OperationID: "Cluster_GetAllEventKindsList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/all-events-kinds",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "data",
 		},
-		Output: runtime.OutputHints{ListPath: "data"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-all-event-list",
 		Short:       "Cluster_GetAllEventList",
 		OperationID: "Cluster_GetAllEventList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/{cluster}/{namespace}/{name}/all-events",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
-			{Name: "eventType", Flag: "event-type", In: "query", GoType: "string", Help: "- EVENT_TYPE_UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return. (query, one of: EVENT_TYPE_UNSPECIFIED|Normal|Warning)", Required: false, Default: "EVENT_TYPE_UNSPECIFIED", Enum: []string{"EVENT_TYPE_UNSPECIFIED", "Normal", "Warning"}},
-			{Name: "kindName", Flag: "kind-name", In: "query", GoType: "string", Help: "kindName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}, runtime.ParamSpec{
+			Name:    "eventType",
+			Flag:    "event-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "- EVENT_TYPE_UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return. (query, one of: EVENT_TYPE_UNSPECIFIED|Normal|Warning)",
+			Default: "EVENT_TYPE_UNSPECIFIED",
+			Enum:    []string{"EVENT_TYPE_UNSPECIFIED", "Normal", "Warning"},
+		}, runtime.ParamSpec{
+			Name:   "kindName",
+			Flag:   "kind-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "kindName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "type", "metadata.creationTimestamp", "apiVersion"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "type", "metadata.creationTimestamp", "apiVersion"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-all-visible-workspace-cluster-list",
 		Short:       "Cluster_GetAllVisibleWorkspaceClusterList",
 		OperationID: "Cluster_GetAllVisibleWorkspaceClusterList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/clusters",
-		Output:      runtime.OutputHints{ListPath: "clusters", DefaultColumns: []string{"metadata.name"}},
+		Output: runtime.OutputHints{
+			ListPath:       "clusters",
+			DefaultColumns: []string{"metadata.name"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-all-visible-workspace-cluster-namespace-list",
 		Short:       "Cluster_GetAllVisibleWorkspaceClusterNamespaceList",
 		OperationID: "Cluster_GetAllVisibleWorkspaceClusterNamespaceList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/namespaces",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "cluster", "workspaceId", "workspaceName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "cluster", "workspaceId", "workspaceName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-all-visible-workspace-permissions-list",
 		Short:       "Cluster_GetAllVisibleWorkspacePermissionsList",
 		OperationID: "Cluster_GetAllVisibleWorkspacePermissionsList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/permissions",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "query", GoType: "int64", Help: "workspaceId (query, int64)", Required: false, Format: "int64"},
-		},
-		Output: runtime.OutputHints{ListPath: "permissions"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "workspaceId",
+			Flag:   "workspace-id",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspaceId (query, int64)",
+			Format: "int64",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster",
 		Short:       "Cluster_GetCluster",
 		OperationID: "Cluster_GetCluster",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/clusters/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int64)", Required: true, Format: "int64"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose clusterName!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int64)",
+			Required: true,
+			Format:   "int64",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose clusterName!\" (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-hostnetwork-ports",
 		Short:       "Cluster_GetClusterHostnetworkPorts",
 		OperationID: "Cluster_GetClusterHostnetworkPorts",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/hostnetwork-ports",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "@inject_tag: v:\"required#Input Cluster\" (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "@inject_tag: v:\"required#Input Cluster\" (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "items",
 		},
-		Output: runtime.OutputHints{ListPath: "items"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-list",
 		Short:       "Cluster_GetClusterList",
 		OperationID: "Cluster_GetClusterList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/clusters",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "items",
 		},
-		Output: runtime.OutputHints{ListPath: "items"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-namespace-list",
 		Short:       "Cluster_GetClusterNamespaceList",
 		OperationID: "Cluster_GetClusterNamespaceList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/{cluster}/namespaces",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#请输入WSid\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#请输入Cluster\" (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#请输入WSid\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#请输入Cluster\" (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "items",
 		},
-		Output: runtime.OutputHints{ListPath: "items"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-node-label-list",
 		Short:       "Cluster_GetClusterNodeLabelList",
 		OperationID: "Cluster_GetClusterNodeLabelList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/nodelabels",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#请输入Cluster\" (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#请输入Cluster\" (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"key"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"key"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-node-list",
 		Short:       "Cluster_GetClusterNodeList",
 		OperationID: "Cluster_GetClusterNodeList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/clusters/{cluster}/nodes",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-node-port-list",
 		Short:       "Cluster_GetClusterNodePortList",
 		OperationID: "Cluster_GetClusterNodePortList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/nodeports",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#请输入Cluster\" (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#请输入Cluster\" (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "items",
 		},
-		Output: runtime.OutputHints{ListPath: "items"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-node-taint-list",
 		Short:       "Cluster_GetClusterNodeTaintList",
 		OperationID: "Cluster_GetClusterNodeTaintList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/clusters/{cluster}/nodes/taints",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "nodeName", Flag: "node-name", In: "query", GoType: "string", Help: "nodeName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "nodeName",
+			Flag:   "node-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "nodeName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"effect", "key", "nodeName", "value"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"effect", "key", "nodeName", "value"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-cluster-pod-label-list",
 		Short:       "Cluster_GetClusterPodLabelList",
 		OperationID: "Cluster_GetClusterPodLabelList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/podlabels",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#请输入Cluster\" (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
-			{Name: "filterNamespace", Flag: "filter-namespace", In: "query", GoType: "string", Help: "filterNamespace (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#请输入Cluster\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}, runtime.ParamSpec{
+			Name:   "filterNamespace",
+			Flag:   "filter-namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filterNamespace (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"key"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"key"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-event-list",
 		Short:       "pod 列表上会使用",
 		OperationID: "Cluster_GetEventList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/{namespace}/events",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster represents the name of deployment belongs to. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "Namespace represents which namespace the deployment belongs to. (path, required)", Required: true},
-			{Name: "kind", Flag: "kind", In: "query", GoType: "string", Help: "Kind represents what type of event is needed. (query, one of: KIND_UNSPECIFIED|Pod)", Required: false, Default: "KIND_UNSPECIFIED", Enum: []string{"KIND_UNSPECIFIED", "Pod"}},
-			{Name: "kindName", Flag: "kind-name", In: "query", GoType: "string", Help: "The name of involvedObject. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "type", Flag: "type", In: "query", GoType: "[]string", Help: "Type is used for query, showing events of specified type. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster represents the name of deployment belongs to. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Namespace represents which namespace the deployment belongs to. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "kind",
+			Flag:    "kind",
+			In:      "query",
+			GoType:  "string",
+			Help:    "Kind represents what type of event is needed. (query, one of: KIND_UNSPECIFIED|Pod)",
+			Default: "KIND_UNSPECIFIED",
+			Enum:    []string{"KIND_UNSPECIFIED", "Pod"},
+		}, runtime.ParamSpec{
+			Name:   "kindName",
+			Flag:   "kind-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "The name of involvedObject. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "type",
+			Flag:   "type",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "Type is used for query, showing events of specified type. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "lastTimestamp", "message", "reason"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "lastTimestamp", "message", "reason"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-insight-agent-status",
 		Short:       "Cluster_GetInsightAgentStatus",
 		OperationID: "Cluster_GetInsightAgentStatus",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/insight/status",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-install-version",
 		Short:       "Cluster_GetInstallVersion",
 		OperationID: "Cluster_GetInstallVersion",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/install-version",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-metallb-ip-address-pools-list",
 		Short:       "Cluster_GetMetallbIPAddressPoolsList",
 		OperationID: "Cluster_GetMetallbIPAddressPoolsList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/lbaddress/pools",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "mcamel_type is holdplace for mcamel type. (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "mcamel_type is holdplace for mcamel type. (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "autoAssign", "avoidBuggyIPs"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "autoAssign", "avoidBuggyIPs"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-permissions-list",
 		Short:       "Cluster_GetPermissionsList",
 		OperationID: "Cluster_GetPermissionsList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/permissions",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int64)", Required: true, Format: "int64"},
-		},
-		Output: runtime.OutputHints{ListPath: "permissions"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int64)",
+			Required: true,
+			Format:   "int64",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-resource-quota",
 		Short:       "Cluster_GetResourceQuota",
 		OperationID: "Cluster_GetResourceQuota",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/{namespace}/resourcequota",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose cluster\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose namespace\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose cluster\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose namespace\" (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "get-workspace-list",
 		Short:       "Cluster_GetWorkspaceList",
 		OperationID: "Cluster_GetWorkspaceList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/workspaces",
-		Params: []runtime.ParamSpec{
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"alias", "visible", "workspaceId"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"alias", "visible", "workspaceId"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "install-file",
 		Short:       "Cluster_InstallFile",
 		OperationID: "Cluster_InstallFile",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{cluster}/install-file",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gvr": &runtime.SchemaSpec{Type: "string", Enum: []string{"None", "CustomResourceDefinition"}}, "path": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"gvr": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"None", "CustomResourceDefinition"},
+				}, "path": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "restart-instance",
 		Short:       "Cluster_RestartInstance",
 		OperationID: "Cluster_RestartInstance",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/restart",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int64)", Required: true, Format: "int64"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int64)",
+			Required: true,
+			Format:   "int64",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "extra": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "extra": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "create-elasticsearch",
 		Short:       "ElasticsearchV1alpha2_CreateElasticsearch",
 		OperationID: "ElasticsearchV1alpha2_CreateElasticsearch",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}}}}}}, "podAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}, "podAntiAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}}}, "backupBucket": &runtime.SchemaSpec{Type: "string"}, "backupBucketSubPath": &runtime.SchemaSpec{Type: "string"}, "backupHistoryLimit": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "backupSchedule": &runtime.SchemaSpec{Type: "string"}, "cluster": &runtime.SchemaSpec{Type: "string"}, "describe": &runtime.SchemaSpec{Type: "string"}, "elasticsearchPassword": &runtime.SchemaSpec{Type: "string"}, "externalTrafficPolicy": &runtime.SchemaSpec{Type: "string", Enum: []string{"Cluster", "Local"}}, "initSourceBackupName": &runtime.SchemaSpec{Type: "string"}, "initSourceEsClusterName": &runtime.SchemaSpec{Type: "string"}, "isOpenAutoBackup": &runtime.SchemaSpec{Type: "boolean"}, "isOpenHttp": &runtime.SchemaSpec{Type: "boolean"}, "kibanaPorts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "kibanaServiceAnnotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "kibanaServiceExternalTrafficPolicy": &runtime.SchemaSpec{Type: "string", Enum: []string{"Cluster", "Local"}}, "kibanaServiceLbAddress": &runtime.SchemaSpec{Type: "string"}, "kibanaServiceLbPoolName": &runtime.SchemaSpec{Type: "string"}, "kibanaServiceLbTyp": &runtime.SchemaSpec{Type: "string", Enum: []string{"MetalLB", "Others"}}, "kibanaServiceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"}}, "lbAddress": &runtime.SchemaSpec{Type: "string"}, "lbPoolName": &runtime.SchemaSpec{Type: "string"}, "lbTyp": &runtime.SchemaSpec{Type: "string", Enum: []string{"MetalLB", "Others"}}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "nodeSets": &runtime.SchemaSpec{Type: "array", Description: "NodeSet is the specification for a group of Elasticsearch nodes sharing the same configuration and a Pod template.", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}}}}}}, "podAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}, "podAntiAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}}}, "cpuLimit": &runtime.SchemaSpec{Type: "string"}, "cpuRequest": &runtime.SchemaSpec{Type: "string"}, "memoryLimit": &runtime.SchemaSpec{Type: "string"}, "memoryRequest": &runtime.SchemaSpec{Type: "string"}, "nodeType": &runtime.SchemaSpec{Type: "string", Enum: []string{"UNKNOWN", "Data", "Kibana", "Master", "DataCold", "DataHot", "Coordination"}}, "replicas": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "storageCapacity": &runtime.SchemaSpec{Type: "string"}, "storageClassName": &runtime.SchemaSpec{Type: "string"}}}}, "ports": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "serviceAnnotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "serviceMonitorInterval": &runtime.SchemaSpec{Type: "string"}, "serviceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"}}, "staticIpAnnotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "storageConfigCluster": &runtime.SchemaSpec{Type: "string"}, "storageConfigName": &runtime.SchemaSpec{Type: "string"}, "storageConfigNamespace": &runtime.SchemaSpec{Type: "string"}, "tolerations": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeType": &runtime.SchemaSpec{Type: "string", Enum: []string{"UNSPECIFIED", "Data", "Kibana", "Master", "DataCold", "DataHot"}}, "tolerations": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"effect": &runtime.SchemaSpec{Type: "string", Enum: []string{"TAINT_EFFECT_UNSPECIFIED", "NoSchedule", "NoExecute", "PreferNoSchedule"}}, "key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string", Description: "A toleration operator is the set of operators that can be used in a toleration.", Enum: []string{"TOLERATION_OPERATOR_UNSPECIFIED", "Exists", "Equal"}}, "tolerationSeconds": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}, "version": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchFields": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}},
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchFields": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}},
+								},
+							}},
+						}},
+					}, "podAffinity": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaceSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaces": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "topologyKey": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaceSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaces": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "topologyKey": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					}, "podAntiAffinity": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaceSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaces": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "topologyKey": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaceSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaces": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "topologyKey": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					}},
+				}, "backupBucket": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupBucketSubPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupHistoryLimit": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "backupSchedule": &runtime.SchemaSpec{
+					Type: "string",
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "describe": &runtime.SchemaSpec{
+					Type: "string",
+				}, "elasticsearchPassword": &runtime.SchemaSpec{
+					Type: "string",
+				}, "externalTrafficPolicy": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"Cluster", "Local"},
+				}, "initSourceBackupName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "initSourceEsClusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "isOpenAutoBackup": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "isOpenHttp": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "kibanaPorts": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					},
+				}, "kibanaServiceAnnotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "kibanaServiceExternalTrafficPolicy": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"Cluster", "Local"},
+				}, "kibanaServiceLbAddress": &runtime.SchemaSpec{
+					Type: "string",
+				}, "kibanaServiceLbPoolName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "kibanaServiceLbTyp": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"MetalLB", "Others"},
+				}, "kibanaServiceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"},
+				}, "lbAddress": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lbPoolName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lbTyp": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"MetalLB", "Others"},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "nodeSets": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "NodeSet is the specification for a group of Elasticsearch nodes sharing the same configuration and a Pod template.",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchFields": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}},
+										}, "weight": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}},
+									},
+								}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchFields": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}},
+										},
+									}},
+								}},
+							}, "podAffinity": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaceSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaces": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}, "topologyKey": &runtime.SchemaSpec{
+												Type: "string",
+											}},
+										}, "weight": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}},
+									},
+								}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaceSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaces": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										}, "topologyKey": &runtime.SchemaSpec{
+											Type: "string",
+										}},
+									},
+								}},
+							}, "podAntiAffinity": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaceSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaces": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}, "topologyKey": &runtime.SchemaSpec{
+												Type: "string",
+											}},
+										}, "weight": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}},
+									},
+								}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaceSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaces": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										}, "topologyKey": &runtime.SchemaSpec{
+											Type: "string",
+										}},
+									},
+								}},
+							}},
+						}, "cpuLimit": &runtime.SchemaSpec{
+							Type: "string",
+						}, "cpuRequest": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memoryLimit": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memoryRequest": &runtime.SchemaSpec{
+							Type: "string",
+						}, "nodeType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"UNKNOWN", "Data", "Kibana", "Master", "DataCold", "DataHot", "Coordination"},
+						}, "replicas": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "storageCapacity": &runtime.SchemaSpec{
+							Type: "string",
+						}, "storageClassName": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "ports": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					},
+				}, "serviceAnnotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "serviceMonitorInterval": &runtime.SchemaSpec{
+					Type: "string",
+				}, "serviceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"},
+				}, "staticIpAnnotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "storageConfigCluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageConfigName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageConfigNamespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tolerations": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"nodeType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"UNSPECIFIED", "Data", "Kibana", "Master", "DataCold", "DataHot"},
+						}, "tolerations": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"effect": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"TAINT_EFFECT_UNSPECIFIED", "NoSchedule", "NoExecute", "PreferNoSchedule"},
+								}, "key": &runtime.SchemaSpec{
+									Type: "string",
+								}, "operator": &runtime.SchemaSpec{
+									Type:        "string",
+									Description: "A toleration operator is the set of operators that can be used in a toleration.",
+									Enum:        []string{"TOLERATION_OPERATOR_UNSPECIFIED", "Exists", "Equal"},
+								}, "tolerationSeconds": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					},
+				}, "version": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "create-elasticsearch-backup",
 		Short:       "ElasticsearchV1alpha2_CreateElasticsearchBackup",
 		OperationID: "ElasticsearchV1alpha2_CreateElasticsearchBackup",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/backup",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"update|required#RBAC error|input clusterName!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input namespace!\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "cluster's name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"update|required#RBAC error|input clusterName!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input namespace!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster's name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"backupBucket": &runtime.SchemaSpec{Type: "string"}, "backupBucketSubPath": &runtime.SchemaSpec{Type: "string"}, "backupName": &runtime.SchemaSpec{Type: "string"}, "includeSystemIndices": &runtime.SchemaSpec{Type: "boolean"}, "indices": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"backupBucket": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupBucketSubPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "includeSystemIndices": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "indices": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "create-elasticsearch-recover",
 		Short:       "ElasticsearchV1alpha2_CreateElasticsearchRecover",
 		OperationID: "ElasticsearchV1alpha2_CreateElasticsearchRecover",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/recover",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"update|required#RBAC error|choose clusterName!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose Namespace\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name is source es cluster get config from source es cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"update|required#RBAC error|choose clusterName!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose Namespace\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name is source es cluster get config from source es cluster (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"backupName": &runtime.SchemaSpec{Type: "string"}, "targetEsClusterCluster": &runtime.SchemaSpec{Type: "string"}, "targetEsClusterName": &runtime.SchemaSpec{Type: "string"}, "targetEsClusterNamespace": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"backupName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetEsClusterCluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetEsClusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetEsClusterNamespace": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "delete-elasticsearch",
 		Short:       "ElasticsearchV1alpha2_DeleteElasticsearch",
 		OperationID: "ElasticsearchV1alpha2_DeleteElasticsearch",
 		Method:      "DELETE",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"delete|required#RBAC error|unknown clusterName!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#unknown namespace!\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"regex:^[a-z][a-z0-9-]{0,34}[a-z0-9]$#unknown name!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"delete|required#RBAC error|unknown clusterName!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#unknown namespace!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"regex:^[a-z][a-z0-9-]{0,34}[a-z0-9]$#unknown name!\" (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "delete-elasticsearch-backup",
 		Short:       "ElasticsearchV1alpha2_DeleteElasticsearchBackup",
 		OperationID: "ElasticsearchV1alpha2_DeleteElasticsearchBackup",
 		Method:      "DELETE",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/backup/{backupName}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"delete|required#RBAC error|unkonwn clusterName!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#unkonwn namespace!\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#unkonwn elasticsearch instance name!\" (path, required)", Required: true},
-			{Name: "backupName", Flag: "backup-name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#unkonwn elasticsearch backup name!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"delete|required#RBAC error|unkonwn clusterName!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#unkonwn namespace!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#unkonwn elasticsearch instance name!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "backupName",
+			Flag:     "backup-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#unkonwn elasticsearch backup name!\" (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "delete-elasticsearchs",
 		Short:       "ElasticsearchV1alpha2_DeleteElasticsearchs",
 		OperationID: "ElasticsearchV1alpha2_DeleteElasticsearchs",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearchs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "workspaceId": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+							Type: "string",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "namespace": &runtime.SchemaSpec{
+							Type: "string",
+						}, "workspaceId": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-all-visible-workspace-elasticsearch-list",
 		Short:       "ElasticsearchV1alpha2_GetAllVisibleWorkspaceElasticsearchList",
 		OperationID: "ElasticsearchV1alpha2_GetAllVisibleWorkspaceElasticsearchList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/elasticsearchs",
-		Params: []runtime.ParamSpec{
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "search_key 中间件实例名称 (query)", Required: false},
-			{Name: "filterCluster", Flag: "filter-cluster", In: "query", GoType: "string", Help: "filterCluster (query)", Required: false},
-			{Name: "filterNamespace", Flag: "filter-namespace", In: "query", GoType: "string", Help: "filterNamespace (query)", Required: false},
-			{Name: "filterNamespaces", Flag: "filter-namespaces", In: "query", GoType: "[]string", Help: "filterNamespaces (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "search_key 中间件实例名称 (query)",
+		}, runtime.ParamSpec{
+			Name:   "filterCluster",
+			Flag:   "filter-cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "filterCluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "filterNamespace",
+			Flag:   "filter-namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filterNamespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "filterNamespaces",
+			Flag:   "filter-namespaces",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "filterNamespaces (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "spec.version", "metadata.creationTimestamp", "apiVersion"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "spec.version", "metadata.creationTimestamp", "apiVersion"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearch",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearch",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-backup-list",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchBackupList",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchBackupList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/backups",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster info (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace info (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name info (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: SORT_DIR_UNSPECIFIED|SORT_DIR_ASC|SORT_DIR_DESC)", Required: false, Default: "SORT_DIR_UNSPECIFIED", Enum: []string{"SORT_DIR_UNSPECIFIED", "SORT_DIR_ASC", "SORT_DIR_DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query, one of: SORT_BY_UNSPECIFIED|SORT_BY_NAME|SORT_BY_START_TIME)", Required: false, Default: "SORT_BY_UNSPECIFIED", Enum: []string{"SORT_BY_UNSPECIFIED", "SORT_BY_NAME", "SORT_BY_START_TIME"}},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster info (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace info (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name info (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: SORT_DIR_UNSPECIFIED|SORT_DIR_ASC|SORT_DIR_DESC)",
+			Default: "SORT_DIR_UNSPECIFIED",
+			Enum:    []string{"SORT_DIR_UNSPECIFIED", "SORT_DIR_ASC", "SORT_DIR_DESC"},
+		}, runtime.ParamSpec{
+			Name:    "sortBy",
+			Flag:    "sort-by",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortBy (query, one of: SORT_BY_UNSPECIFIED|SORT_BY_NAME|SORT_BY_START_TIME)",
+			Default: "SORT_BY_UNSPECIFIED",
+			Enum:    []string{"SORT_BY_UNSPECIFIED", "SORT_BY_NAME", "SORT_BY_START_TIME"},
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "metadata.creationTimestamp", "apiVersion"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "metadata.creationTimestamp", "apiVersion"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-grafana-addr",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchGrafanaAddr",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchGrafanaAddr",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/grafana",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "from", Flag: "from", In: "query", GoType: "string", Help: "from (query)", Required: false},
-			{Name: "to", Flag: "to", In: "query", GoType: "string", Help: "to (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "from",
+			Flag:   "from",
+			In:     "query",
+			GoType: "string",
+			Help:   "from (query)",
+		}, runtime.ParamSpec{
+			Name:   "to",
+			Flag:   "to",
+			In:     "query",
+			GoType: "string",
+			Help:   "to (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-indices",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchIndices",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchIndices",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/indices",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"update|required#RBAC error|choose clusterName!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose Namespace\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name is source es cluster get config from source es cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"update|required#RBAC error|choose clusterName!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose Namespace\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name is source es cluster get config from source es cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "indices",
 		},
-		Output: runtime.OutputHints{ListPath: "indices"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-list",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchList",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearchs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1|get#choose workspace_id!|RBAC error\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "common.PageInfoReq = 1; (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "@inject_tag: v:\"listSearchKey#invalid search key\" (query)", Required: false},
-			{Name: "filterCluster", Flag: "filter-cluster", In: "query", GoType: "string", Help: "filterCluster (query)", Required: false},
-			{Name: "filterNamespace", Flag: "filter-namespace", In: "query", GoType: "string", Help: "filterNamespace (query)", Required: false},
-			{Name: "filterNamespaces", Flag: "filter-namespaces", In: "query", GoType: "[]string", Help: "filterNamespaces (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1|get#choose workspace_id!|RBAC error\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "common.PageInfoReq = 1; (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "@inject_tag: v:\"listSearchKey#invalid search key\" (query)",
+		}, runtime.ParamSpec{
+			Name:   "filterCluster",
+			Flag:   "filter-cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "filterCluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "filterNamespace",
+			Flag:   "filter-namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filterNamespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "filterNamespaces",
+			Flag:   "filter-namespaces",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "filterNamespaces (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "spec.version", "metadata.creationTimestamp", "apiVersion"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"metadata.name", "metadata.namespace", "kind", "spec.version", "metadata.creationTimestamp", "apiVersion"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-operator-version-list",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchOperatorVersionList",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchOperatorVersionList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/elasticsearch-operator/versions",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "cluster", "version"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "cluster", "version"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-param",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchParam",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchParam",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/elasticsearch-params/{cluster}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-pod-list",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchPodList",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchPodList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"cpuLimit", "cpuUsage", "createTimestamp", "ip", "memoryLimit", "memoryUsage"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"cpuLimit", "cpuUsage", "createTimestamp", "ip", "memoryLimit", "memoryUsage"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-elasticsearch-users",
 		Short:       "ElasticsearchV1alpha2_GetElasticsearchUsers",
 		OperationID: "ElasticsearchV1alpha2_GetElasticsearchUsers",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/users",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "WHY check update? (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose Namespace\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input name!\" (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "WHY check update? (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose Namespace\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input name!\" (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "users",
+			DefaultColumns: []string{"password", "username"},
 		},
-		Output: runtime.OutputHints{ListPath: "users", DefaultColumns: []string{"password", "username"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "get-minio-list",
 		Short:       "ElasticsearchV1alpha2_GetMinioList",
 		OperationID: "ElasticsearchV1alpha2_GetMinioList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/minios",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "common.PageInfoReq = 1; (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "common.PageInfoReq = 1; (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"kind", "apiVersion"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"kind", "apiVersion"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "update-elasticsearch",
 		Short:       "ElasticsearchV1alpha2_UpdateElasticsearch",
 		OperationID: "ElasticsearchV1alpha2_UpdateElasticsearch",
 		Method:      "PUT",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "WHY check update? (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose Namespace\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required|regex:^[a-z][a-z0-9-]{0,34}[a-z0-9]$#input name!|input name!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "WHY check update? (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose Namespace\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required|regex:^[a-z][a-z0-9-]{0,34}[a-z0-9]$#input name!|input name!\" (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}}}}}}, "podAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}, "podAntiAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}}}, "backupBucket": &runtime.SchemaSpec{Type: "string"}, "backupBucketSubPath": &runtime.SchemaSpec{Type: "string"}, "backupHistoryLimit": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "backupSchedule": &runtime.SchemaSpec{Type: "string"}, "describe": &runtime.SchemaSpec{Type: "string"}, "elasticsearchPassword": &runtime.SchemaSpec{Type: "string"}, "externalTrafficPolicy": &runtime.SchemaSpec{Type: "string", Enum: []string{"Cluster", "Local"}}, "initSourceBackupName": &runtime.SchemaSpec{Type: "string"}, "initSourceEsClusterName": &runtime.SchemaSpec{Type: "string"}, "isOpenAutoBackup": &runtime.SchemaSpec{Type: "boolean"}, "isOpenHttp": &runtime.SchemaSpec{Type: "boolean"}, "kibanaPorts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "kibanaServiceAnnotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "kibanaServiceExternalTrafficPolicy": &runtime.SchemaSpec{Type: "string", Enum: []string{"Cluster", "Local"}}, "kibanaServiceLbAddress": &runtime.SchemaSpec{Type: "string"}, "kibanaServiceLbPoolName": &runtime.SchemaSpec{Type: "string"}, "kibanaServiceLbTyp": &runtime.SchemaSpec{Type: "string", Enum: []string{"MetalLB", "Others"}}, "kibanaServiceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"}}, "lbAddress": &runtime.SchemaSpec{Type: "string"}, "lbPoolName": &runtime.SchemaSpec{Type: "string"}, "lbTyp": &runtime.SchemaSpec{Type: "string", Enum: []string{"MetalLB", "Others"}}, "nodeSets": &runtime.SchemaSpec{Type: "array", Description: "NodeSet is the specification for a group of Elasticsearch nodes sharing the same configuration and a Pod template.", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchFields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}}}}}}, "podAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}, "podAntiAffinity": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}, "weight": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaceSelector": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string"}, "values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}, "matchLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "topologyKey": &runtime.SchemaSpec{Type: "string"}}}}}}}}, "cpuLimit": &runtime.SchemaSpec{Type: "string"}, "cpuRequest": &runtime.SchemaSpec{Type: "string"}, "memoryLimit": &runtime.SchemaSpec{Type: "string"}, "memoryRequest": &runtime.SchemaSpec{Type: "string"}, "nodeType": &runtime.SchemaSpec{Type: "string", Enum: []string{"UNKNOWN", "Data", "Kibana", "Master", "DataCold", "DataHot", "Coordination"}}, "replicas": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "storageCapacity": &runtime.SchemaSpec{Type: "string"}, "storageClassName": &runtime.SchemaSpec{Type: "string"}}}}, "ports": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "serviceAnnotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "serviceMonitorInterval": &runtime.SchemaSpec{Type: "string"}, "serviceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"}}, "staticIpAnnotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "storageConfigCluster": &runtime.SchemaSpec{Type: "string"}, "storageConfigName": &runtime.SchemaSpec{Type: "string"}, "storageConfigNamespace": &runtime.SchemaSpec{Type: "string"}, "tolerations": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"nodeType": &runtime.SchemaSpec{Type: "string", Enum: []string{"UNSPECIFIED", "Data", "Kibana", "Master", "DataCold", "DataHot"}}, "tolerations": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"effect": &runtime.SchemaSpec{Type: "string", Enum: []string{"TAINT_EFFECT_UNSPECIFIED", "NoSchedule", "NoExecute", "PreferNoSchedule"}}, "key": &runtime.SchemaSpec{Type: "string"}, "operator": &runtime.SchemaSpec{Type: "string", Description: "A toleration operator is the set of operators that can be used in a toleration.", Enum: []string{"TOLERATION_OPERATOR_UNSPECIFIED", "Exists", "Equal"}}, "tolerationSeconds": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}}}}, "version": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchFields": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}},
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchFields": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}},
+								},
+							}},
+						}},
+					}, "podAffinity": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaceSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaces": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "topologyKey": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaceSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaces": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "topologyKey": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					}, "podAntiAffinity": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaceSelector": &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+													Type: "string",
+												}, "operator": &runtime.SchemaSpec{
+													Type: "string",
+												}, "values": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												}},
+											},
+										}, "matchLabels": &runtime.SchemaSpec{
+											Type: "object",
+											AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+												Schema: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											},
+										}},
+									}, "namespaces": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "topologyKey": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								}, "weight": &runtime.SchemaSpec{
+									Type:   "integer",
+									Format: "int32",
+								}},
+							},
+						}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaceSelector": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+												Type: "string",
+											}, "operator": &runtime.SchemaSpec{
+												Type: "string",
+											}, "values": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}},
+										},
+									}, "matchLabels": &runtime.SchemaSpec{
+										Type: "object",
+										AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+											Schema: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										},
+									}},
+								}, "namespaces": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "topologyKey": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					}},
+				}, "backupBucket": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupBucketSubPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupHistoryLimit": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "backupSchedule": &runtime.SchemaSpec{
+					Type: "string",
+				}, "describe": &runtime.SchemaSpec{
+					Type: "string",
+				}, "elasticsearchPassword": &runtime.SchemaSpec{
+					Type: "string",
+				}, "externalTrafficPolicy": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"Cluster", "Local"},
+				}, "initSourceBackupName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "initSourceEsClusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "isOpenAutoBackup": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "isOpenHttp": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "kibanaPorts": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					},
+				}, "kibanaServiceAnnotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "kibanaServiceExternalTrafficPolicy": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"Cluster", "Local"},
+				}, "kibanaServiceLbAddress": &runtime.SchemaSpec{
+					Type: "string",
+				}, "kibanaServiceLbPoolName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "kibanaServiceLbTyp": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"MetalLB", "Others"},
+				}, "kibanaServiceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"},
+				}, "lbAddress": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lbPoolName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lbTyp": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"MetalLB", "Others"},
+				}, "nodeSets": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "NodeSet is the specification for a group of Elasticsearch nodes sharing the same configuration and a Pod template.",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"affinity": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"nodeAffinity": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"preference": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchFields": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}},
+										}, "weight": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}},
+									},
+								}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"nodeSelectorTerms": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchFields": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}},
+										},
+									}},
+								}},
+							}, "podAffinity": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaceSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaces": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}, "topologyKey": &runtime.SchemaSpec{
+												Type: "string",
+											}},
+										}, "weight": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}},
+									},
+								}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaceSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaces": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										}, "topologyKey": &runtime.SchemaSpec{
+											Type: "string",
+										}},
+									},
+								}},
+							}, "podAntiAffinity": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"preferredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"podAffinityTerm": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaceSelector": &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+													Type: "array",
+													Items: &runtime.SchemaSpec{
+														Type: "object",
+														Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+															Type: "string",
+														}, "operator": &runtime.SchemaSpec{
+															Type: "string",
+														}, "values": &runtime.SchemaSpec{
+															Type: "array",
+															Items: &runtime.SchemaSpec{
+																Type: "string",
+															},
+														}},
+													},
+												}, "matchLabels": &runtime.SchemaSpec{
+													Type: "object",
+													AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+														Schema: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													},
+												}},
+											}, "namespaces": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "string",
+												},
+											}, "topologyKey": &runtime.SchemaSpec{
+												Type: "string",
+											}},
+										}, "weight": &runtime.SchemaSpec{
+											Type:   "integer",
+											Format: "int32",
+										}},
+									},
+								}, "requiredDuringSchedulingIgnoredDuringExecution": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"labelSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaceSelector": &runtime.SchemaSpec{
+											Type: "object",
+											Properties: map[string]*runtime.SchemaSpec{"matchExpressions": &runtime.SchemaSpec{
+												Type: "array",
+												Items: &runtime.SchemaSpec{
+													Type: "object",
+													Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+														Type: "string",
+													}, "operator": &runtime.SchemaSpec{
+														Type: "string",
+													}, "values": &runtime.SchemaSpec{
+														Type: "array",
+														Items: &runtime.SchemaSpec{
+															Type: "string",
+														},
+													}},
+												},
+											}, "matchLabels": &runtime.SchemaSpec{
+												Type: "object",
+												AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+													Schema: &runtime.SchemaSpec{
+														Type: "string",
+													},
+												},
+											}},
+										}, "namespaces": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "string",
+											},
+										}, "topologyKey": &runtime.SchemaSpec{
+											Type: "string",
+										}},
+									},
+								}},
+							}},
+						}, "cpuLimit": &runtime.SchemaSpec{
+							Type: "string",
+						}, "cpuRequest": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memoryLimit": &runtime.SchemaSpec{
+							Type: "string",
+						}, "memoryRequest": &runtime.SchemaSpec{
+							Type: "string",
+						}, "nodeType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"UNKNOWN", "Data", "Kibana", "Master", "DataCold", "DataHot", "Coordination"},
+						}, "replicas": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "storageCapacity": &runtime.SchemaSpec{
+							Type: "string",
+						}, "storageClassName": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "ports": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"nodePort": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}},
+					},
+				}, "serviceAnnotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "serviceMonitorInterval": &runtime.SchemaSpec{
+					Type: "string",
+				}, "serviceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"ClusterIP", "NodePort", "LoadBalancer"},
+				}, "staticIpAnnotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "storageConfigCluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageConfigName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageConfigNamespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tolerations": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"nodeType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"UNSPECIFIED", "Data", "Kibana", "Master", "DataCold", "DataHot"},
+						}, "tolerations": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"effect": &runtime.SchemaSpec{
+									Type: "string",
+									Enum: []string{"TAINT_EFFECT_UNSPECIFIED", "NoSchedule", "NoExecute", "PreferNoSchedule"},
+								}, "key": &runtime.SchemaSpec{
+									Type: "string",
+								}, "operator": &runtime.SchemaSpec{
+									Type:        "string",
+									Description: "A toleration operator is the set of operators that can be used in a toleration.",
+									Enum:        []string{"TOLERATION_OPERATOR_UNSPECIFIED", "Exists", "Equal"},
+								}, "tolerationSeconds": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					},
+				}, "version": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ElasticsearchV1alpha2",
 		Use:         "update-elasticsearch-backup-config",
 		Short:       "ElasticsearchV1alpha2_UpdateElasticsearchBackupConfig",
 		OperationID: "ElasticsearchV1alpha2_UpdateElasticsearchBackupConfig",
 		Method:      "PUT",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/elasticsearch/{cluster}/{namespace}/{name}/backup/config",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"update|required#RBAC error|unknown backup_schedule!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"update|required#RBAC error|unknown backup_schedule!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"backupBucket": &runtime.SchemaSpec{Type: "string"}, "backupBucketSubPath": &runtime.SchemaSpec{Type: "string"}, "backupHistoryLimit": &runtime.SchemaSpec{Type: "integer", Description: "maximum number of snapshots to retain.", Format: "int32"}, "backupSchedule": &runtime.SchemaSpec{Type: "string"}, "isOpenAutoBackup": &runtime.SchemaSpec{Type: "boolean"}, "storageConfigCluster": &runtime.SchemaSpec{Type: "string"}, "storageConfigName": &runtime.SchemaSpec{Type: "string"}, "storageConfigNamespace": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"backupBucket": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupBucketSubPath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "backupHistoryLimit": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "maximum number of snapshots to retain.",
+					Format:      "int32",
+				}, "backupSchedule": &runtime.SchemaSpec{
+					Type: "string",
+				}, "isOpenAutoBackup": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "storageConfigCluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageConfigName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageConfigNamespace": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Metric",
 		Use:         "get-alerts-list",
 		Short:       "Metric_GetAlertsList",
 		OperationID: "Metric_GetAlertsList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/{cluster}/{namespace}/{name}/alerts",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input cluster!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input namespace!\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input name!\" (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input cluster!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input namespace!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input name!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "id", "clusterName", "description", "groupId", "groupName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "id", "clusterName", "description", "groupId", "groupName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "create-storage-config",
 		Short:       "StorageConfig_CreateStorageConfig",
 		OperationID: "StorageConfig_CreateStorageConfig",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/storage-config",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"configUpdate|min:1#RBAC error|choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"configUpdate|min:1#RBAC error|choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "bucket": &runtime.SchemaSpec{Type: "string"}, "cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "endpoint": &runtime.SchemaSpec{Type: "string"}, "minioCluster": &runtime.SchemaSpec{Type: "string"}, "minioName": &runtime.SchemaSpec{Type: "string"}, "minioNamespace": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}, "storageType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "bucket": &runtime.SchemaSpec{
+					Type: "string",
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "endpoint": &runtime.SchemaSpec{
+					Type: "string",
+				}, "minioCluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "minioName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "minioNamespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "secretKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "create-storage-config-bucket-check-job",
 		Short:       "StorageConfig_CreateStorageConfigBucketCheckJob",
@@ -713,68 +3623,190 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/storage-config/bucket/check-job",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "bucket": &runtime.SchemaSpec{Type: "string"}, "cluster": &runtime.SchemaSpec{Type: "string"}, "endpoint": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}, "storageType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "bucket": &runtime.SchemaSpec{
+					Type: "string",
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "endpoint": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "secretKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "delete-storage-config",
 		Short:       "StorageConfig_DeleteStorageConfig",
 		OperationID: "StorageConfig_DeleteStorageConfig",
 		Method:      "DELETE",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/storage-config/{cluster}/{namespace}/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"configDelete|min:1#RBAC error|choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input cluster!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input namespace!\" (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input name!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"configDelete|min:1#RBAC error|choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input cluster!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input namespace!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input name!\" (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "get-storage-config",
 		Short:       "StorageConfig_GetStorageConfig",
 		OperationID: "StorageConfig_GetStorageConfig",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/storage-config/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input name!\" (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "@inject_tag: v:\"required#input namespace!\" (query)", Required: false},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "@inject_tag: v:\"required#input cluster!\" (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input name!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "@inject_tag: v:\"required#input namespace!\" (query)",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "@inject_tag: v:\"required#input cluster!\" (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "get-storage-config-consumers",
 		Short:       "StorageConfig_GetStorageConfigConsumers",
 		OperationID: "StorageConfig_GetStorageConfigConsumers",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/storage-config/{name}/consumers",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input name!\" (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input name!\" (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "consumers",
+			DefaultColumns: []string{"name", "namespace", "type", "cluster"},
 		},
-		Output: runtime.OutputHints{ListPath: "consumers", DefaultColumns: []string{"name", "namespace", "type", "cluster"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "get-storage-config-list",
 		Short:       "StorageConfig_GetStorageConfigList",
 		OperationID: "StorageConfig_GetStorageConfigList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/storage-configs",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1|configGet#choose workspace_id!RBAC error\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1|configGet#choose workspace_id!RBAC error\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "items",
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "get-storage-config-param",
 		Short:       "StorageConfig_GetStorageConfigParam",
@@ -782,160 +3814,458 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/storage-config/param",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "StorageConfig",
 		Use:         "update-storage-config",
 		Short:       "StorageConfig_UpdateStorageConfig",
 		OperationID: "StorageConfig_UpdateStorageConfig",
 		Method:      "PUT",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/storage-config/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"configUpdate|min:1#RBAC error|choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#input name!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"configUpdate|min:1#RBAC error|choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#input name!\" (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{Type: "string"}, "bucket": &runtime.SchemaSpec{Type: "string"}, "cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "endpoint": &runtime.SchemaSpec{Type: "string"}, "minioCluster": &runtime.SchemaSpec{Type: "string"}, "minioName": &runtime.SchemaSpec{Type: "string"}, "minioNamespace": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}, "storageType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"accessKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "bucket": &runtime.SchemaSpec{
+					Type: "string",
+				}, "cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "endpoint": &runtime.SchemaSpec{
+					Type: "string",
+				}, "minioCluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "minioName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "minioNamespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "secretKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "storageType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "create-template-config",
 		Short:       "Template_CreateTemplateConfig",
 		OperationID: "Template_CreateTemplateConfig",
 		Method:      "POST",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"configUpdate#RBAC error\" (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"configUpdate#RBAC error\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"fromTemplateName": &runtime.SchemaSpec{Type: "string"}, "targetConf": &runtime.SchemaSpec{Type: "string"}, "targetName": &runtime.SchemaSpec{Type: "string"}, "targetTemplateInstanceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"}}, "targetTemplateType": &runtime.SchemaSpec{Type: "string"}, "targetType": &runtime.SchemaSpec{Type: "string"}, "targetVersion": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"fromTemplateName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetConf": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetTemplateInstanceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"},
+				}, "targetTemplateType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targetVersion": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "delete-template-config",
 		Short:       "Template_DeleteTemplateConfig",
 		OperationID: "Template_DeleteTemplateConfig",
 		Method:      "DELETE",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config/{name}/{version}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"configDelete#RBAC error\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose name!\" (path, required)", Required: true},
-			{Name: "version", Flag: "version", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose version!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"configDelete#RBAC error\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose name!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "version",
+			Flag:     "version",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose version!\" (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "get-template-config",
 		Short:       "Template_GetTemplateConfig",
 		OperationID: "Template_GetTemplateConfig",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose name!\" (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
-			{Name: "version", Flag: "version", In: "query", GoType: "string", Help: "version (query)", Required: false},
-			{Name: "templateType", Flag: "template-type", In: "query", GoType: "string", Help: "templateType (query)", Required: false},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "type (query)", Required: false},
-			{Name: "createTimestamp", Flag: "create-timestamp", In: "query", GoType: "string", Help: "createTimestamp (query, int64)", Required: false, Format: "int64"},
-			{Name: "templateInstanceType", Flag: "template-instance-type", In: "query", GoType: "string", Help: "templateInstanceType (query, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig)", Required: false, Default: "TemplateInstanceTypeUnspecified", Enum: []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose name!\" (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}, runtime.ParamSpec{
+			Name:   "version",
+			Flag:   "version",
+			In:     "query",
+			GoType: "string",
+			Help:   "version (query)",
+		}, runtime.ParamSpec{
+			Name:   "templateType",
+			Flag:   "template-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "templateType (query)",
+		}, runtime.ParamSpec{
+			Name:   "type",
+			Flag:   "type",
+			In:     "query",
+			GoType: "string",
+			Help:   "type (query)",
+		}, runtime.ParamSpec{
+			Name:   "createTimestamp",
+			Flag:   "create-timestamp",
+			In:     "query",
+			GoType: "string",
+			Help:   "createTimestamp (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:    "templateInstanceType",
+			Flag:    "template-instance-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "templateInstanceType (query, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig)",
+			Default: "TemplateInstanceTypeUnspecified",
+			Enum:    []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"},
+		}},
+		Output: runtime.OutputHints{
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "get-template-config-list",
 		Short:       "Template_GetTemplateConfigList",
 		OperationID: "Template_GetTemplateConfigList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "@inject_tag: v:\"configGet#RBAC error\" (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: ASC|DESC)", Required: false, Default: "ASC", Enum: []string{"ASC", "DESC"}},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query)", Required: false},
-			{Name: "searchKey", Flag: "search-key", In: "query", GoType: "string", Help: "searchKey (query)", Required: false},
-			{Name: "version", Flag: "version", In: "query", GoType: "string", Help: "version (query)", Required: false},
-			{Name: "templateInstanceType", Flag: "template-instance-type", In: "query", GoType: "string", Help: "templateInstanceType (query, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig)", Required: false, Default: "TemplateInstanceTypeUnspecified", Enum: []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"min:1#choose workspace_id!\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "@inject_tag: v:\"configGet#RBAC error\" (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: ASC|DESC)",
+			Default: "ASC",
+			Enum:    []string{"ASC", "DESC"},
+		}, runtime.ParamSpec{
+			Name:   "sortBy",
+			Flag:   "sort-by",
+			In:     "query",
+			GoType: "string",
+			Help:   "sortBy (query)",
+		}, runtime.ParamSpec{
+			Name:   "searchKey",
+			Flag:   "search-key",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchKey (query)",
+		}, runtime.ParamSpec{
+			Name:   "version",
+			Flag:   "version",
+			In:     "query",
+			GoType: "string",
+			Help:   "version (query)",
+		}, runtime.ParamSpec{
+			Name:    "templateInstanceType",
+			Flag:    "template-instance-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "templateInstanceType (query, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig)",
+			Default: "TemplateInstanceTypeUnspecified",
+			Enum:    []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "createTimestamp", "page", "pageSize", "searchKey"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "createTimestamp", "page", "pageSize", "searchKey"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "get-template-config-string",
 		Short:       "模版 -> string",
 		OperationID: "Template_GetTemplateConfigString",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config/{name}/to_string",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "@inject_tag: v:\"required#choose name!\" (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"required#choose name!\" (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "get-template-config-versions",
 		Short:       "Template_GetTemplateConfigVersions",
 		OperationID: "Template_GetTemplateConfigVersions",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config/versions",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-		},
-		Output: runtime.OutputHints{ListPath: "versions"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "get-template-instance-type-list",
 		Short:       "Template_GetTemplateInstanceTypeList",
 		OperationID: "Template_GetTemplateInstanceTypeList",
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_instance_type",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "type",
 		},
-		Output: runtime.OutputHints{ListPath: "type"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "update-template-config",
 		Short:       "Template_UpdateTemplateConfig",
 		OperationID: "Template_UpdateTemplateConfig",
 		Method:      "PUT",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"configUpdate#RBAC error\" (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"configUpdate#RBAC error\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"conf": &runtime.SchemaSpec{Type: "string"}, "items": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"current": &runtime.SchemaSpec{Type: "string"}, "default": &runtime.SchemaSpec{Type: "string"}, "isNeedRestart": &runtime.SchemaSpec{Type: "boolean"}, "name": &runtime.SchemaSpec{Type: "string"}, "updateTimestamp": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "value": &runtime.SchemaSpec{Type: "string"}, "valueRemarksEn": &runtime.SchemaSpec{Type: "string"}, "valueRemarksZh": &runtime.SchemaSpec{Type: "string"}, "valueType": &runtime.SchemaSpec{Type: "string", Enum: []string{"String", "SingleSelection", "MultiString"}}}}}, "name": &runtime.SchemaSpec{Type: "string"}, "templateType": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string"}, "version": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"conf": &runtime.SchemaSpec{
+					Type: "string",
+				}, "items": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"current": &runtime.SchemaSpec{
+							Type: "string",
+						}, "default": &runtime.SchemaSpec{
+							Type: "string",
+						}, "isNeedRestart": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "updateTimestamp": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}, "valueRemarksEn": &runtime.SchemaSpec{
+							Type: "string",
+						}, "valueRemarksZh": &runtime.SchemaSpec{
+							Type: "string",
+						}, "valueType": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"String", "SingleSelection", "MultiString"},
+						}},
+					},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "templateType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+				}, "version": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Template",
 		Use:         "update-template-config-to-item",
 		Short:       "string -> 模版 items",
 		OperationID: "Template_UpdateTemplateConfigToItem",
 		Method:      "PUT",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/{workspaceId}/template_config/to_template",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "@inject_tag: v:\"configUpdate#RBAC error\" (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "@inject_tag: v:\"configUpdate#RBAC error\" (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"conf": &runtime.SchemaSpec{Type: "string"}, "templateInstanceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"}}, "version": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"conf": &runtime.SchemaSpec{
+					Type: "string",
+				}, "templateInstanceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TemplateInstanceTypeUnspecified", "MysqlMasterReplica", "RedisStandalone", "RedisFailover", "RedisCluster", "KafkaConfig", "MysqlMgrConfig", "MongodbConfig", "PostgresqlConfig", "RabbitmqConfig"},
+				}, "version": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "current", "default", "isNeedRestart", "updateTimestamp", "value"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "current", "default", "isNeedRestart", "updateTimestamp", "value"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Version",
 		Use:         "get",
 		Short:       "Version_Get",
@@ -943,7 +4273,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/mcamel.io/elasticsearch/v1alpha2/elasticsearch/version",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Version",
 		Use:         "healthz",
 		Short:       "Version_Healthz",

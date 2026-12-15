@@ -36,7 +36,6 @@ commands:
   list-cluster-service-version-examples:                { ignore: true }
   list-cluster-network-allocated-resources:             { ignore: true }
   list-clusters-location-summary:                        { ignore: true }
-  list-gpu-summary:                                     { ignore: true }
   list-cluster-api-resources:                           { ignore: true }
   list-cluster-collection-resources:                    { ignore: true }
   list-cluster-resources:                               { ignore: true }
@@ -605,9 +604,6 @@ commands:
     aliases: [ls-secrets]
     example: |
       dce amamba core list-secrets --workspace-id <ws> --instance <i> --namespace <ns>
-    params:
-      page:     { default: "1" }
-      pageSize: { default: "20" }
 
   get-secret:
     short: "Get a single kairship secret by name"
@@ -619,9 +615,6 @@ commands:
     aliases: [ls-configmaps, ls-cm]
     example: |
       dce amamba core list-config-maps --workspace-id <ws> --instance <i> --namespace <ns>
-    params:
-      page:     { default: "1" }
-      pageSize: { default: "20" }
 
   delete-deployment:
     short: "Delete a kairship deployment"
@@ -632,9 +625,6 @@ commands:
     short: "List Jenkins agent pod templates (compute resources available to pipelines)"
     example: |
       dce amamba management list-pod-templates
-    params:
-      page:     { default: "1" }
-      pageSize: { default: "20" }
 
   # ── 镜像 / 制品 (Image) ──────────────────────────────────────────────
   get-image-info:

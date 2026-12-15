@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/hydra/v0.17.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## AIGuardrailsService
 
@@ -20,12 +22,11 @@
   - `--start-time` (query, date-time): startTime
   - `--end-time` (query, date-time): endTime
   - `--cluster-name` (query): clusterName
-  - `--operation` (query, default `PLUGIN_ACTION_UNSPECIFIED`, one of: PLUGIN_ACTION_UNSPECIFIED|PLUGIN_ACTION_BLOCK|PLUGIN_ACTION_LOG|PLUGIN_ACTION_REPLACE_RANDOM|PLUGIN_ACTION_REPLACE_MASK): operation
-  - `--plugin-id` (query, default `GUARDRAILS_PLUGIN_UNSPECIFIED`, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST): pluginId
-  - `--level` (query, default `GUARDRAILS_LEVEL_UNSPECIFIED`, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW): level
-  - `--export-type` (query, default `EXPORT_TYPE_UNSPECIFIED`, one of: EXPORT_TYPE_UNSPECIFIED|EXPORT_TYPE_CSV|EXPORT_TYPE_EXCEL): exportType
+  - `--operation` (query, default `PLUGIN_ACTION_UNSPECIFIED`, one of: `PLUGIN_ACTION_UNSPECIFIED` | `PLUGIN_ACTION_BLOCK` | `PLUGIN_ACTION_LOG` | `PLUGIN_ACTION_REPLACE_RANDOM` | `PLUGIN_ACTION_REPLACE_MASK`): operation
+  - `--plugin-id` (query, default `GUARDRAILS_PLUGIN_UNSPECIFIED`, one of: `GUARDRAILS_PLUGIN_UNSPECIFIED` | `GUARDRAILS_PLUGIN_CONTAINS` | `GUARDRAILS_PLUGIN_REGEX` | `GUARDRAILS_PLUGIN_JSON_SCHEMA` | `GUARDRAILS_PLUGIN_JWT` | `GUARDRAILS_PLUGIN_MODEL_WHITELIST`): pluginId
+  - `--level` (query, default `GUARDRAILS_LEVEL_UNSPECIFIED`, one of: `GUARDRAILS_LEVEL_UNSPECIFIED` | `GUARDRAILS_LEVEL_HIGH` | `GUARDRAILS_LEVEL_MEDIUM` | `GUARDRAILS_LEVEL_LOW`): level
+  - `--export-type` (query, default `EXPORT_TYPE_UNSPECIFIED`, one of: `EXPORT_TYPE_UNSPECIFIED` | `EXPORT_TYPE_CSV` | `EXPORT_TYPE_EXCEL`): exportType
   - `--route-name` (query): routeName
-- Output: list path `extensions`; columns `@type`
 
 ### `dce llm-studio aiguardrailsservice get-ai-guardrails-config`
 
@@ -66,9 +67,9 @@
   - `--start-time` (query, date-time): startTime
   - `--end-time` (query, date-time): endTime
   - `--cluster-name` (query): clusterName
-  - `--operation` (query, default `PLUGIN_ACTION_UNSPECIFIED`, one of: PLUGIN_ACTION_UNSPECIFIED|PLUGIN_ACTION_BLOCK|PLUGIN_ACTION_LOG|PLUGIN_ACTION_REPLACE_RANDOM|PLUGIN_ACTION_REPLACE_MASK): operation
-  - `--plugin-id` (query, default `GUARDRAILS_PLUGIN_UNSPECIFIED`, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST): pluginId
-  - `--level` (query, default `GUARDRAILS_LEVEL_UNSPECIFIED`, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW): level
+  - `--operation` (query, default `PLUGIN_ACTION_UNSPECIFIED`, one of: `PLUGIN_ACTION_UNSPECIFIED` | `PLUGIN_ACTION_BLOCK` | `PLUGIN_ACTION_LOG` | `PLUGIN_ACTION_REPLACE_RANDOM` | `PLUGIN_ACTION_REPLACE_MASK`): operation
+  - `--plugin-id` (query, default `GUARDRAILS_PLUGIN_UNSPECIFIED`, one of: `GUARDRAILS_PLUGIN_UNSPECIFIED` | `GUARDRAILS_PLUGIN_CONTAINS` | `GUARDRAILS_PLUGIN_REGEX` | `GUARDRAILS_PLUGIN_JSON_SCHEMA` | `GUARDRAILS_PLUGIN_JWT` | `GUARDRAILS_PLUGIN_MODEL_WHITELIST`): pluginId
+  - `--level` (query, default `GUARDRAILS_LEVEL_UNSPECIFIED`, one of: `GUARDRAILS_LEVEL_UNSPECIFIED` | `GUARDRAILS_LEVEL_HIGH` | `GUARDRAILS_LEVEL_MEDIUM` | `GUARDRAILS_LEVEL_LOW`): level
   - `--route-name` (query): routeName
 - Output: list path `items`; columns `clusterName`, `denyMessage`, `duration`, `functionArgs`, `functionName`, `level`
 
@@ -81,10 +82,9 @@
 - Flags:
   - `--start-time` (query, date-time): Required start time of the statistics range.
   - `--end-time` (query, date-time): Optional end time; defaults to the current time when omitted.
-  - `--plugin-id` (query, default `GUARDRAILS_PLUGIN_UNSPECIFIED`, one of: GUARDRAILS_PLUGIN_UNSPECIFIED|GUARDRAILS_PLUGIN_CONTAINS|GUARDRAILS_PLUGIN_REGEX|GUARDRAILS_PLUGIN_JSON_SCHEMA|GUARDRAILS_PLUGIN_JWT|GUARDRAILS_PLUGIN_MODEL_WHITELIST): Filter by security policy.
-  - `--level` (query, default `GUARDRAILS_LEVEL_UNSPECIFIED`, one of: GUARDRAILS_LEVEL_UNSPECIFIED|GUARDRAILS_LEVEL_HIGH|GUARDRAILS_LEVEL_MEDIUM|GUARDRAILS_LEVEL_LOW): Filter by risk level.
+  - `--plugin-id` (query, default `GUARDRAILS_PLUGIN_UNSPECIFIED`, one of: `GUARDRAILS_PLUGIN_UNSPECIFIED` | `GUARDRAILS_PLUGIN_CONTAINS` | `GUARDRAILS_PLUGIN_REGEX` | `GUARDRAILS_PLUGIN_JSON_SCHEMA` | `GUARDRAILS_PLUGIN_JWT` | `GUARDRAILS_PLUGIN_MODEL_WHITELIST`): Filter by security policy.
+  - `--level` (query, default `GUARDRAILS_LEVEL_UNSPECIFIED`, one of: `GUARDRAILS_LEVEL_UNSPECIFIED` | `GUARDRAILS_LEVEL_HIGH` | `GUARDRAILS_LEVEL_MEDIUM` | `GUARDRAILS_LEVEL_LOW`): Filter by risk level.
   - `--route-name` (query): Filter by route name.
-- Output: list path `routeStatistics`; columns `averageProcessingDurationMs`, `blockedCount`, `logCount`, `riskRequestCount`, `routeName`
 
 ### `dce llm-studio aiguardrailsservice update-ai-guardrails-config`
 
@@ -111,7 +111,6 @@
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `allowModels`
 
 ### `dce llm-studio apikeymanagement delete-api-key`
 
@@ -121,7 +120,6 @@
 - Body: required
 - Flags:
   - `--id` (path, required): id
-- Output: list path `allowModels`
 
 ### `dce llm-studio apikeymanagement get-api-key-secret`
 
@@ -139,7 +137,6 @@
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `dataPoints`; columns `model`, `modelType`, `timestamp`
 
 ### `dce llm-studio apikeymanagement get-api-key-usage-statistics2`
 
@@ -152,8 +149,7 @@
   - `--end-time` (query, date-time): endTime
   - `--ids` (query): ids
   - `--models` (query): models
-  - `--period` (query, default `TIME_PERIOD_UNSPECIFIED`, one of: TIME_PERIOD_UNSPECIFIED|TIME_PERIOD_HOUR|TIME_PERIOD_DAY|TIME_PERIOD_WEEK|TIME_PERIOD_MONTH): period
-- Output: list path `dataPoints`; columns `model`, `modelType`, `timestamp`
+  - `--period` (query, default `TIME_PERIOD_UNSPECIFIED`, one of: `TIME_PERIOD_UNSPECIFIED` | `TIME_PERIOD_HOUR` | `TIME_PERIOD_DAY` | `TIME_PERIOD_WEEK` | `TIME_PERIOD_MONTH`): period
 
 ### `dce llm-studio apikeymanagement list-api-key`
 
@@ -326,7 +322,7 @@
 - Flags:
   - `--name` (path, required): name
   - `--path` (query): path
-  - `--type` (query, default `ALL`, one of: ALL|FILE|DIR): type
+  - `--type` (query, default `ALL`, one of: `ALL` | `FILE` | `DIR`): type
   - `--search-keyword` (query): searchKeyword
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
@@ -391,7 +387,7 @@
 - Body: none
 - Flags:
   - `--name` (path, required): FilesStorage name
-  - `--item-type` (path, required, one of: model|dataset): Reference file storage resource type
+  - `--item-type` (path, required, one of: `model` | `dataset`): Reference file storage resource type
   - `--workspace` (query, int32): workspace
 - Output: list path `items`; columns `name`, `id`
 
@@ -432,7 +428,6 @@
 - Body: required
 - Flags:
   - `--model-id` (path, required): 模型ID
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio adminmodelmanagement batch-create-models`
 
@@ -450,7 +445,6 @@
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio adminmodelmanagement delete-model`
 
@@ -460,7 +454,6 @@
 - Body: none
 - Flags:
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio adminmodelmanagement get-model`
 
@@ -470,7 +463,6 @@
 - Body: none
 - Flags:
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio adminmodelmanagement list-model-servings-by-model`
 
@@ -495,7 +487,7 @@
   - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
   - `--show-deploy-template` (query): 是否展示公共模型价格
-  - `--selector` (query, default `ALL`, one of: ALL|HAS_DEPLOY_TEMPLATE|NO_DEPLOY_TEMPLATE): 是否只展示已配置过部署模板的模型
+  - `--selector` (query, default `ALL`, one of: `ALL` | `HAS_DEPLOY_TEMPLATE` | `NO_DEPLOY_TEMPLATE`): 是否只展示已配置过部署模板的模型
 - Output: list path `items`; columns `creationTimestamp`, `modelName`, `contextLength`, `hidden`, `modelAvatar`, `modelId`
 
 ### `dce llm-studio adminmodelmanagement parse-model-specs`
@@ -515,7 +507,6 @@
 - Body: required
 - Flags:
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio adminmodelmanagement sort-models`
 
@@ -533,7 +524,6 @@
 - Body: required
 - Flags:
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio adminmodelmanagement update-deploy-templates`
 
@@ -543,7 +533,6 @@
 - Body: required
 - Flags:
   - `--model-id` (path, required): 模型ID
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio adminmodelmanagement update-model`
 
@@ -553,7 +542,6 @@
 - Body: required
 - Flags:
   - `--model-id` (path, required): 模型ID
-- Output: list path `modelSupportFeature`
 
 ## AdminModelTemplateManagement
 
@@ -796,7 +784,7 @@
 - Body: none
 - Flags:
   - `--cluster` (path, required): cluster
-  - `--strategy` (query, default `STRATEGY_UNSPECIFIED`, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM): strategy
+  - `--strategy` (query, default `STRATEGY_UNSPECIFIED`, one of: `STRATEGY_UNSPECIFIED` | `STRATEGY_VSR` | `STRATEGY_WASM`): strategy
 
 ### `dce llm-studio autoroutemanagement get-auto-route`
 
@@ -806,7 +794,7 @@
 - Body: none
 - Flags:
   - `--cluster` (path, required): cluster
-  - `--strategy` (query, default `STRATEGY_UNSPECIFIED`, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM): strategy
+  - `--strategy` (query, default `STRATEGY_UNSPECIFIED`, one of: `STRATEGY_UNSPECIFIED` | `STRATEGY_VSR` | `STRATEGY_WASM`): strategy
 
 ### `dce llm-studio autoroutemanagement list-auto-routes`
 
@@ -820,7 +808,7 @@
   - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
   - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
-  - `--strategy` (query, default `STRATEGY_UNSPECIFIED`, one of: STRATEGY_UNSPECIFIED|STRATEGY_VSR|STRATEGY_WASM): Optional filter by strategy. UNSPECIFIED means list all strategies.
+  - `--strategy` (query, default `STRATEGY_UNSPECIFIED`, one of: `STRATEGY_UNSPECIFIED` | `STRATEGY_VSR` | `STRATEGY_WASM`): Optional filter by strategy. UNSPECIFIED means list all strategies.
 - Output: list path `items`; columns `status.phase`, `cluster`, `createdAt`, `updatedAt`
 
 ### `dce llm-studio autoroutemanagement list-model-servings`
@@ -881,7 +869,7 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--cluster` (path, required): cluster
-  - `--prerequisite` (path, required, one of: PREREQUISITE_UNSPECIFIED|PREREQUISITE_PREFLIGHT): prerequisite
+  - `--prerequisite` (path, required, one of: `PREREQUISITE_UNSPECIFIED` | `PREREQUISITE_PREFLIGHT`): prerequisite
 
 ## Core
 
@@ -949,7 +937,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--module` (query, default `EXPORT_MODULE_UNSPECIFIED`, one of: EXPORT_MODULE_UNSPECIFIED|EXPORT_MODULE_AI_AUDIT_LOG): module
+  - `--module` (query, default `EXPORT_MODULE_UNSPECIFIED`, one of: `EXPORT_MODULE_UNSPECIFIED` | `EXPORT_MODULE_AI_AUDIT_LOG`): module
 
 ### `dce llm-studio coreservice list-model-gpu-info`
 
@@ -989,7 +977,6 @@
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `excludedGpuCostKeys`
 
 ### `dce llm-studio costmockconfigmanagement delete-cost-mock-config`
 
@@ -998,7 +985,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `excludedGpuCostKeys`
 
 ### `dce llm-studio costmockconfigmanagement get-cost-mock-config`
 
@@ -1007,7 +993,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `excludedGpuCostKeys`
 
 ### `dce llm-studio costmockconfigmanagement update-cost-mock-config`
 
@@ -1016,7 +1001,6 @@
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `excludedGpuCostKeys`
 
 ## Image
 
@@ -1129,7 +1113,6 @@
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `capabilityRoutes`
 
 ### `dce llm-studio maasservice get-maas-model`
 
@@ -1139,7 +1122,6 @@
 - Body: none
 - Flags:
   - `--model-id` (path, required): 模型ID
-- Output: list path `capabilityRoutes`
 
 ### `dce llm-studio maasservice list-maas-models`
 
@@ -1163,7 +1145,6 @@
 - Body: required
 - Flags:
   - `--model-id` (path, required): 模型ID
-- Output: list path `capabilityRoutes`
 
 ### `dce llm-studio maasservice update-maas-model-status`
 
@@ -1173,7 +1154,6 @@
 - Body: required
 - Flags:
   - `--model-id` (path, required): 模型ID
-- Output: list path `capabilityRoutes`
 
 ## Management
 
@@ -1223,7 +1203,6 @@
 - Body: none
 - Flags:
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio modelmanagement list-models`
 
@@ -1337,7 +1316,7 @@
   - `--workspace` (path, required, int32): workspace
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): 队列类型
   - `--namespace` (query): namespace
 
 ### `dce llm-studio queuemanagement create-local-queue`
@@ -1360,7 +1339,7 @@
 - Flags:
   - `--workspace` (query, int32): workspace
   - `--cluster` (query): cluster
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): type
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): type
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
   - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
@@ -1377,7 +1356,7 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--cluster` (query): cluster
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): type
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): type
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
   - `--page.page-size` (query, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
@@ -1418,7 +1397,7 @@
 - Body: none
 - Flags:
   - `--region` (query): region
-  - `--resource-type` (query, default `RESOURCE_TYPE_UNSPECIFIED`, one of: RESOURCE_TYPE_UNSPECIFIED|MODEL): resourceType
+  - `--resource-type` (query, default `RESOURCE_TYPE_UNSPECIFIED`, one of: `RESOURCE_TYPE_UNSPECIFIED` | `MODEL`): resourceType
   - `--resource-id` (query): resourceId
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
@@ -1447,7 +1426,6 @@
 - Body: required
 - Flags:
   - `--workspace` (path, required, int32): workspace
-- Output: list path `allowModels`
 
 ### `dce llm-studio wsapikeymanagement delete-wsapi-key`
 
@@ -1458,7 +1436,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `allowModels`
 
 ### `dce llm-studio wsapikeymanagement get-api-key-usage-statistics`
 
@@ -1468,7 +1445,6 @@
 - Body: required
 - Flags:
   - `--workspace` (path, required, int32): workspace
-- Output: list path `dataPoints`; columns `model`, `modelType`, `timestamp`
 
 ### `dce llm-studio wsapikeymanagement get-api-key-usage-statistics2`
 
@@ -1482,8 +1458,7 @@
   - `--end-time` (query, date-time): endTime
   - `--ids` (query): ids
   - `--models` (query): models
-  - `--period` (query, default `TIME_PERIOD_UNSPECIFIED`, one of: TIME_PERIOD_UNSPECIFIED|TIME_PERIOD_HOUR|TIME_PERIOD_DAY|TIME_PERIOD_WEEK|TIME_PERIOD_MONTH): period
-- Output: list path `dataPoints`; columns `model`, `modelType`, `timestamp`
+  - `--period` (query, default `TIME_PERIOD_UNSPECIFIED`, one of: `TIME_PERIOD_UNSPECIFIED` | `TIME_PERIOD_HOUR` | `TIME_PERIOD_DAY` | `TIME_PERIOD_WEEK` | `TIME_PERIOD_MONTH`): period
 
 ### `dce llm-studio wsapikeymanagement get-wsapi-key-secret`
 
@@ -1549,7 +1524,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `allowModels`
 
 ### `dce llm-studio wsapikeymanagement update-wsapi-key-status`
 
@@ -1560,7 +1534,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `allowModels`
 
 ## WSDashboardManagement
 
@@ -1655,9 +1628,9 @@
 - Body: none
 - Flags:
   - `--workspace` (path, required, int32): workspace
-  - `--framework` (query, default `DATASET_FRAMEWORK_UNSPECIFIED`, one of: DATASET_FRAMEWORK_UNSPECIFIED|DATASET_FRAMEWORK_LLAMAFACTORY): framework
-  - `--format` (query, default `DATASET_FORMAT_UNSPECIFIED`, one of: DATASET_FORMAT_UNSPECIFIED|DATASET_FORMAT_ALPACA|DATASET_FORMAT_SHAREGPT): format
-  - `--usage-type` (query, default `DATASET_USAGE_TYPE_UNSPECIFIED`, one of: DATASET_USAGE_TYPE_UNSPECIFIED|DATASET_USAGE_TYPE_SFT|DATASET_USAGE_TYPE_KTO|DATASET_USAGE_TYPE_PREFERENCE): usageType
+  - `--framework` (query, default `DATASET_FRAMEWORK_UNSPECIFIED`, one of: `DATASET_FRAMEWORK_UNSPECIFIED` | `DATASET_FRAMEWORK_LLAMAFACTORY`): framework
+  - `--format` (query, default `DATASET_FORMAT_UNSPECIFIED`, one of: `DATASET_FORMAT_UNSPECIFIED` | `DATASET_FORMAT_ALPACA` | `DATASET_FORMAT_SHAREGPT`): format
+  - `--usage-type` (query, default `DATASET_USAGE_TYPE_UNSPECIFIED`, one of: `DATASET_USAGE_TYPE_UNSPECIFIED` | `DATASET_USAGE_TYPE_SFT` | `DATASET_USAGE_TYPE_KTO` | `DATASET_USAGE_TYPE_PREFERENCE`): usageType
 
 ### `dce llm-studio wsdatasetmanagement list-private-datasets`
 
@@ -1743,8 +1716,8 @@
   - `--page.sort` (query): 排序规则，支持字符串和数字类型的字段进行排序
   - `--page.search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
   - `--cluster-name` (query): clusterName
-  - `--dataset-format` (query, default `DATASET_FORMAT_UNSPECIFIED`, one of: DATASET_FORMAT_UNSPECIFIED|DATASET_FORMAT_ALPACA|DATASET_FORMAT_SHAREGPT): datasetFormat
-  - `--dataset-usage-type` (query, default `DATASET_USAGE_TYPE_UNSPECIFIED`, one of: DATASET_USAGE_TYPE_UNSPECIFIED|DATASET_USAGE_TYPE_SFT|DATASET_USAGE_TYPE_KTO|DATASET_USAGE_TYPE_PREFERENCE): datasetUsageType
+  - `--dataset-format` (query, default `DATASET_FORMAT_UNSPECIFIED`, one of: `DATASET_FORMAT_UNSPECIFIED` | `DATASET_FORMAT_ALPACA` | `DATASET_FORMAT_SHAREGPT`): datasetFormat
+  - `--dataset-usage-type` (query, default `DATASET_USAGE_TYPE_UNSPECIFIED`, one of: `DATASET_USAGE_TYPE_UNSPECIFIED` | `DATASET_USAGE_TYPE_SFT` | `DATASET_USAGE_TYPE_KTO` | `DATASET_USAGE_TYPE_PREFERENCE`): datasetUsageType
 - Output: list path `items`; columns `creationTimestamp`, `id`, `clusterName`, `datasetFormat`, `datasetId`, `datasetTag`
 
 ### `dce llm-studio wsdatasetvolumemanagement update-ws-dataset-volume`
@@ -1770,7 +1743,6 @@
   - `--workspace` (path, required, int32): workspace
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
-- Output: list path `env`; columns `name`, `value`
 
 ### `dce llm-studio wsevaljobmanagement default-eval-job`
 
@@ -1780,7 +1752,6 @@
 - Body: none
 - Flags:
   - `--workspace` (path, required, int32): workspace
-- Output: list path `env`; columns `name`, `value`
 
 ### `dce llm-studio wsevaljobmanagement delete-ws-eval-job`
 
@@ -1805,7 +1776,6 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `env`; columns `name`, `value`
 
 ### `dce llm-studio wsevaljobmanagement get-ws-eval-metrics`
 
@@ -1962,7 +1932,7 @@
   - `--workspace` (path, required, int32): workspace
   - `--name` (path, required): name
   - `--path` (query): path
-  - `--type` (query, default `ALL`, one of: ALL|FILE|DIR): type
+  - `--type` (query, default `ALL`, one of: `ALL` | `FILE` | `DIR`): type
   - `--search-keyword` (query): searchKeyword
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
@@ -1996,7 +1966,7 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--name` (path, required): FilesStorage name
-  - `--item-type` (path, required, one of: model|dataset): Reference file storage resource type
+  - `--item-type` (path, required, one of: `model` | `dataset`): Reference file storage resource type
 - Output: list path `items`; columns `name`, `id`
 
 ### `dce llm-studio wsfilesstorageservice update-ws-files-storage`
@@ -2224,7 +2194,6 @@
 - Body: required
 - Flags:
   - `--workspace` (path, required, int32): workspace
-- Output: list path `env`; columns `name`, `value`
 
 ### `dce llm-studio wsfinetunejobmanagement delete-ws-fine-tune-job`
 
@@ -2245,7 +2214,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `env`; columns `name`, `value`
 
 ### `dce llm-studio wsfinetunejobmanagement list-ws-fine-tune-jobs`
 
@@ -2274,7 +2242,6 @@
 - Body: required
 - Flags:
   - `--workspace` (path, required, int32): workspace
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio wsmodelmanagement delete-private-model`
 
@@ -2285,7 +2252,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio wsmodelmanagement get-private-model`
 
@@ -2296,7 +2262,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio wsmodelmanagement get-ws-model`
 
@@ -2307,7 +2272,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ### `dce llm-studio wsmodelmanagement list-private-models`
 
@@ -2348,7 +2312,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--model-id` (path, required): modelId
-- Output: list path `modelSupportFeature`
 
 ## WSModelServingManagement
 
@@ -2360,7 +2323,6 @@
 - Body: required
 - Flags:
   - `--workspace` (path, required, int32): workspace
-- Output: list path `configMapMounts`; columns `configMapName`, `mountPath`, `subPath`
 
 ### `dce llm-studio wsmodelservingmanagement delete-ws-model-serving`
 
@@ -2371,7 +2333,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `configMapMounts`; columns `configMapName`, `mountPath`, `subPath`
 
 ### `dce llm-studio wsmodelservingmanagement detect-ws-model-serving`
 
@@ -2381,7 +2342,6 @@
 - Body: required
 - Flags:
   - `--workspace` (path, required, int32): workspace
-- Output: list path `conditions`; columns `type`, `message`, `ready`
 
 ### `dce llm-studio wsmodelservingmanagement do-model-ws-serving-action`
 
@@ -2392,7 +2352,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `configMapMounts`; columns `configMapName`, `mountPath`, `subPath`
 
 ### `dce llm-studio wsmodelservingmanagement get-ws-model-serving`
 
@@ -2403,7 +2362,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `configMapMounts`; columns `configMapName`, `mountPath`, `subPath`
 
 ### `dce llm-studio wsmodelservingmanagement list-builtin-env-vars`
 
@@ -2412,7 +2370,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `leader`; columns `name`, `example`
 
 ### `dce llm-studio wsmodelservingmanagement list-ws-model-serving`
 
@@ -2440,7 +2397,6 @@
 - Flags:
   - `--workspace` (path, required, int32): workspace
   - `--id` (path, required): id
-- Output: list path `configMapMounts`; columns `configMapName`, `mountPath`, `subPath`
 
 ## WSModelTemplateManagement
 

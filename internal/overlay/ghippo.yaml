@@ -3,53 +3,9 @@ commands:
   # BatchAudits
   batch-insert-audits:   { ignore: true }
 
-  # FeatureGate
-  get-feature-gate:      { ignore: true }
-
   # GProducts / GProductLicenses
   list-g-products:             { ignore: true }
-  get-g-product:               { ignore: true }
   list-g-product-licenses:     { ignore: true }
-  get-g-product-license:       { ignore: true }
-  create-g-product-license:    { ignore: true }
-  delete-g-product-license:    { ignore: true }
-  update-g-product-license:    { ignore: true }
-
-  # KeycloakEvent
-  list-keycloak-events:  { ignore: true }
-
-  # LoginPage
-  get-login-page:        { ignore: true }
-  update-login-page:     { ignore: true }
-
-  # Openapi
-  get-open-api:          { ignore: true }
-
-  # ProductNavigator / TopNavigator
-  list-product-navigators: { ignore: true }
-  get-product-navigator:   { ignore: true }
-  update-product-navigator: { ignore: true }
-  list-top-navigators:     { ignore: true }
-  get-top-navigator:       { ignore: true }
-  update-top-navigator:    { ignore: true }
-
-  # Publish
-  publish:               { ignore: true }
-
-  # Sms / SmtpSetting
-  get-sms-config:        { ignore: true }
-  update-sms-config:     { ignore: true }
-  send-sms:              { ignore: true }
-  get-smtp-setting:      { ignore: true }
-  update-smtp-setting:   { ignore: true }
-  test-smtp-setting:     { ignore: true }
-
-  # Theme
-  list-themes:           { ignore: true }
-  get-theme:             { ignore: true }
-  update-theme:          { ignore: true }
-  create-theme:          { ignore: true }
-  delete-theme:          { ignore: true }
 
   # ── 用户管理 (Users) ──────────────────────────────────────────────────
   list-users:
@@ -59,8 +15,6 @@ commands:
       dce global-management users list-users
       dce global-management users list-users --page-size 50 -o json
     params:
-      keyword:
-        help: "Filter by username or email"
       page:
         default: "1"
       pageSize:
@@ -99,8 +53,6 @@ commands:
       dce global-management users set-user-password --id <id> \
         --set password=NewP@ssw0rd
 
-  reset-user-m-f-a:
-    short: "Reset MFA for a user"
 
   list-user-roles:
     short: "List roles assigned to a user"
@@ -200,8 +152,6 @@ commands:
   delete-workspace:
     short: "Delete a workspace"
 
-  update-workspace:
-    short: "Update a workspace"
 
   list-folders:
     short: "List folders (namespaces within workspaces)"
@@ -282,31 +232,7 @@ commands:
 
   list-all-permissions:
     short: "List all available permissions"
-    params:
-      page:
-        default: "1"
-      pageSize:
-        default: "20"
 
-  # ── 身份提供商 (IDP / LDAP) ───────────────────────────────────────────
-  list-i-d-ps:
-    short: "List configured identity providers"
-    aliases: [ls-idp]
-
-  create-i-d-p:
-    short: "Configure a new identity provider"
-
-  get-i-d-p:
-    short: "Get identity provider details"
-
-  delete-i-d-p:
-    short: "Remove an identity provider"
-
-  update-i-d-p:
-    short: "Update an identity provider"
-
-  list-ldap-config:
-    short: "List LDAP configurations"
 
   # ── 审计 (Audit) ──────────────────────────────────────────────────────
   list-audits:
@@ -329,12 +255,7 @@ commands:
       pageSize:
         default: "20"
 
-  # ── 安全策略 (SecurityPolicy) ─────────────────────────────────────────
-  get-security-policy:
-    short: "Get current security policy settings"
 
-  update-security-policy:
-    short: "Update security policy settings"
 
   # ── 分页默认值 (其余分页命令) ─────────────────────────────────────────────
   list-open-sources:
