@@ -35,7 +35,7 @@ Currently supported products:
 
 ## Prerequisites
 
-- Go 1.25+
+- Go 1.26+
 - Git (for spec sync)
 - Docker with [buildx](https://docs.docker.com/buildx/working-with-buildx/) (for container image builds)
 
