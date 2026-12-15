@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/skoala/v0.57.2.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## AIGateway
 
@@ -14,7 +16,7 @@
 
 - Summary: 创建 AI 网关
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -25,7 +27,7 @@
 
 - Summary: 删除 AI 网关
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways/{gatewayName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -37,7 +39,7 @@
 
 - Summary: 获取 AI 网关详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways/{gatewayName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -49,7 +51,7 @@
 
 - Summary: 获取 AI 网关配置
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways/{gatewayName}/config`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -61,7 +63,7 @@
 
 - Summary: 获取 AI 网关菜单
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways/{gatewayName}/menus`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -74,7 +76,7 @@
 
 - Summary: 获取 AI 网关列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -83,13 +85,13 @@
   - `--gateway-name` (query): gatewayName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `clusterName`, `clusterPhase`, `consoleUrl`, `createdAt`, `gatewayName`, `namespaceName`; pagination `offset`
+- Output: list path `items`; columns `clusterName`, `clusterPhase`, `consoleUrl`, `createdAt`, `gatewayName`, `namespaceName`; pagination `page`
 
 ### `dce microservice-engine aigateway refresh-ai-gateway-helm-status`
 
 - Summary: 刷新 AI 网关 Helm 状态
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways/{gatewayName}/refresh-gateway-status`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -101,7 +103,7 @@
 
 - Summary: 更新 AI 网关
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/aigateways/{gatewayName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -115,7 +117,7 @@
 
 - Summary: 托管配置中心列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/hosted_config_center`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -125,7 +127,7 @@
   - `--name` (query): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `type`, `clusterName`, `configCount`, `createdAt`, `healthNodeCount`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `clusterName`, `configCount`, `createdAt`, `healthNodeCount`; pagination `page`
 
 ## Gateway
 
@@ -133,7 +135,7 @@
 
 - Summary: 创建网关
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -144,7 +146,7 @@
 
 - Summary: 设置(insert)限流规则
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -156,7 +158,7 @@
 
 - Summary: 创建网关 Secret
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/secrets`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -168,7 +170,7 @@
 
 - Summary: 删除网关
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -180,20 +182,19 @@
 
 - Summary: 删除网关检查
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/deletecheck`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
-- Output: list path `gatewayUsage`; columns `canDelete`, `resourceCount`, `sesameResourceType`
 
 ### `dce microservice-engine gateway delete-gateway-rls-rule`
 
 - Summary: 删除限流规则
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls/rules/{ruleName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -206,7 +207,7 @@
 
 - Summary: 网关诊断模式
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/diagnostic`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): TODO: common it ?
@@ -218,7 +219,7 @@
 
 - Summary: 导出网关日志
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/requestlogs/export`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -233,19 +234,19 @@
   - `--request-method` (query): 请求方法数组 精确匹配
   - `--start-time` (query, int64): 请求开始时间，毫秒
   - `--end-time` (query, int64): 请求结束时间 毫秒
-  - `--sort-order.order-by` (query, default `desc`, one of: desc|asc): 正序或倒序
+  - `--sort-order.order-by` (query, default `desc`, one of: `desc` | `asc`): 正序或倒序
   - `--sort-order.sort-by` (query): 排序条件
   - `--api-name` (query): api名称，精确查询
-  - `--log-type` (query, default `ALL_LOG`, one of: ALL_LOG|ACCESS_LOG|DEBUG_LOG): 日志类型
+  - `--log-type` (query, default `ALL_LOG`, one of: `ALL_LOG` | `ACCESS_LOG` | `DEBUG_LOG`): 日志类型
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: pagination `offset`
+- Output: pagination `page`
 
 ### `dce microservice-engine gateway gateway-log-export-url`
 
 - Summary: 网关日志导出请求地址
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/requestlogs/exporturl`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -260,26 +261,26 @@
   - `--request-method` (query): 请求方法数组 精确匹配
   - `--start-time` (query, int64): 请求开始时间，毫秒
   - `--end-time` (query, int64): 请求结束时间 毫秒
-  - `--sort-order.order-by` (query, default `desc`, one of: desc|asc): 正序或倒序
+  - `--sort-order.order-by` (query, default `desc`, one of: `desc` | `asc`): 正序或倒序
   - `--sort-order.sort-by` (query): 排序条件
   - `--api-name` (query): api名称，精确查询
-  - `--log-type` (query, default `ALL_LOG`, one of: ALL_LOG|ACCESS_LOG|DEBUG_LOG): 日志类型
+  - `--log-type` (query, default `ALL_LOG`, one of: `ALL_LOG` | `ACCESS_LOG` | `DEBUG_LOG`): 日志类型
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: pagination `offset`
+- Output: pagination `page`
 
 ### `dce microservice-engine gateway gateway-overview-api-stats`
 
 - Summary: 网关概览api调用相关数据增量统计
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/stats/api`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
-  - `--topk-by` (query, default `Total`, one of: Total|Succeeded|Failed|Xx4|Xx5|Ok|ExecTime): - Total: total
+  - `--topk-by` (query, default `Total`, one of: `Total` | `Succeeded` | `Failed` | `Xx4` | `Xx5` | `Ok` | `ExecTime`): - Total: total
   - `--begin-time` (query, int32): in second
   - `--end-time` (query, int32): default to now
 - Output: list path `items`; columns `name`, `namespace`, `fail`, `ok`, `resTime`, `success`
@@ -288,7 +289,7 @@
 
 - Summary: 网关概览api调用相关数据时间段统计
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/stats/api/top/time`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -299,14 +300,14 @@
   - `--start-time` (query, int64): 开始时间
   - `--end-time` (query, int64): 结束时间
   - `--interval` (query, int64): interval
-  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: TIME_UNIT_UNSPECIFIED|Day|Hour|Minute|Second|Millisecond): 时间单位
+  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: `TIME_UNIT_UNSPECIFIED` | `Day` | `Hour` | `Minute` | `Second` | `Millisecond`): 时间单位
 - Output: list path `items`; columns `apiName`, `count`, `duration`
 
 ### `dce microservice-engine gateway gateway-overview-basic-data`
 
 - Summary: 网关概览基本数据
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/stats/basicdata`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -318,21 +319,21 @@
 
 - Summary: 网关概览http调用相关数据实时统计
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/stats/http/now`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
-  - `--kind` (query, default `HTTP_STATS_KIND_UNSPECIFIED`, one of: HTTP_STATS_KIND_UNSPECIFIED|HttpStatsKindGateway|HttpStatsKindService|HttpStatsKindAPI): kind
+  - `--kind` (query, default `HTTP_STATS_KIND_UNSPECIFIED`, one of: `HTTP_STATS_KIND_UNSPECIFIED` | `HttpStatsKindGateway` | `HttpStatsKindService` | `HttpStatsKindAPI`): kind
 - Output: list path `items`; columns `name`, `namespace`, `fail`, `ok`, `resTime`, `success`
 
 ### `dce microservice-engine gateway gateway-overview-request-count`
 
 - Summary: 网关概览请求次数统计
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/stats/request/count`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -342,13 +343,13 @@
   - `--start-time` (query, int64): 请求开始时间,毫秒,优先级高
   - `--end-time` (query, int64): 请求结束时间,毫秒
   - `--interval` (query, int64): interval
-  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: TIME_UNIT_UNSPECIFIED|Day|Hour|Minute|Second|Millisecond): 时间单位
+  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: `TIME_UNIT_UNSPECIFIED` | `Day` | `Hour` | `Minute` | `Second` | `Millisecond`): 时间单位
 
 ### `dce microservice-engine gateway get`
 
 - Summary: 网关详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -360,7 +361,7 @@
 
 - Summary: 获取外部鉴权服务器当前状态:启/停
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/authz`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -372,7 +373,7 @@
 
 - Summary: 获取外部鉴权服务器当前配置
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/authz/config`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -384,13 +385,13 @@
 
 - Summary: 网关指标数据 Grafana 面板地址
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/metrics/dashboard/{dashboardType}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
-  - `--dashboard-type` (path, required, one of: DASHBOARD_TYPE_UNSPECIFIED|AppsSentinel|SesameContour|SesameEnvoy|Nacos|SentinelDashboard|AppsJvm|Seata): dashboardType
+  - `--dashboard-type` (path, required, one of: `DASHBOARD_TYPE_UNSPECIFIED` | `AppsSentinel` | `SesameContour` | `SesameEnvoy` | `Nacos` | `SentinelDashboard` | `AppsJvm` | `Seata`): dashboardType
   - `--gateway-name` (query): gatewayName
   - `--from` (query): 开始时间: 时间戳(s)
   - `--to` (query): 结束时间: 时间戳(s)
@@ -399,7 +400,7 @@
 
 - Summary: 网关所在及所纳管的 Namespace 列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/namespaces`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -412,7 +413,7 @@
 
 - Summary: 网关 Pod 详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/pods/{podName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -425,7 +426,7 @@
 
 - Summary: 获取限流器当前状态:启/停
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -437,7 +438,7 @@
 
 - Summary: 获取限流器当前配置
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls/config`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -449,7 +450,7 @@
 
 - Summary: 获取限流器当前限流规则
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls/rules/{ruleName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -462,7 +463,7 @@
 
 - Summary: 网关 Pod 中容器日志
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/pod/{podName}/container/{container}/logs`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -476,13 +477,13 @@
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--log-search` (query): 模糊查询
-- Output: list path `items`; columns `log`, `timeStamp`; pagination `offset`
+- Output: list path `items`; columns `log`, `timeStamp`; pagination `page`
 
 ### `dce microservice-engine gateway get-provisioned-components`
 
 - Summary: 网关可用组件信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/components`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags: none
 
@@ -490,7 +491,7 @@
 
 - Summary: 网关组件信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/components`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -502,21 +503,21 @@
 
 - Summary: 工作空间中网关列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/gateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--filter` (query): optional
-  - `--status` (query, default `GATEWAY_STATUS_UNSPECIFIED`, one of: GATEWAY_STATUS_UNSPECIFIED|Unknown|Error|Starting|Running): - GATEWAY_STATUS_UNSPECIFIED: unknown
-- Output: list path `items`; columns `apiCount`, `clusterName`, `clusterPhase`, `createdAt`, `gatewayName`, `namespaceName`; pagination `offset`
+  - `--status` (query, default `GATEWAY_STATUS_UNSPECIFIED`, one of: `GATEWAY_STATUS_UNSPECIFIED` | `Unknown` | `Error` | `Starting` | `Running`): - GATEWAY_STATUS_UNSPECIFIED: unknown
+- Output: list path `items`; columns `apiCount`, `clusterName`, `clusterPhase`, `createdAt`, `gatewayName`, `namespaceName`; pagination `page`
 
 ### `dce microservice-engine gateway list-cluster-gateway`
 
 - Summary: 集群中网关列表
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/gateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -527,7 +528,7 @@
 
 - Summary: 网关访问日志列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/requestlogs`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -542,19 +543,19 @@
   - `--request-method` (query): 请求方法数组 精确匹配
   - `--start-time` (query, int64): 请求开始时间，毫秒
   - `--end-time` (query, int64): 请求结束时间 毫秒
-  - `--sort-order.order-by` (query, default `desc`, one of: desc|asc): 正序或倒序
+  - `--sort-order.order-by` (query, default `desc`, one of: `desc` | `asc`): 正序或倒序
   - `--sort-order.sort-by` (query): 排序条件
   - `--api-name` (query): api名称，精确查询
-  - `--log-type` (query, default `ALL_LOG`, one of: ALL_LOG|ACCESS_LOG|DEBUG_LOG): 日志类型
+  - `--log-type` (query, default `ALL_LOG`, one of: `ALL_LOG` | `ACCESS_LOG` | `DEBUG_LOG`): 日志类型
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `apiName`, `authority`, `bytesReceived`, `bytesSent`, `downstreamDirectRemoteAddress`, `duration`; pagination `offset`
+- Output: list path `items`; columns `apiName`, `authority`, `bytesReceived`, `bytesSent`, `downstreamDirectRemoteAddress`, `duration`; pagination `page`
 
 ### `dce microservice-engine gateway list-gateway-pods`
 
 - Summary: 网关 Pod 列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/pods`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -562,30 +563,30 @@
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
   - `--phases` (query): - PodPhaseUnknown: PodUnknown means that for some reason the state of the pod could not be obtained, typically due
-  - `--component` (query, default `GATEWAY_COMPONENT_TYPE_UNSPECIFIED`, one of: GATEWAY_COMPONENT_TYPE_UNSPECIFIED|Contour|Envoy): component
+  - `--component` (query, default `GATEWAY_COMPONENT_TYPE_UNSPECIFIED`, one of: `GATEWAY_COMPONENT_TYPE_UNSPECIFIED` | `Contour` | `Envoy`): component
   - `--page` (query, int32): page
   - `--page-size` (query, int32): Size is the data number shown per page.
-- Output: list path `items`; columns `phase`, `ipFixed`, `namespaceName`, `podIp`, `podName`, `workloadName`; pagination `offset`
+- Output: list path `items`; columns `phase`, `ipFixed`, `namespaceName`, `podIp`, `podName`, `workloadName`; pagination `page`
 
 ### `dce microservice-engine gateway list-gateway-pods-by-type`
 
 - Summary: 网关组件的 Pod 列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/type/{component}/pods`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
-  - `--component` (path, required, one of: GATEWAY_COMPONENT_TYPE_UNSPECIFIED|Contour|Envoy): component
+  - `--component` (path, required, one of: `GATEWAY_COMPONENT_TYPE_UNSPECIFIED` | `Contour` | `Envoy`): component
 - Output: list path `items`; columns `podName`
 
 ### `dce microservice-engine gateway list-gateway-rls-rule`
 
 - Summary: 限流规则列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -595,13 +596,13 @@
   - `--rule-name` (query): 限流规则名称，支持模糊搜索
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `Unlimited`, `aliasName`, `key`, `value`; pagination `offset`
+- Output: list path `items`; columns `name`, `Unlimited`, `aliasName`, `key`, `value`; pagination `page`
 
 ### `dce microservice-engine gateway list-secret`
 
 - Summary: 网关 Secret 列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/secrets`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -612,13 +613,13 @@
   - `--secret-name` (query): secretName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `errMsg`, `secretName`, `secretNamespaceName`; pagination `offset`
+- Output: list path `items`; columns `errMsg`, `secretName`, `secretNamespaceName`; pagination `page`
 
 ### `dce microservice-engine gateway query-gateway-by-params`
 
 - Summary: 查询网关
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/gateways/query`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -629,7 +630,7 @@
 
 - Summary: 基于时间点获取网关 Deployment 的 Metrics 信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/metric/deployments/query`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -642,7 +643,7 @@
 
 - Summary: 基于时间区间获取网关 Deployment 的 Metrics 信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterId}/namespaces/{namespaceName}/gateways/{gatewayName}/metric/deployments/queryrange`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -652,13 +653,12 @@
   - `--start-time` (query, int32): startTime
   - `--end-time` (query, int32): endTime
   - `--step` (query, int32): step
-- Output: list path `contour`; columns `errorMessage`, `status`
 
 ### `dce microservice-engine gateway query-gateway-pod-metric`
 
 - Summary: 基于时间点获取网关 Pod 的 Metrics 信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterId}/namespaces/{namespaceName}/gateways/{gatewayName}/metric/pods/{podName}/query`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -673,7 +673,7 @@
 
 - Summary: 基于时间区间获取网关 Pod 的 Metrics 信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterId}/namespaces/{namespaceName}/gateways/{gatewayName}/metric/pods/{podName}/queryrange`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -690,7 +690,7 @@
 
 - Summary: 更新外部鉴权服务器配置
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/authz/config`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -702,7 +702,7 @@
 
 - Summary: 设置(update/insert)限流器配置
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls/config`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -714,7 +714,7 @@
 
 - Summary: 启/停外部鉴权服务器
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/authz`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -726,7 +726,7 @@
 
 - Summary: 启/停限流器
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -738,7 +738,7 @@
 
 - Summary: 更新网关
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -750,7 +750,7 @@
 
 - Summary: 更新限流规则
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/plugins/rls/rules/{ruleName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -765,20 +765,19 @@
 
 - Summary: 批量更新 API 状态
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/batch`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
-- Output: list path `failApi`; columns `apiName`, `reason`
 
 ### `dce microservice-engine gatewayapi create-api`
 
 - Summary: 创建 API
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -790,7 +789,7 @@
 
 - Summary: 创建 API
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -802,7 +801,7 @@
 
 - Summary: API 调用测试
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}/debug`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -815,7 +814,7 @@
 
 - Summary: 删除 API
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -828,7 +827,7 @@
 
 - Summary: 导出 API
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/export`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -842,7 +841,7 @@
 
 - Summary: 导出 API 请求地址
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/exporturl`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -856,7 +855,7 @@
 
 - Summary: API 详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -870,7 +869,7 @@
 
 - Summary: API 详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -878,13 +877,12 @@
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
   - `--api-name` (path, required): apiName
-- Output: list path `routeRules`
 
 ### `dce microservice-engine gatewayapi get-gateway-api-doc`
 
 - Summary: API 文档详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}/doc`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -897,33 +895,31 @@
 
 - Summary: 导入 API
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/import`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
-- Output: list path `failApi`; columns `apiName`, `reason`
 
 ### `dce microservice-engine gatewayapi import-api-check`
 
 - Summary: 导入 API 检查
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/import/check`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
-- Output: list path `failApi`; columns `apiName`, `reason`
 
 ### `dce microservice-engine gatewayapi list-api`
 
 - Summary: API 列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -935,13 +931,13 @@
   - `--fqdn` (query): fqdn
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `apiCreateType`, `apiGroup`, `apiName`, `enabled`, `fqdn`, `matchType`; pagination `offset`
+- Output: list path `items`; columns `apiCreateType`, `apiGroup`, `apiName`, `enabled`, `fqdn`, `matchType`; pagination `page`
 
 ### `dce microservice-engine gatewayapi list-api-group`
 
 - Summary: API 分组列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/groups`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -954,7 +950,7 @@
 
 - Summary: API 列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -966,13 +962,13 @@
   - `--fqdn` (query): fqdn
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `apiCreateType`, `apiGroup`, `apiName`, `enabled`, `fqdn`, `matchType`; pagination `offset`
+- Output: list path `items`; columns `apiCreateType`, `apiGroup`, `apiName`, `enabled`, `fqdn`, `matchType`; pagination `page`
 
 ### `dce microservice-engine gatewayapi query-api-by-params`
 
 - Summary: API 查询
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/query`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -986,7 +982,7 @@
 
 - Summary: 查询指定时间区间内的API调用统计信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}/stats/http`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1003,7 +999,7 @@
 
 - Summary: 更新 API
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1016,7 +1012,7 @@
 
 - Summary: 更新 API 高级策略
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}/policies`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1029,7 +1025,7 @@
 
 - Summary: API 上下线
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}/status/{enabled}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1043,7 +1039,7 @@
 
 - Summary: 更新 API
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1056,7 +1052,7 @@
 
 - Summary: 更新 API 高级策略
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}/policies`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1071,7 +1067,7 @@
 
 - Summary: API 平均响应时间
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/apis/{apiName}/metrics/avg_response_time`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1082,8 +1078,7 @@
   - `--start-time` (query, int64): 请求开始时间,毫秒,优先级高
   - `--end-time` (query, int64): 请求结束时间,毫秒
   - `--interval` (query, int64): interval
-  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: TIME_UNIT_UNSPECIFIED|Day|Hour|Minute|Second|Millisecond): 时间单位
-- Output: list path `avgTimeStatistics`; columns `time`, `value`
+  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: `TIME_UNIT_UNSPECIFIED` | `Day` | `Hour` | `Minute` | `Second` | `Millisecond`): 时间单位
 
 ## GatewayService
 
@@ -1091,7 +1086,7 @@
 
 - Summary: 创建网关接入服务
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1103,7 +1098,7 @@
 
 - Summary: 删除网关服务
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/services/{sesameId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1116,7 +1111,7 @@
 
 - Summary: 网关服务详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/services/{sesameId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1124,13 +1119,12 @@
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
   - `--sesame-id` (path, required): 服务id 格式为 sesame_service_name.sesame_namespace_name
-- Output: list path `api`; columns `apiCreateType`, `apiGroup`, `apiName`, `enabled`, `fqdn`, `matchType`
 
 ### `dce microservice-engine gatewayservice list-service`
 
 - Summary: 网关服务列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1139,16 +1133,16 @@
   - `--gateway-name` (path, required): gatewayName
   - `--service-namespace-name` (query): 服务所在的命名空间
   - `--service-name` (query): 服务名称 -> 模糊搜索
-  - `--service-type` (query, default `EXTERNAL_SERVICE`, one of: EXTERNAL_SERVICE|MANAGE_SERVICE|PLUGIN_SERVICE|LANE_SERVICE): 服务类型
+  - `--service-type` (query, default `EXTERNAL_SERVICE`, one of: `EXTERNAL_SERVICE` | `MANAGE_SERVICE` | `PLUGIN_SERVICE` | `LANE_SERVICE`): 服务类型
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `apiCount`, `createdAt`, `serviceName`, `serviceType`, `sesameId`; pagination `offset`
+- Output: list path `items`; columns `apiCount`, `createdAt`, `serviceName`, `serviceType`, `sesameId`; pagination `page`
 
 ### `dce microservice-engine gatewayservice list-service-secret`
 
 - Summary: 网关服务可用 Secret 列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/servicesecrets`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1161,7 +1155,7 @@
 
 - Summary: 更新网关接入服务
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/services/{sesameId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1174,7 +1168,7 @@
 
 - Summary: 更新网关服务策略
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/services/{sesameId}/policies`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1189,7 +1183,7 @@
 
 - Summary: Sentinel 治理的服务（App）指标 Grafana 面板 URL
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/sentinels/{sentinel}/apps/{app}/grafana`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1200,13 +1194,12 @@
   - `--resource` (query): 资源
   - `--from` (query): 开始时间: 时间戳(s)
   - `--to` (query): 结束时间: 时间戳(s)
-- Output: list path `url`
 
 ### `dce microservice-engine grafana get-nacos-grafana`
 
 - Summary: Nacos 指标 Grafana 面板 URL
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/grafana`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1220,7 +1213,7 @@
 
 - Summary: Seata 指标 Grafana 面板 URL
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/seata/{seataName}/grafana`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1234,7 +1227,7 @@
 
 - Summary: Sentinel Dashboard 指标 Grafana 面板 URL
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/grafana`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1251,7 +1244,7 @@
 
 - Summary: 组件版本信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/components/version`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags: none
 - Output: list path `components`; columns `name`
@@ -1260,7 +1253,7 @@
 
 - Summary: 版本信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/version`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags: none
 
@@ -1270,19 +1263,19 @@
 
 - Summary: 更新流量泳道状态
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/actions/{actionName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--mesh-id` (path, required): meshId
   - `--lane-name` (path, required): laneName
-  - `--action-name` (path, required, one of: ACTION_UNSPECIFIED|ACTIVE|INACTIVE): actionName
+  - `--action-name` (path, required, one of: `ACTION_UNSPECIFIED` | `ACTIVE` | `INACTIVE`): actionName
 
 ### `dce microservice-engine lane add-lane-service`
 
 - Summary: 添加流量泳道服务
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1293,7 +1286,7 @@
 
 - Summary: 创建流量泳道
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/lanes`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1302,7 +1295,7 @@
 
 - Summary: 创建泳道引流规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/drainagerule`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1313,7 +1306,7 @@
 
 - Summary: 删除流量泳道
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1324,7 +1317,7 @@
 
 - Summary: 删除泳道引流规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/drainagerule`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1335,7 +1328,7 @@
 
 - Summary: 移除流量泳道服务
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1346,19 +1339,18 @@
 
 - Summary: 流量泳道详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--mesh-id` (path, required): meshId
   - `--lane-name` (path, required): laneName
-- Output: list path `failedReason`
 
 ### `dce microservice-engine lane get-lane-drainage-rule`
 
 - Summary: 泳道引流规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/drainagerule`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1369,7 +1361,7 @@
 
 - Summary: 泳道拓扑
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/services/graph`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1377,13 +1369,12 @@
   - `--lane-name` (path, required): laneName
   - `--start` (query, int64): 数据范围, 单位：秒（s）
   - `--end` (query, int64): end
-- Output: list path `edges`; columns `id`, `source`, `target`
 
 ### `dce microservice-engine lane list-lane`
 
 - Summary: 流量泳道列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1391,13 +1382,13 @@
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--page-search` (query): 搜索, 形式如：name=abc或name=abc;phase=PHASE_ACTIVE
-- Output: list path `items`; columns `phase`, `laneName`, `meshId`; pagination `offset`
+- Output: list path `items`; columns `phase`, `laneName`, `meshId`; pagination `page`
 
 ### `dce microservice-engine lane list-lane-service`
 
 - Summary: 流量泳道服务列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1409,7 +1400,7 @@
 
 - Summary: 泳道服务的网关信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/services/{serviceName}/gateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1419,13 +1410,13 @@
   - `--service-namespace-name` (query): serviceNamespaceName
   - `--page` (query, int32): 分页
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `gatewayCluster`, `gatewayName`, `gatewayNamespace`, `sidecarInject`; pagination `offset`
+- Output: list path `items`; columns `gatewayCluster`, `gatewayName`, `gatewayNamespace`, `sidecarInject`; pagination `page`
 
 ### `dce microservice-engine lane list-mesh-service`
 
 - Summary: 可加入流量泳道的服务列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1438,7 +1429,7 @@
 
 - Summary: 泳道服务端口列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/namespaces/{namespaceName}/services/{serviceName}/ports`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1452,7 +1443,7 @@
 
 - Summary: 流量泳道的服务版本列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/versions`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1465,7 +1456,7 @@
 
 - Summary: 更新泳道引流规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/drainagerule`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1476,7 +1467,7 @@
 
 - Summary: 更新泳道引流规则状态
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/lanes/{laneName}/drainagerule/status/{enabled}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1490,7 +1481,7 @@
 
 - Summary: 创建云原生微服务的服务治理端口熔断规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/connection_pool`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1502,7 +1493,7 @@
 
 - Summary: 创建云原生微服务的服务治理端口故障注入
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/fault/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1515,20 +1506,20 @@
 
 - Summary: 创建服务网格对应类型的资源
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/mesh/{meshId}/istio-resources/{type}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--mesh-id` (path, required): meshId
-  - `--type` (path, required, one of: RESOURCE_TYPE_UNSPECIFIED|VIRTUAL_SERVICE|DESTINATION_RULE|GATEWAY|SERVICE_ENTRY|ENVOY_FILTER|PROXY_CONFIG|SIDECAR|WORKLOAD_GROUP|WORKLOAD_ENTRY|AUTHORIZATION_POLICY|PEER_AUTHENTICATION|REQUEST_AUTHENTICATION|WASM_PLUGIN|TELEMETRY): type
+  - `--type` (path, required, one of: `RESOURCE_TYPE_UNSPECIFIED` | `VIRTUAL_SERVICE` | `DESTINATION_RULE` | `GATEWAY` | `SERVICE_ENTRY` | `ENVOY_FILTER` | `PROXY_CONFIG` | `SIDECAR` | `WORKLOAD_GROUP` | `WORKLOAD_ENTRY` | `AUTHORIZATION_POLICY` | `PEER_AUTHENTICATION` | `REQUEST_AUTHENTICATION` | `WASM_PLUGIN` | `TELEMETRY`): type
 
 ### `dce microservice-engine mesh create-outlier-detection`
 
 - Summary: 创建云原生微服务的服务治理端口离群检测
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/outlier_detection`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1540,7 +1531,7 @@
 
 - Summary: 创建云原生微服务的服务治理端口重试规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/retry`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1552,7 +1543,7 @@
 
 - Summary: 创建云原生微服务的服务治理端口重写规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/rewrite`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1564,7 +1555,7 @@
 
 - Summary: 创建云原生微服务的服务治理插件
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{ports}/istioplugin`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1577,7 +1568,7 @@
 
 - Summary: 为云原生微服务的服务全局限流端口绑定限流规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/istioplugin/rls/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1590,7 +1581,7 @@
 
 - Summary: 创建云原生微服务的服务治理端口超时规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/timeout`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1602,7 +1593,7 @@
 
 - Summary: 删除云原生微服务的服务治理端口熔断规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/connection_pool/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1615,7 +1606,7 @@
 
 - Summary: 删除云原生微服务的服务治理端口故障注入
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/fault/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1628,21 +1619,21 @@
 
 - Summary: 删除服务网格对应类型的资源
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/mesh/{meshId}/istio-resources/{type}/{name}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--mesh-id` (path, required): meshId
-  - `--type` (path, required, one of: RESOURCE_TYPE_UNSPECIFIED|VIRTUAL_SERVICE|DESTINATION_RULE|GATEWAY|SERVICE_ENTRY|ENVOY_FILTER|PROXY_CONFIG|SIDECAR|WORKLOAD_GROUP|WORKLOAD_ENTRY|AUTHORIZATION_POLICY|PEER_AUTHENTICATION|REQUEST_AUTHENTICATION|WASM_PLUGIN|TELEMETRY): type
+  - `--type` (path, required, one of: `RESOURCE_TYPE_UNSPECIFIED` | `VIRTUAL_SERVICE` | `DESTINATION_RULE` | `GATEWAY` | `SERVICE_ENTRY` | `ENVOY_FILTER` | `PROXY_CONFIG` | `SIDECAR` | `WORKLOAD_GROUP` | `WORKLOAD_ENTRY` | `AUTHORIZATION_POLICY` | `PEER_AUTHENTICATION` | `REQUEST_AUTHENTICATION` | `WASM_PLUGIN` | `TELEMETRY`): type
   - `--name` (path, required): name
 
 ### `dce microservice-engine mesh delete-outlier-detection`
 
 - Summary: 删除云原生微服务的服务治理端口离群检测
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/outlier_detection/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1655,7 +1646,7 @@
 
 - Summary: 删除云原生微服务的服务治理端口重试规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/retry/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1668,7 +1659,7 @@
 
 - Summary: 删除云原生微服务的服务治理端口重写规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/rewrite/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1681,7 +1672,7 @@
 
 - Summary: 删除云原生微服务的服务治理插件
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/istioplugin/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1694,7 +1685,7 @@
 
 - Summary: 为云原生微服务的服务全局限流端口删除限流规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/istioplugin/rls/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1707,7 +1698,7 @@
 
 - Summary: 删除云原生微服务的服务治理端口超时规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/timeout/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1720,7 +1711,7 @@
 
 - Summary: 将网格服务导入到云原生微服务中
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1730,16 +1721,16 @@
 
 - Summary: 将网格中的数据类型转化为 @type（辅助 API，无功能体现）
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/istio-resources/{type}/type-value`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
-  - `--type` (path, required, one of: RESOURCE_TYPE_UNSPECIFIED|VIRTUAL_SERVICE|DESTINATION_RULE|GATEWAY|SERVICE_ENTRY|ENVOY_FILTER|PROXY_CONFIG|SIDECAR|WORKLOAD_GROUP|WORKLOAD_ENTRY|AUTHORIZATION_POLICY|PEER_AUTHENTICATION|REQUEST_AUTHENTICATION|WASM_PLUGIN|TELEMETRY): type
+  - `--type` (path, required, one of: `RESOURCE_TYPE_UNSPECIFIED` | `VIRTUAL_SERVICE` | `DESTINATION_RULE` | `GATEWAY` | `SERVICE_ENTRY` | `ENVOY_FILTER` | `PROXY_CONFIG` | `SIDECAR` | `WORKLOAD_GROUP` | `WORKLOAD_ENTRY` | `AUTHORIZATION_POLICY` | `PEER_AUTHENTICATION` | `REQUEST_AUTHENTICATION` | `WASM_PLUGIN` | `TELEMETRY`): type
 
 ### `dce microservice-engine mesh get-connection-pool`
 
 - Summary: 云原生微服务的服务治理端口熔断规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/connection_pool/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1752,7 +1743,7 @@
 
 - Summary: 云原生微服务的服务治理端口故障注入详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/fault/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1765,7 +1756,7 @@
 
 - Summary: 云原生微服务的服务治理端口负载均衡详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/lb/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1778,22 +1769,22 @@
 
 - Summary: 服务网格对应类型的资源详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/mesh/{meshId}/istio-resources/{type}/{name}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--mesh-id` (path, required): meshId
-  - `--type` (path, required, one of: RESOURCE_TYPE_UNSPECIFIED|VIRTUAL_SERVICE|DESTINATION_RULE|GATEWAY|SERVICE_ENTRY|ENVOY_FILTER|PROXY_CONFIG|SIDECAR|WORKLOAD_GROUP|WORKLOAD_ENTRY|AUTHORIZATION_POLICY|PEER_AUTHENTICATION|REQUEST_AUTHENTICATION|WASM_PLUGIN|TELEMETRY): type
+  - `--type` (path, required, one of: `RESOURCE_TYPE_UNSPECIFIED` | `VIRTUAL_SERVICE` | `DESTINATION_RULE` | `GATEWAY` | `SERVICE_ENTRY` | `ENVOY_FILTER` | `PROXY_CONFIG` | `SIDECAR` | `WORKLOAD_GROUP` | `WORKLOAD_ENTRY` | `AUTHORIZATION_POLICY` | `PEER_AUTHENTICATION` | `REQUEST_AUTHENTICATION` | `WASM_PLUGIN` | `TELEMETRY`): type
   - `--name` (path, required): name
-  - `--output` (query, default `OUTPUT_FORMAT_UNSPECIFIED`, one of: OUTPUT_FORMAT_UNSPECIFIED|YAML|SPEC): - OUTPUT_FORMAT_UNSPECIFIED: Unspecified type.
+  - `--query-output` (query, default `OUTPUT_FORMAT_UNSPECIFIED`, one of: `OUTPUT_FORMAT_UNSPECIFIED` | `YAML` | `SPEC`): - OUTPUT_FORMAT_UNSPECIFIED: Unspecified type.
 
 ### `dce microservice-engine mesh get-outlier-detection`
 
 - Summary: 云原生微服务的服务治理端口离群检测详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/outlier_detection/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1806,7 +1797,7 @@
 
 - Summary: 云原生微服务的服务治理端口重试规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/retry/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1819,7 +1810,7 @@
 
 - Summary: 云原生微服务的服务治理端口重写规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/rewrite/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1832,20 +1823,19 @@
 
 - Summary: 云原生微服务的服务详情基本信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--mesh-id` (path, required): meshId
   - `--namespace-name` (path, required): namespaceName
   - `--service-name` (path, required): serviceName
-- Output: list path `ports`
 
 ### `dce microservice-engine mesh get-service-govern`
 
 - Summary: 云原生微服务的服务治理规则
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/protocols/{protocol}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1853,13 +1843,13 @@
   - `--namespace-name` (path, required): namespaceName
   - `--service-name` (path, required): serviceName
   - `--port` (path, required, int64): port
-  - `--protocol` (path, required, one of: GOVERN_PROTOCOL_UNSPECIFIED|GOVERN_TCP|GOVERN_HTTP|GOVERN_HTTP2|GOVERN_HTTPS|GOVERN_TLS|GOVERN_GRPC|GOVERN_UNSUPPORTED): protocol
+  - `--protocol` (path, required, one of: `GOVERN_PROTOCOL_UNSPECIFIED` | `GOVERN_TCP` | `GOVERN_HTTP` | `GOVERN_HTTP2` | `GOVERN_HTTPS` | `GOVERN_TLS` | `GOVERN_GRPC` | `GOVERN_UNSUPPORTED`): protocol
 
 ### `dce microservice-engine mesh get-service-istio-plugin`
 
 - Summary: 云原生微服务的服务治理插件详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/istioplugin/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1872,7 +1862,7 @@
 
 - Summary: 云原生微服务的服务全局限流端口限流规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/istioplugin/rls/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1885,7 +1875,7 @@
 
 - Summary: 云原生微服务的服务的监控信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/monitor`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1899,7 +1889,7 @@
 
 - Summary: 云原生微服务的服务治理端口超时规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/timeout/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1912,7 +1902,7 @@
 
 - Summary: 云原生微服务的服务治理熔断规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/connection_pool`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1925,7 +1915,7 @@
 
 - Summary: 云原生微服务待导入服务列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/export-services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1934,13 +1924,13 @@
   - `--service-name` (query): 服务名
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `namespace`, `status`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `status`; pagination `page`
 
 ### `dce microservice-engine mesh list-fault`
 
 - Summary: 云原生微服务的服务治理故障注入列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/fault`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1953,7 +1943,7 @@
 
 - Summary: 云原生微服务的服务治理负载均衡列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/lb`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1966,25 +1956,25 @@
 
 - Summary: 服务网格对应类型的资源列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/mesh/{meshId}/istio-resources/{type}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--mesh-id` (path, required): meshId
-  - `--type` (path, required, one of: RESOURCE_TYPE_UNSPECIFIED|VIRTUAL_SERVICE|DESTINATION_RULE|GATEWAY|SERVICE_ENTRY|ENVOY_FILTER|PROXY_CONFIG|SIDECAR|WORKLOAD_GROUP|WORKLOAD_ENTRY|AUTHORIZATION_POLICY|PEER_AUTHENTICATION|REQUEST_AUTHENTICATION|WASM_PLUGIN|TELEMETRY): type
-  - `--output` (query, default `OUTPUT_FORMAT_UNSPECIFIED`, one of: OUTPUT_FORMAT_UNSPECIFIED|YAML|SPEC): - OUTPUT_FORMAT_UNSPECIFIED: Unspecified type.
+  - `--type` (path, required, one of: `RESOURCE_TYPE_UNSPECIFIED` | `VIRTUAL_SERVICE` | `DESTINATION_RULE` | `GATEWAY` | `SERVICE_ENTRY` | `ENVOY_FILTER` | `PROXY_CONFIG` | `SIDECAR` | `WORKLOAD_GROUP` | `WORKLOAD_ENTRY` | `AUTHORIZATION_POLICY` | `PEER_AUTHENTICATION` | `REQUEST_AUTHENTICATION` | `WASM_PLUGIN` | `TELEMETRY`): type
+  - `--query-output` (query, default `OUTPUT_FORMAT_UNSPECIFIED`, one of: `OUTPUT_FORMAT_UNSPECIFIED` | `YAML` | `SPEC`): - OUTPUT_FORMAT_UNSPECIFIED: Unspecified type.
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--page-search` (query): 搜索关键字，支持模糊搜索,精准匹配和高级搜索.
-- Output: list path `items`; columns `name`, `namespace`, `type`, `createTime`, `meshId`, `yaml`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `type`, `createTime`, `meshId`, `yaml`; pagination `page`
 
 ### `dce microservice-engine mesh list-outlier-detection`
 
 - Summary: 云原生微服务的服务治理离群检测列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/outlier_detection`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -1997,21 +1987,21 @@
 
 - Summary: 云原生微服务的服务治理规则详情的端口列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/rules/{ruleName}/ports`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--mesh-id` (path, required): meshId
   - `--namespace-name` (path, required): namespaceName
   - `--service-name` (path, required): serviceName
-  - `--rule-name` (path, required, one of: RULE_UNSPECIFIED|RULE_CONN_POOL|RULE_OUTLIER_DETECTION|RULE_REWRITE|RULE_FAULT|RULE_RETRY|RULE_TIMEOUT|RULE_LB): ruleName
+  - `--rule-name` (path, required, one of: `RULE_UNSPECIFIED` | `RULE_CONN_POOL` | `RULE_OUTLIER_DETECTION` | `RULE_REWRITE` | `RULE_FAULT` | `RULE_RETRY` | `RULE_TIMEOUT` | `RULE_LB`): ruleName
 - Output: list path `ports`
 
 ### `dce microservice-engine mesh list-retry`
 
 - Summary: 云原生微服务的服务治理重试规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/retry`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2024,7 +2014,7 @@
 
 - Summary: 云原生微服务的服务治理重写规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/rewrite`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2037,23 +2027,23 @@
 
 - Summary: 云原生微服务服务列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--mesh-id` (path, required): meshId
   - `--namespace-name` (query): 不传或传空字符代表全部
-  - `--service-type` (query, default `GOVERN_TYPE_UNSPECIFIED`, one of: GOVERN_TYPE_UNSPECIFIED|NORMAL|SPRING_CLOUD|DUBBO): 服务类型
+  - `--service-type` (query, default `GOVERN_TYPE_UNSPECIFIED`, one of: `GOVERN_TYPE_UNSPECIFIED` | `NORMAL` | `SPRING_CLOUD` | `DUBBO`): 服务类型
   - `--service-name` (query): 服务名
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `namespace`, `type`, `status`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `type`, `status`; pagination `page`
 
 ### `dce microservice-engine mesh list-service-istio-plugin`
 
 - Summary: 云原生微服务的服务治理插件列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/istioplugin`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2061,14 +2051,14 @@
   - `--namespace-name` (path, required): namespaceName
   - `--service-name` (path, required): serviceName
   - `--port` (path, required): 不筛选传0
-  - `--plugin-type` (query, default `JWT`, one of: JWT|AUTH|RATELIMIT|WASM|EXTPROC|UNDEFINE): - EXTPROC: ext-proc
+  - `--plugin-type` (query, default `JWT`, one of: `JWT` | `AUTH` | `RATELIMIT` | `WASM` | `EXTPROC` | `UNDEFINE`): - EXTPROC: ext-proc
 - Output: list path `items`; columns `pluginName`, `pluginType`, `ports`, `showName`
 
 ### `dce microservice-engine mesh list-service-istio-plugin-rls-ports`
 
 - Summary: 云原生微服务的服务全局限流端口列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/istioplugin/rls/ports`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2081,7 +2071,7 @@
 
 - Summary: 云原生微服务的服务全局限流端口限流规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/istioplugin/rls/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2094,7 +2084,7 @@
 
 - Summary: 云原生微服务的服务详情端口列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2107,7 +2097,7 @@
 
 - Summary: 云原生微服务的服务治理超时规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/timeout`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2120,7 +2110,7 @@
 
 - Summary: 移除云原生微服务的服务
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2132,7 +2122,7 @@
 
 - Summary: 对云原生微服务的服务治理插件排序
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/istioplugin/sort`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2145,7 +2135,7 @@
 
 - Summary: 更新云原生微服务的服务治理端口熔断规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/connection_pool/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2158,7 +2148,7 @@
 
 - Summary: 更新云原生微服务的服务治理端口故障注入
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/fault/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2171,7 +2161,7 @@
 
 - Summary: 更新云原生微服务的服务治理端口负载均衡
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/lb/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2184,21 +2174,21 @@
 
 - Summary: 更新服务网格对应类型的资源
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/mesh/{meshId}/istio-resources/{type}/{name}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
   - `--mesh-id` (path, required): meshId
-  - `--type` (path, required, one of: RESOURCE_TYPE_UNSPECIFIED|VIRTUAL_SERVICE|DESTINATION_RULE|GATEWAY|SERVICE_ENTRY|ENVOY_FILTER|PROXY_CONFIG|SIDECAR|WORKLOAD_GROUP|WORKLOAD_ENTRY|AUTHORIZATION_POLICY|PEER_AUTHENTICATION|REQUEST_AUTHENTICATION|WASM_PLUGIN|TELEMETRY): type
+  - `--type` (path, required, one of: `RESOURCE_TYPE_UNSPECIFIED` | `VIRTUAL_SERVICE` | `DESTINATION_RULE` | `GATEWAY` | `SERVICE_ENTRY` | `ENVOY_FILTER` | `PROXY_CONFIG` | `SIDECAR` | `WORKLOAD_GROUP` | `WORKLOAD_ENTRY` | `AUTHORIZATION_POLICY` | `PEER_AUTHENTICATION` | `REQUEST_AUTHENTICATION` | `WASM_PLUGIN` | `TELEMETRY`): type
   - `--name` (path, required): name
 
 ### `dce microservice-engine mesh update-outlier-detection`
 
 - Summary: 更新云原生微服务的服务治理端口离群检测
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/outlier_detection/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2211,7 +2201,7 @@
 
 - Summary: 更新云原生微服务的服务治理端口重试规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/retry/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2224,7 +2214,7 @@
 
 - Summary: 更新云原生微服务的服务治理端口重写规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/rewrite/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2237,7 +2227,7 @@
 
 - Summary: 更新云原生微服务的服务治理规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/protocols/{protocol}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2245,13 +2235,13 @@
   - `--namespace-name` (path, required): namespaceName
   - `--service-name` (path, required): serviceName
   - `--port` (path, required, int64): port
-  - `--protocol` (path, required, one of: GOVERN_PROTOCOL_UNSPECIFIED|GOVERN_TCP|GOVERN_HTTP|GOVERN_HTTP2|GOVERN_HTTPS|GOVERN_TLS|GOVERN_GRPC|GOVERN_UNSUPPORTED): protocol
+  - `--protocol` (path, required, one of: `GOVERN_PROTOCOL_UNSPECIFIED` | `GOVERN_TCP` | `GOVERN_HTTP` | `GOVERN_HTTP2` | `GOVERN_HTTPS` | `GOVERN_TLS` | `GOVERN_GRPC` | `GOVERN_UNSUPPORTED`): protocol
 
 ### `dce microservice-engine mesh update-service-istio-plugin`
 
 - Summary: 更新云原生微服务的服务治理插件
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/istioplugin/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2263,7 +2253,7 @@
 
 - Summary: 为云原生微服务的服务全局限流端口更新限流规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/ports/{port}/istioplugin/rls/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2276,7 +2266,7 @@
 
 - Summary: 更新云原生微服务的服务治理端口超时规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces/{namespaceName}/services/{serviceName}/timeout/{port}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2291,7 +2281,7 @@
 
 - Summary: 检查托管 Nacos 命名空间中的配置是否存在
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}/check`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2306,7 +2296,7 @@
 
 - Summary: 检查托管 Nacos 命名空间的状态
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/check`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2314,13 +2304,13 @@
   - `--namespace-name` (path, required): namespaceName
   - `--nacos-name` (path, required): nacosName
   - `--nacos-namespace` (path, required): nacosNamespace
-  - `--op` (query, default `Create`, one of: Create|Delete|All): - Create: check for create
+  - `--op` (query, default `Create`, one of: `Create` | `Delete` | `All`): - Create: check for create
 
 ### `dce microservice-engine nacos create`
 
 - Summary: 创建托管 Nacos
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2331,7 +2321,7 @@
 
 - Summary: 创建托管 Nacos 命名空间中的配置
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2344,7 +2334,7 @@
 
 - Summary: 创建托管 Nacos 命名空间
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2356,7 +2346,7 @@
 
 - Summary: 创建托管 Nacos 命名空间中服务的 API 信息
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2370,7 +2360,7 @@
 
 - Summary: 删除托管 Nacos
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2382,7 +2372,7 @@
 
 - Summary: 删除托管 Nacos 命名空间中配置的灰度配置
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/beta`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2395,7 +2385,7 @@
 
 - Summary: 删除托管 Nacos 命名空间中的配置
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2408,7 +2398,7 @@
 
 - Summary: 删除托管 Nacos 命名空间
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2421,7 +2411,7 @@
 
 - Summary: 删除托管 Nacos 命名空间中的服务
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2436,7 +2426,7 @@
 
 - Summary: 删除托管 Nacos 命名空间中服务的 API 信息
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/apis/{apiId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2452,7 +2442,7 @@
 
 - Summary: 托管 Nacos 详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2464,7 +2454,7 @@
 
 - Summary: 获取托管 Nacos 命名空间中配置的灰度配置
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}/beta`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2479,7 +2469,7 @@
 
 - Summary: 托管 Nacos 命名空间中的配置详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2494,7 +2484,7 @@
 
 - Summary: 托管 Nacos 命名空间中的配置的历史记录详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}/histories/{historyNid}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2510,7 +2500,7 @@
 
 - Summary: 托管 Nacos 命名空间详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2523,7 +2513,7 @@
 
 - Summary: 托管 Nacos 使用资源信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/info`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2535,7 +2525,7 @@
 
 - Summary: 托管 Nacos 命名空间中的服务详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2545,13 +2535,12 @@
   - `--nacos-namespace` (path, required): nacosNamespace
   - `--nacos-service` (path, required): nacosService
   - `--nacos-group-name` (query): nacosGroupName
-- Output: list path `clusters`; columns `name`, `defaultCheckPort`, `defaultPort`, `serviceName`, `useIpPort4Check`
 
 ### `dce microservice-engine nacos get-service-api`
 
 - Summary: 托管 Nacos 命名空间中服务的 API 信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2566,7 +2555,7 @@
 
 - Summary: 托管 Nacos 命名空间中的服务可观测信息
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/insight`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2580,7 +2569,7 @@
 
 - Summary: 托管 Nacos 命名空间中服务的实例详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/instances/{nacosInstanceId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2600,7 +2589,7 @@
 
 - Summary: 托管 Nacos 命名空间中服务的实例可观测信息
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/instances/{nacosInstanceId}/insight`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2615,7 +2604,7 @@
 
 - Summary: 托管 Nacos 的集群下线
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/nodes/leave`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2627,7 +2616,7 @@
 
 - Summary: 托管 Nacos 列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha3/nacoses`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (query): workspaceId
@@ -2636,13 +2625,13 @@
   - `--nacos-name` (query): nacosName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `type`, `certificationEnabled`, `clusterName`, `clusterPhase`, `consoleAddress`, `createAt`; pagination `offset`
+- Output: list path `items`; columns `type`, `certificationEnabled`, `clusterName`, `clusterPhase`, `consoleAddress`, `createAt`; pagination `page`
 
 ### `dce microservice-engine nacos list-config`
 
 - Summary: 托管 Nacos 命名空间中的配置列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2656,13 +2645,13 @@
   - `--tags` (query): tags
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `type`, `id`, `appName`, `content`, `dataId`, `existBeta`; pagination `offset`
+- Output: list path `items`; columns `type`, `id`, `appName`, `content`, `dataId`, `existBeta`; pagination `page`
 
 ### `dce microservice-engine nacos list-config-history`
 
 - Summary: 托管 Nacos 命名空间中的配置历史记录列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}/histories`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2674,13 +2663,13 @@
   - `--group` (query): group
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `id`, `appName`, `content`, `createTime`, `dataId`, `group`; pagination `offset`
+- Output: list path `items`; columns `id`, `appName`, `content`, `createTime`, `dataId`, `group`; pagination `page`
 
 ### `dce microservice-engine nacos list-config-listener`
 
 - Summary: 托管 Nacos 命名空间中的配置监听者列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}/listeners`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2697,7 +2686,7 @@
 
 - Summary: 托管 Nacos 命名空间中服务的实例 IP 列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/ins_for_grafana`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2713,7 +2702,7 @@
 
 - Summary: 托管 Nacos 命名空间列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2722,13 +2711,13 @@
   - `--nacos-name` (path, required): nacosName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `namespace`, `type`, `configCount`, `namespaceShowName`, `quota`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `type`, `configCount`, `namespaceShowName`, `quota`; pagination `page`
 
 ### `dce microservice-engine nacos list-node`
 
 - Summary: 托管 Nacos 的集群信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/nodes`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2741,7 +2730,7 @@
 
 - Summary: 托管 Nacos 命名空间中的服务列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2754,13 +2743,13 @@
   - `--is-empty` (query): isEmpty
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `clusterCount`, `governed`, `groupName`, `healthyInstanceCount`, `ipCount`; pagination `offset`
+- Output: list path `items`; columns `name`, `clusterCount`, `governed`, `groupName`, `healthyInstanceCount`, `ipCount`; pagination `page`
 
 ### `dce microservice-engine nacos list-service-instance`
 
 - Summary: List service instances in a hosted Nacos namespace
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/instances`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2774,7 +2763,7 @@
   - `--metadata` (query): TODO: https://github.com/alibaba/nacos/blob/develop/istio/src/main/resources/proto/mcp/v1alpha1/metadata.proto
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `clusterName`, `enabled`, `ephemeral`, `healthy`, `instanceHeartBeatInterval`, `instanceHeartBeatTimeOut`; pagination `offset`
+- Output: list path `items`; columns `clusterName`, `enabled`, `ephemeral`, `healthy`, `instanceHeartBeatInterval`, `instanceHeartBeatTimeOut`; pagination `page`
 - Example:
 
 ```
@@ -2792,7 +2781,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 托管 Nacos 命名空间中的服务订阅者列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/subscribers`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2804,13 +2793,13 @@ dce microservice-engine nacos list-service-instance \
   - `--nacos-group-name` (query): nacosGroupName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `addrStr`, `agent`, `app`, `cluster`, `ip`, `namespaceId`; pagination `offset`
+- Output: list path `items`; columns `addrStr`, `agent`, `app`, `cluster`, `ip`, `namespaceId`; pagination `page`
 
 ### `dce microservice-engine nacos nacos-status`
 
 - Summary: 获取托管Nacos当前的状态
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/status`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2822,7 +2811,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 按metadata查询托管 Nacos服务的实例列表
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/instances`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2835,7 +2824,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 托管 Nacos 的集群上线
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/nodes/report`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2847,7 +2836,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 重启托管 Nacos
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/restart`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2859,7 +2848,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 回滚托管 Nacos 命名空间中的配置
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}/rollback`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2873,7 +2862,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新托管 Nacos
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2885,7 +2874,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新托管 Nacos 命名空间中的配置
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/configs/{dataId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2899,7 +2888,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新托管 Nacos 命名空间
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2912,7 +2901,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新托管 Nacos 命名空间中的服务
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2926,7 +2915,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新托管 Nacos 命名空间中服务的 API 信息
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/apis/{apiId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2941,7 +2930,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新托管 Nacos 命名空间中服务的实例详情
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/namespaces/{nacosNamespace}/services/{nacosService}/instances/{nacosInstanceId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2956,7 +2945,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 修改托管 Nacos 用户密码
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacoses/{nacosName}/users`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2970,7 +2959,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 托管 Nacos 的插件详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespace}/nacoses/{nacosName}/plugins/{name}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2983,7 +2972,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 托管 Nacos 基础信息中的服务治理信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespace}/nacoses/{nacosName}/governs`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -2995,7 +2984,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 托管 Nacos 的插件列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespace}/nacoses/{nacosName}/plugins`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3008,7 +2997,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新托管 Nacos 的插件详情
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespace}/nacoses/{nacosName}/plugins`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3022,7 +3011,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建接入注册中心
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3031,7 +3020,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建接入注册中心服务的 API 文档
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3042,41 +3031,41 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 移除接入注册中心
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
-  - `--registry-id` (path, required): [(validator.field) = {regex: "^(ireg|book|hreg|hgtw){1}-(\\w){6,30}$"}];
+  - `--registry-id` (path, required): [(validator.field) = {regex: "^(ireg&#124;book&#124;hreg&#124;hgtw){1}-(\\w){6,30}$"}];
 
 ### `dce microservice-engine registry delete-service-api`
 
 - Summary: 删除接入注册中心服务的 API 文档
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/apis/{apiId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--registry-id` (path, required): registryId
   - `--service-name` (path, required): serviceName
   - `--api-id` (path, required, int32): apiId
-  - `--data-type` (query, default `DATA_TYPE_UNSPECIFIED`, one of: DATA_TYPE_UNSPECIFIED|swagger|markdown): dataType
+  - `--data-type` (query, default `DATA_TYPE_UNSPECIFIED`, one of: `DATA_TYPE_UNSPECIFIED` | `swagger` | `markdown`): dataType
   - `--detail` (query): detail
 
 ### `dce microservice-engine registry get`
 
 - Summary: 接入注册中心详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
-  - `--registry-id` (path, required): [(validator.field) = {regex: "^(ireg|book|hreg|hgtw){1}-(\\w){6,30}$"}];
+  - `--registry-id` (path, required): [(validator.field) = {regex: "^(ireg&#124;book&#124;hreg&#124;hgtw){1}-(\\w){6,30}$"}];
 
 ### `dce microservice-engine registry get-instance`
 
 - Summary: 接入注册中心服务的实例详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/instances/{instanceId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3090,7 +3079,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 接入注册中心服务的实例可观测信息
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/instances/{instanceId}/insight`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3102,7 +3091,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 接入注册中心服务详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3117,7 +3106,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 接入注册中心服务的 API 文档
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/apis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3128,7 +3117,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 接入注册中心服务的可观测数据
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/insight`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3139,7 +3128,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 接入注册中心列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3147,13 +3136,13 @@ dce microservice-engine nacos list-service-instance \
   - `--name` (query): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `type`, `createdAt`, `extId`, `healthInstanceCount`, `isAuth`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `createdAt`, `extId`, `healthInstanceCount`, `isAuth`; pagination `page`
 
 ### `dce microservice-engine registry list-hosted`
 
 - Summary: 托管注册中心列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/hosted_registries`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3163,13 +3152,13 @@ dce microservice-engine nacos list-service-instance \
   - `--name` (query): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `type`, `clusterName`, `createdAt`, `healthNodeCount`, `namespaceName`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `clusterName`, `createdAt`, `healthNodeCount`, `namespaceName`; pagination `page`
 
 ### `dce microservice-engine registry list-instance`
 
 - Summary: 接入注册中心服务的实例列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/instances`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3181,13 +3170,13 @@ dce microservice-engine nacos list-service-instance \
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--disable-insight` (query): 是否获取insight数据，默认为获取
-- Output: list path `items`; columns `id`, `enabled`, `frameworkType`, `host`, `instanceStatus`, `serviceName`; pagination `offset`
+- Output: list path `items`; columns `id`, `enabled`, `frameworkType`, `host`, `instanceStatus`, `serviceName`; pagination `page`
 
 ### `dce microservice-engine registry list-service`
 
 - Summary: 接入注册中心服务列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3195,33 +3184,32 @@ dce microservice-engine nacos list-service-instance \
   - `--service-name` (query): serviceName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `healthInstanceCount`, `instanceCount`; pagination `offset`
+- Output: list path `items`; columns `name`, `healthInstanceCount`, `instanceCount`; pagination `page`
 
 ### `dce microservice-engine registry ping`
 
 - Summary: 接入注册中心可用性检测
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/ping`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
-- Output: list path `namespaces`; columns `name`, `id`
 
 ### `dce microservice-engine registry update`
 
 - Summary: 更新接入注册中心
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
-  - `--registry-id` (path, required): [(validator.field) = {regex: "^(ireg|book|hreg|hgtw){1}-(\\w){6,30}$"}];
+  - `--registry-id` (path, required): [(validator.field) = {regex: "^(ireg&#124;book&#124;hreg&#124;hgtw){1}-(\\w){6,30}$"}];
 
 ### `dce microservice-engine registry update-instance`
 
 - Summary: 更新接入注册中心服务的实例
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/instances/{instanceId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3233,7 +3221,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新接入注册中心服务的 API 文档
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/registries/{registryId}/services/{serviceName}/apis/{apiId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3247,7 +3235,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 全局锁信息列表页
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/seatas/{seataName}/locks`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3263,13 +3251,13 @@ dce microservice-engine nacos list-service-instance \
   - `--transaction-id` (query): transactionId
   - `--branch-id` (query): branchId
   - `--authorization` (query): authorization
-- Output: list path `items`; columns `branchId`, `gmtCreate`, `gmtModified`, `pk`, `resourceId`, `rowKey`; pagination `offset`
+- Output: list path `items`; columns `branchId`, `gmtCreate`, `gmtModified`, `pk`, `resourceId`, `rowKey`; pagination `page`
 
 ### `dce microservice-engine seata list-tx`
 
 - Summary: 事务信息列表页
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/seatas/{seataName}/tx`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3284,8 +3272,8 @@ dce microservice-engine nacos list-service-instance \
   - `--application-id` (query): applicationId
   - `--time-start` (query): 创建开始时间：时间戳（ms）
   - `--time-end` (query): 创建结束时间：时间戳（ms）
-  - `--status` (query, default `Tx_Unspecified`, one of: Tx_Unspecified|Begin|Committing|CommitRetrying|Rollbacking|RollbackRetrying|TimeoutRollbacking|TimeoutRollbackRetrying|AsyncCommitting|Committed|CommitFailed|Rollbacked|RollbackFailed|TimeoutRollbacked|TimeoutRollbackFailed|Finished|CommitRetryTimeout|RollbackRetryTimeout|UnKnown): status
-- Output: list path `items`; columns `applicationData`, `applicationId`, `beginTime`, `status`, `timeout`, `transactionId`; pagination `offset`
+  - `--status` (query, default `Tx_Unspecified`, one of: `Tx_Unspecified` | `Begin` | `Committing` | `CommitRetrying` | `Rollbacking` | `RollbackRetrying` | `TimeoutRollbacking` | `TimeoutRollbackRetrying` | `AsyncCommitting` | `Committed` | `CommitFailed` | `Rollbacked` | `RollbackFailed` | `TimeoutRollbacked` | `TimeoutRollbackFailed` | `Finished` | `CommitRetryTimeout` | `RollbackRetryTimeout` | `UnKnown`): status
+- Output: list path `items`; columns `applicationData`, `applicationId`, `beginTime`, `status`, `timeout`, `transactionId`; pagination `page`
 
 ## Sentinel
 
@@ -3293,7 +3281,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建服务中的 Sentinel 授权规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/authority-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3306,7 +3294,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建服务中的 Sentinel 熔断规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/degrade-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3319,7 +3307,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建服务中的 Sentinel 流控规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/flow-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3332,7 +3320,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建/更新服务中的 Sentinel Token 服务器
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/token-servers`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3345,7 +3333,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建服务中的 Sentinel 热点规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/param-flow-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3358,7 +3346,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 创建服务中的 Sentinel 系统规则
 - HTTP: `POST /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/system-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3371,7 +3359,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 删除服务中的 Sentinel 授权规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/authority-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3385,7 +3373,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 删除服务中的 Sentinel 集群流控
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/cluster-flows/{serverId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3399,7 +3387,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 删除服务中的 Sentinel 熔断规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/degrade-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3413,7 +3401,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 删除服务中的 Sentinel 流控规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/flow-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3427,7 +3415,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 移除服务实例中的 Sentinel 治理详情
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/governs/services/{serviceName}/instances/{instanceIp}/heartbeat-ports/{heartbeatPort}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3442,7 +3430,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 删除服务中的 Sentinel 热点规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/param-flow-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3456,7 +3444,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 删除服务中的 Sentinel 系统规则
 - HTTP: `DELETE /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/system-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3470,7 +3458,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 授权规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/authority-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3484,7 +3472,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 集群流控 Token 服务器详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/tokenservers/{tokenServer}/cluster-flows`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3493,13 +3481,12 @@ dce microservice-engine nacos list-service-instance \
   - `--sentinel-name` (path, required): sentinelName
   - `--app-name` (path, required): 注册在 sentinel dashboard 的服务名
   - `--token-server` (path, required): token server id，格式比如为 10.64.1.158@8722
-- Output: list path `clients`
 
 ### `dce microservice-engine sentinel get-degrade-rule`
 
 - Summary: 服务中的 Sentinel 熔断规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/degrade-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3513,7 +3500,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 流控规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/flow-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3527,7 +3514,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务实例中的 Sentinel 治理详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/governs`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3543,7 +3530,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 热点规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/param-flow-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3557,7 +3544,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 治理规则总数
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/counts`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3570,7 +3557,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 系统规则详情
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/system-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3584,7 +3571,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: Sentinel 中的服务（App）列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3597,7 +3584,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 授权规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/authority-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3608,13 +3595,13 @@ dce microservice-engine nacos list-service-instance \
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--resource` (query): 模糊搜索资源名字段
-- Output: list path `items`; columns `id`, `app`, `ip`, `limitApp`, `port`, `resource`; pagination `offset`
+- Output: list path `items`; columns `id`, `app`, `ip`, `limitApp`, `port`, `resource`; pagination `page`
 
 ### `dce microservice-engine sentinel list-cluster-flow`
 
 - Summary: 服务中的 Sentinel 集群流控列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/cluster-flows`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3629,7 +3616,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 熔断规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/degrade-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3640,13 +3627,13 @@ dce microservice-engine nacos list-service-instance \
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--resource` (query): 模糊搜索资源名字段
-- Output: list path `items`; columns `id`, `app`, `count`, `grade`, `ip`, `limitApp`; pagination `offset`
+- Output: list path `items`; columns `id`, `app`, `count`, `grade`, `ip`, `limitApp`; pagination `page`
 
 ### `dce microservice-engine sentinel list-flow-rule`
 
 - Summary: 服务中的 Sentinel 流控规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/flow-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3657,13 +3644,13 @@ dce microservice-engine nacos list-service-instance \
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--resource` (query): 模糊搜索资源名字段
-- Output: list path `items`; columns `id`, `app`, `clusterMode`, `controlBehavior`, `count`, `grade`; pagination `offset`
+- Output: list path `items`; columns `id`, `app`, `clusterMode`, `controlBehavior`, `count`, `grade`; pagination `page`
 
 ### `dce microservice-engine sentinel list-param-flow-rule`
 
 - Summary: 服务中的 Sentinel 热点规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/param-flow-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3674,13 +3661,13 @@ dce microservice-engine nacos list-service-instance \
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--resource` (query): 模糊搜索资源名字段
-- Output: list path `items`; columns `id`, `app`, `count`, `durationInSec`, `grade`, `ip`; pagination `offset`
+- Output: list path `items`; columns `id`, `app`, `count`, `durationInSec`, `grade`, `ip`; pagination `page`
 
 ### `dce microservice-engine sentinel list-resource`
 
 - Summary: 服务中的 Sentinel 资源列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/resources`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3695,7 +3682,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 服务中的 Sentinel 系统规则列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/system-rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3705,13 +3692,13 @@ dce microservice-engine nacos list-service-instance \
   - `--app-name` (path, required): 注册在 sentinel dashboard 的服务名
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `id`, `app`, `avgRt`, `highestCpuUsage`, `highestSystemLoad`, `ip`; pagination `offset`
+- Output: list path `items`; columns `id`, `app`, `avgRt`, `highestCpuUsage`, `highestSystemLoad`, `ip`; pagination `page`
 
 ### `dce microservice-engine sentinel list-token-server`
 
 - Summary: 服务中的 Sentinel Token 服务器列表
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/token-servers`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3725,7 +3712,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新服务中的 Sentinel 授权规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/authority-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3739,7 +3726,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新服务中的 Sentinel 熔断规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/degrade-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3753,7 +3740,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新服务中的 Sentinel 流控规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/flow-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3767,7 +3754,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新服务中的 Sentinel 热点规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/param-flow-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3781,7 +3768,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 更新服务中的 Sentinel 系统规则
 - HTTP: `PUT /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/sentinels/{sentinelName}/apps/{appName}/system-rules/{ruleId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3797,7 +3784,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 组件版本信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/components/version`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags: none
 - Output: list path `components`; columns `name`
@@ -3806,7 +3793,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 版本信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/version`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags: none
 
@@ -3816,20 +3803,20 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 检测某集群的中间件模块支持情况
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/check_mid_module`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: pagination `offset`
+- Output: pagination `page`
 
 ### `dce microservice-engine skoala get-node-port-status`
 
 - Summary: 集群 NodePort 占用检测
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/nodeport/{portNumber}/status`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3840,18 +3827,18 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 环境前置条件检测
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/prerequisites/{prerequisite}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
-  - `--prerequisite` (path, required, one of: PREREQUISITE_UNSPECIFIED|InsightAgent|SkoalaInit|InsightTracing|MetalLb): prerequisite
+  - `--prerequisite` (path, required, one of: `PREREQUISITE_UNSPECIFIED` | `InsightAgent` | `SkoalaInit` | `InsightTracing` | `MetalLb`): prerequisite
 
 ### `dce microservice-engine skoala get-resource-quota`
 
 - Summary: 资源 Quota 检测
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/resource_quota/{resourceQuotaName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3863,7 +3850,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 获取swagger
 - HTTP: `GET /apis/skoala.io/v1alpha1/swagger`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--swagger-url` (query): swaggerUrl
@@ -3872,7 +3859,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: Workspace 详情
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3881,13 +3868,13 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 告警信息列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/{componentsType}/{componentsName}/alerts`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--namespace-name` (path, required): namespaceName
-  - `--components-type` (path, required, one of: nacos|gateway): 组件类型 nacos,gateway
+  - `--components-type` (path, required, one of: `nacos` | `gateway`): 组件类型 nacos,gateway
   - `--components-name` (path, required): 组件name
 - Output: list path `items`; columns `description`, `ruleName`, `severity`, `startAt`, `targetName`, `targetType`
 
@@ -3895,7 +3882,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: 审计日志列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/audits`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3904,56 +3891,56 @@ dce microservice-engine nacos list-service-instance \
   - `--end-time` (query, int32): endTime
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `id`, `logTime`, `resourceName`, `resourceType`, `status`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `logTime`, `resourceName`, `resourceType`, `status`; pagination `page`
 
 ### `dce microservice-engine skoala list-cluster`
 
 - Summary: 集群列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `clusters`; columns `name`, `id`, `clusterPhase`, `clusterProvider`, `version`; pagination `offset`
+- Output: list path `clusters`; columns `name`, `id`, `clusterPhase`, `clusterProvider`, `version`; pagination `page`
 
 ### `dce microservice-engine skoala list-cluster-lb-addr-pool`
 
 - Summary: 集群中负载均衡器 IP Pool 列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/lb/{lbType}/addrpools`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
-  - `--lb-type` (path, required, one of: LB_TYPE_UNSPECIFIED|MetalLB|Other): lbType
+  - `--lb-type` (path, required, one of: `LB_TYPE_UNSPECIFIED` | `MetalLB` | `Other`): lbType
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `autoAssign`, `avoidBuggyIps`; pagination `offset`
+- Output: list path `items`; columns `name`, `autoAssign`, `avoidBuggyIps`; pagination `page`
 
 ### `dce microservice-engine skoala list-cluster-namespace-service`
 
 - Summary: Service 列表
 - HTTP: `GET /apis/skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): 集群名称
   - `--service-cluster-name` (query): 服务所属集群名称
   - `--service-namespace-name` (query): 服务所属命名空间名称
-  - `--service-type` (query, default `ALL`, one of: ALL|SESAME|K8S): 服务类型,废弃
+  - `--service-type` (query, default `ALL`, one of: `ALL` | `SESAME` | `K8S`): 服务类型,废弃
   - `--service-name` (query): 服务名称
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `createdAt`, `namespaceName`, `serviceName`, `serviceType`, `sesameId`, `sesameNamespaceName`; pagination `offset`
+- Output: list path `items`; columns `createdAt`, `namespaceName`, `serviceName`, `serviceType`, `sesameId`, `sesameNamespaceName`; pagination `page`
 
 ### `dce microservice-engine skoala list-cluster-storage-classes`
 
 - Summary: StorageClass 列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/storage_classes`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3964,7 +3951,7 @@ dce microservice-engine nacos list-service-instance \
 
 - Summary: List instances for a service in a hosted registry
 - HTTP: `GET /apis/skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/nacos/{nacosName}/services/{nacosService}/instances`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -3977,7 +3964,7 @@ dce microservice-engine nacos list-service-instance \
   - `--nacos-cluster-name` (query): 多个cluster的情况下以,隔开
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `hosts`; pagination `offset`
+- Output: list path `hosts`; pagination `page`
 - Example:
 
 ```
@@ -3994,19 +3981,19 @@ dce microservice-engine skoala list-hosted-registry-service-instances \
 
 - Summary: 网格实例列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/meshes`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `phase`, `id`, `meshVersion`; pagination `offset`
+- Output: list path `items`; columns `name`, `phase`, `id`, `meshVersion`; pagination `page`
 
 ### `dce microservice-engine skoala list-mesh-namespace-services`
 
 - Summary: 网格 Service 列表
 - HTTP: `GET /apis/skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/meshes/{meshId}/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4016,76 +4003,76 @@ dce microservice-engine skoala list-hosted-registry-service-instances \
   - `--service-name` (query): serviceName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `namespaceName`, `serviceName`, `serviceType`, `sesameId`; pagination `offset`
+- Output: list path `items`; columns `namespaceName`, `serviceName`, `serviceType`, `sesameId`; pagination `page`
 
 ### `dce microservice-engine skoala list-mesh-namespaces`
 
 - Summary: 网格 Namespace 列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/meshes/{meshId}/namespaces`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--mesh-id` (path, required): meshId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; pagination `offset`
+- Output: list path `items`; pagination `page`
 
 ### `dce microservice-engine skoala list-mysql`
 
 - Summary: 中间件 MySQL 实例列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/mysqls`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `id`, `address`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `address`; pagination `page`
 
 ### `dce microservice-engine skoala list-node-labels`
 
 - Summary: 节点标签列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/node_labels`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `nodeName`; pagination `offset`
+- Output: list path `items`; columns `nodeName`; pagination `page`
 
 ### `dce microservice-engine skoala list-prerequisite`
 
 - Summary: 环境前置条件检测
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/prerequisites/{prerequisite}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
-  - `--prerequisite` (path, required, one of: PREREQUISITE_UNSPECIFIED|InsightAgent|SkoalaInit|InsightTracing|MetalLb): prerequisite
+  - `--prerequisite` (path, required, one of: `PREREQUISITE_UNSPECIFIED` | `InsightAgent` | `SkoalaInit` | `InsightTracing` | `MetalLb`): prerequisite
 - Output: list path `items`; columns `chartVersion`, `clusterName`, `ok`
 
 ### `dce microservice-engine skoala list-redis`
 
 - Summary: 中间件 Redis 实例列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/redis`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `id`, `address`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`, `address`; pagination `page`
 
 ### `dce microservice-engine skoala list-registry-service-instances`
 
 - Summary: 注册中心中服务实例列表
 - HTTP: `GET /apis/skoala.io/v1alpha2/workspaces/{workspaceId}/registry/{registryId}/services/{serviceName}/instances`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4096,13 +4083,13 @@ dce microservice-engine skoala list-hosted-registry-service-instances \
   - `--instance-id` (query): instanceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `hosts`; pagination `offset`
+- Output: list path `hosts`; pagination `page`
 
 ### `dce microservice-engine skoala list-registry-services`
 
 - Summary: 注册中心中服务列表
 - HTTP: `GET /apis/skoala.io/v1alpha2/workspaces/{workspaceId}/clusters/{clusterName}/registry/{registryId}/services/gateway`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4117,19 +4104,19 @@ dce microservice-engine skoala list-hosted-registry-service-instances \
   - `--service-name` (query): serviceName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `isHosted`, `kubernetesClusterName`, `kubernetesNamespaceName`, `meshDeployType`, `meshId`, `meshName`; pagination `offset`
+- Output: list path `items`; columns `isHosted`, `kubernetesClusterName`, `kubernetesNamespaceName`, `meshDeployType`, `meshId`, `meshName`; pagination `page`
 
 ### `dce microservice-engine skoala list-workspace`
 
 - Summary: Workspace 列表
 - HTTP: `GET /apis/skoala.io/v1alpha1/workspaces`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--name` (query): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`, `id`; pagination `offset`
+- Output: list path `items`; columns `name`, `id`; pagination `page`
 
 ## Skoala-v1alpha3
 
@@ -4137,28 +4124,27 @@ dce microservice-engine skoala list-hosted-registry-service-instances \
 
 - Summary: 托管集群列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/clusters`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (query): workspaceId
   - `--cluster-name` (query): clusterName
-- Output: list path `cluster`; columns `name`, `id`, `clusterPhase`, `clusterProvider`, `version`
 
 ### `dce microservice-engine skoala-v1alpha3 list-all-gateways`
 
 - Summary: List gateways across workspaces
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/gateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (query): workspaceId
   - `--cluster-name` (query): clusterName
   - `--namespace-name` (query): namespaceName
-  - `--gateway-type` (query, default `GatewayType_UNSPECIFIED`, one of: GatewayType_UNSPECIFIED|GatewayType_Higress|GatewayType_Contour): - GatewayType_Higress: Higress网关
+  - `--gateway-type` (query, default `GatewayType_UNSPECIFIED`, one of: `GatewayType_UNSPECIFIED` | `GatewayType_Higress` | `GatewayType_Contour`): - GatewayType_Higress: Higress网关
   - `--gateway-name` (query): gatewayName
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `gatewayType`; pagination `offset`
+- Output: list path `items`; columns `gatewayType`; pagination `page`
 - Example:
 
 ```
@@ -4172,7 +4158,7 @@ dce microservice-engine skoala-v1alpha3 list-all-gateways \
 
 - Summary: Namespace 列表
 - HTTP: `GET /apis/skoala.io/v1alpha3/clusters/{clusterName}/namespaces`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--cluster-name` (path, required): clusterName
@@ -4180,36 +4166,36 @@ dce microservice-engine skoala-v1alpha3 list-all-gateways \
   - `--namespace-name` (query): namespaceName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `clusterName`, `namespaceName`, `workspaceId`, `workspaceName`; pagination `offset`
+- Output: list path `items`; columns `clusterName`, `namespaceName`, `workspaceId`, `workspaceName`; pagination `page`
 
 ### `dce microservice-engine skoala-v1alpha3 list-gateway-namespaces`
 
 - Summary: 获取网关命名空间列表以及状态
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/clusters/{clusterName}/gateway-namespaces`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (path, required): clusterName
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `namespaceName`, `status`; pagination `offset`
+- Output: list path `items`; columns `namespaceName`, `status`; pagination `page`
 
 ### `dce microservice-engine skoala-v1alpha3 list-gateways`
 
 - Summary: List gateways in a workspace
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha3/workspaces/{workspaceId}/gateways`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--cluster-name` (query): clusterName
   - `--namespace-name` (query): namespaceName
-  - `--gateway-type` (query, default `GatewayType_UNSPECIFIED`, one of: GatewayType_UNSPECIFIED|GatewayType_Higress|GatewayType_Contour): - GatewayType_Higress: Higress网关
+  - `--gateway-type` (query, default `GatewayType_UNSPECIFIED`, one of: `GatewayType_UNSPECIFIED` | `GatewayType_Higress` | `GatewayType_Contour`): - GatewayType_Higress: Higress网关
   - `--gateway-name` (query): gatewayName
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
-- Output: list path `items`; columns `gatewayType`; pagination `offset`
+- Output: list path `items`; columns `gatewayType`; pagination `page`
 - Example:
 
 ```
@@ -4222,7 +4208,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 权限点列表
 - HTTP: `GET /apis/skoala.io/v1alpha3/permissions`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (query): workspaceId
@@ -4234,7 +4220,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 创建插件
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4243,7 +4229,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 删除插件
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4253,18 +4239,17 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 插件详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
   - `--plugin-name` (path, required): 插件名称
-- Output: list path `address`
 
 ### `dce microservice-engine skoalaplugin get-rls-domain`
 
 - Summary: 限流插件的域名列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/rls/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4275,7 +4260,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 限流插件的域名限流规则详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/rls/{pluginName}/domain/{domain}/rule/{rlsRuleName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4287,22 +4272,22 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 插件列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
   - `--plugin-name` (query): 插件名称
-  - `--plugin-type` (query, default `JWT`, one of: JWT|AUTH|RATELIMIT|WASM|EXTPROC|UNDEFINE): 插件类型
-  - `--disabled` (query, default `PLUGIN_STATUS_TYPE_ALL`, one of: PLUGIN_STATUS_TYPE_ALL|PLUGIN_STATUS_TYPE_DISABLED|PLUGIN_STATUS_TYPE_ENABLED): disabled
+  - `--plugin-type` (query, default `JWT`, one of: `JWT` | `AUTH` | `RATELIMIT` | `WASM` | `EXTPROC` | `UNDEFINE`): 插件类型
+  - `--disabled` (query, default `PLUGIN_STATUS_TYPE_ALL`, one of: `PLUGIN_STATUS_TYPE_ALL` | `PLUGIN_STATUS_TYPE_DISABLED` | `PLUGIN_STATUS_TYPE_ENABLED`): disabled
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `createdAt`, `disabled`, `inCluster`, `pluginName`, `pluginType`, `updatedAt`; pagination `offset`
+- Output: list path `items`; columns `createdAt`, `disabled`, `inCluster`, `pluginName`, `pluginType`, `updatedAt`; pagination `page`
 
 ### `dce microservice-engine skoalaplugin list-rls-domain-rules`
 
 - Summary: 限流插件的域名限流规则列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/rls/{pluginName}/domain/{domain}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4314,7 +4299,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 更新插件使用情况
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/{pluginName}/usage`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4324,7 +4309,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 更新插件
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4334,7 +4319,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 更新插件状态
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/plugins/{pluginName}/status/{status}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4347,7 +4332,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 创建插件
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugins`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4356,7 +4341,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 创建插件模板
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugin-templates`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4365,7 +4350,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 删除插件
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugins/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4375,7 +4360,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 删除插件模板
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugin-templates/{pluginTemplateName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4385,18 +4370,17 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 插件详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugins/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
   - `--plugin-name` (path, required): 插件名称
-- Output: list path `usage`; columns `name`, `clusterName`, `meshInstance`, `namespaceName`, `needUpdate`, `resourceType`
 
 ### `dce microservice-engine skoalaplugintemplate get-plugin-template`
 
 - Summary: 插件模板详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugin-templates/{pluginTemplateName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4407,39 +4391,39 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 插件列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugins`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
   - `--plugin-name` (query): 插件名称
-  - `--plugin-type` (query, default `UNDEFINE`, one of: UNDEFINE|JWT|AUTH|RATELIMIT|WASM|EXTPROC): 插件类型
-  - `--disabled` (query, default `PLUGIN_STATUS_TYPE_ALL`, one of: PLUGIN_STATUS_TYPE_ALL|PLUGIN_STATUS_TYPE_DISABLED|PLUGIN_STATUS_TYPE_ENABLED): disabled
-  - `--create-type` (query, default `ALL_CREATE_TYPE`, one of: ALL_CREATE_TYPE|CUSTOM|TEMPLATE): createType
+  - `--plugin-type` (query, default `UNDEFINE`, one of: `UNDEFINE` | `JWT` | `AUTH` | `RATELIMIT` | `WASM` | `EXTPROC`): 插件类型
+  - `--disabled` (query, default `PLUGIN_STATUS_TYPE_ALL`, one of: `PLUGIN_STATUS_TYPE_ALL` | `PLUGIN_STATUS_TYPE_DISABLED` | `PLUGIN_STATUS_TYPE_ENABLED`): disabled
+  - `--create-type` (query, default `ALL_CREATE_TYPE`, one of: `ALL_CREATE_TYPE` | `CUSTOM` | `TEMPLATE`): createType
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `createType`, `createdAt`, `disabled`, `pluginName`, `pluginType`, `templateName`; pagination `offset`
+- Output: list path `items`; columns `createType`, `createdAt`, `disabled`, `pluginName`, `pluginType`, `templateName`; pagination `page`
 
 ### `dce microservice-engine skoalaplugintemplate list-plugin-template`
 
 - Summary: 插件模板列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugin-templates`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
   - `--plugin-template-name` (query): 插件名称
-  - `--plugin-type` (query, default `UNDEFINE`, one of: UNDEFINE|JWT|AUTH|RATELIMIT|WASM|EXTPROC): 插件类型
-  - `--disabled` (query, default `PLUGIN_STATUS_TYPE_ALL`, one of: PLUGIN_STATUS_TYPE_ALL|PLUGIN_STATUS_TYPE_DISABLED|PLUGIN_STATUS_TYPE_ENABLED): disabled
-  - `--template-type` (query, default `ALL`, one of: ALL|OWN|IMPORT): templateType
+  - `--plugin-type` (query, default `UNDEFINE`, one of: `UNDEFINE` | `JWT` | `AUTH` | `RATELIMIT` | `WASM` | `EXTPROC`): 插件类型
+  - `--disabled` (query, default `PLUGIN_STATUS_TYPE_ALL`, one of: `PLUGIN_STATUS_TYPE_ALL` | `PLUGIN_STATUS_TYPE_DISABLED` | `PLUGIN_STATUS_TYPE_ENABLED`): disabled
+  - `--template-type` (query, default `ALL`, one of: `ALL` | `OWN` | `IMPORT`): templateType
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `createdAt`, `describe`, `disabled`, `displayName`, `icon`, `pluginTemplateName`; pagination `offset`
+- Output: list path `items`; columns `createdAt`, `describe`, `disabled`, `displayName`, `icon`, `pluginTemplateName`; pagination `page`
 
 ### `dce microservice-engine skoalaplugintemplate update-plugin`
 
 - Summary: 更新插件
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugins/{pluginName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4449,7 +4433,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 更新插件模板
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugin-templates/{pluginTemplateName}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4461,7 +4445,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 总体概览实时数据
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/stats/gateway/basic`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4469,13 +4453,13 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
   - `--start-time` (query, int64): 请求开始时间,毫秒,优先级高
   - `--end-time` (query, int64): 请求结束时间,毫秒
   - `--interval` (query, int64): interval
-  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: TIME_UNIT_UNSPECIFIED|Day|Hour|Minute|Second|Millisecond): 时间单位
+  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: `TIME_UNIT_UNSPECIFIED` | `Day` | `Hour` | `Minute` | `Second` | `Millisecond`): 时间单位
 
 ### `dce microservice-engine statics gateway-overview-health`
 
 - Summary: 总体概览健康度数据
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/stats/gateway/health`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4483,25 +4467,23 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
   - `--start-time` (query, int64): 请求开始时间,毫秒,优先级高
   - `--end-time` (query, int64): 请求结束时间,毫秒
   - `--interval` (query, int64): 时间
-  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: TIME_UNIT_UNSPECIFIED|Day|Hour|Minute|Second|Millisecond): 时间单位
+  - `--unit` (query, default `TIME_UNIT_UNSPECIFIED`, one of: `TIME_UNIT_UNSPECIFIED` | `Day` | `Hour` | `Minute` | `Second` | `Millisecond`): 时间单位
   - `--completion` (query): 是否补全缺失参数
-- Output: list path `fail`; columns `gatewayName`
 
 ### `dce microservice-engine statics gateway-overview-info`
 
 - Summary: 总体概览基本信息
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/stats/gateway/info`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
-- Output: list path `errGatewayInfo`; columns `gatewayName`, `location`, `reason`
 
 ### `dce microservice-engine statics gateway-overview-list-in-workspace-gateway-names`
 
 - Summary: 总体概览网关名称列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/gateway/names`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4511,7 +4493,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 总体概览 API 排行数据
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/stats/gateway/rank/apinum`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4521,47 +4503,47 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 总体概览注册配置中心相关统计信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/statics/registries`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: pagination `offset`
+- Output: pagination `page`
 
 ### `dce microservice-engine statics get-statics-sentinel`
 
 - Summary: 总体概览 Sentinel 相关统计信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/statics/sentinels`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: pagination `offset`
+- Output: pagination `page`
 
 ### `dce microservice-engine statics list-stats-seata`
 
 - Summary: 总体概览 Seata 相关统计信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/stats/seatas`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: pagination `offset`
+- Output: pagination `page`
 
 ### `dce microservice-engine statics list-top10reg-srv`
 
 - Summary: 总体概览 Top 10 微服务统计信息
 - HTTP: `GET /apis/hive.skoala.io/v1alpha1/workspaces/{workspaceId}/statics/registries/services`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
-  - `--hosted-query` (query, default `ALL`, one of: ALL|NOT_HOSTED|HOSTED): - ALL: 全部
+  - `--hosted-query` (query, default `ALL`, one of: `ALL` | `NOT_HOSTED` | `HOSTED`): - ALL: 全部
 - Output: list path `items`; columns `registryName`, `serviceCount`
 
 ## Virtualhost
@@ -4570,7 +4552,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 检测域名
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/virtualhosts/check`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4581,7 +4563,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 创建域名
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/virtualhosts`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4593,7 +4575,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 删除域名
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/virtualhosts/{fqdn}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4606,7 +4588,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 域名详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/virtualhosts/{fqdn}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4614,13 +4596,12 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
   - `--namespace-name` (path, required): namespaceName
   - `--gateway-name` (path, required): gatewayName
   - `--fqdn` (path, required): fqdn
-- Output: list path `jwtProviders`; columns `default`, `jwtPluginName`
 
 ### `dce microservice-engine virtualhost list-virtualhost`
 
 - Summary: 域名列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/virtualhosts`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4630,13 +4611,13 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
   - `--fqdn` (query): 域名，支持模糊搜索
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `apiCount`, `enableAuth`, `enableExtProc`, `enableGlobalRateLimit`, `enableJWT`, `fqdn`; pagination `offset`
+- Output: list path `items`; columns `apiCount`, `enableAuth`, `enableExtProc`, `enableGlobalRateLimit`, `enableJWT`, `fqdn`; pagination `page`
 
 ### `dce microservice-engine virtualhost update-virtualhost`
 
 - Summary: 更新域名
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha1/workspaces/{workspaceId}/clusters/{clusterName}/namespaces/{namespaceName}/gateways/{gatewayName}/virtualhosts/{fqdn}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceId
@@ -4651,7 +4632,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 创建限流插件的域名限流规则
 - HTTP: `POST /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/ratelimit/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4660,7 +4641,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 删除限流插件的域名限流规则
 - HTTP: `DELETE /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/ratelimit/rules/{name}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4670,7 +4651,7 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 限流插件的域名限流规则详情
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/ratelimit/rules/{name}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
@@ -4681,33 +4662,33 @@ dce microservice-engine skoala-v1alpha3 list-gateways \
 
 - Summary: 限流插件的域名限流规则列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/ratelimit/rules`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
   - `--name` (query): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `name`; pagination `offset`
+- Output: list path `items`; columns `name`; pagination `page`
 
 ### `dce microservice-engine ratelimitrule global-ratelimit-rule-list-rls-domain-rules`
 
 - Summary: 限流插件的域名限流规则列表
 - HTTP: `GET /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/plugins/rls/{pluginName}/domain/{domain}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: none
 - Flags:
   - `--workspace-id` (path, required): workspaceID
   - `--plugin-name` (path, required): pluginName
   - `--domain` (path, required): domain
-  - `--rls-rule-type` (query, default `ALLRLSTYPE`, one of: ALLRLSTYPE|GENERICKV|REQUESTHEADER|IP): 限流规则类型
+  - `--rls-rule-type` (query, default `ALLRLSTYPE`, one of: `ALLRLSTYPE` | `GENERICKV` | `REQUESTHEADER` | `IP`): 限流规则类型
 - Output: list path `rules`; columns `name`, `rlsRuleType`
 
 ### `dce microservice-engine ratelimitrule global-ratelimit-rule-update-ratelimit-rule`
 
 - Summary: 更新限流插件的域名限流规则
 - HTTP: `PUT /apis/sesame.skoala.io/v1alpha2/workspaces/{workspaceId}/ratelimit/rules/{name}`
-- Auth: required
+- Auth: required; accepts: `Authorization (apiKey header Authorization)`
 - Body: required
 - Flags:
   - `--workspace-id` (path, required): workspaceID

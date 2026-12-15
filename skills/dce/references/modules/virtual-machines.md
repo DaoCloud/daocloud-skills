@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/virtnest/v0.21.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## Cluster
 
@@ -76,7 +78,7 @@
   - `--public` (query): Public is distinguish public projects and private projects.
   - `--page` (query, int32): Page requested.
   - `--page-size` (query, int32): Size per page.
-- Output: list path `items`; pagination `offset`
+- Output: list path `items`; pagination `page`
 
 ### `dce virtual-machines image list-registries`
 
@@ -90,7 +92,7 @@
   - `--page` (query, int32): Page requested.
   - `--page-size` (query, int32): Size per page.
   - `--public` (query): Public is distinguish public images and private images.
-- Output: list path `items`; columns `name`, `alias`, `host`; pagination `offset`
+- Output: list path `items`; columns `name`, `alias`, `host`; pagination `page`
 
 ### `dce virtual-machines image list-repositories`
 
@@ -108,7 +110,7 @@
   - `--page-size` (query, int32): Size per page.
   - `--public` (query): Public is distinguish public images and private images.
   - `--show-artifacts` (query): ShowArtifacts is to list artifacts of per image, default false.
-- Output: list path `items`; columns `name`; pagination `offset`
+- Output: list path `items`; columns `name`; pagination `page`
 
 ### `dce virtual-machines image list-secrets`
 
@@ -130,7 +132,6 @@
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `platformRoles`
 
 ## VM
 
@@ -276,7 +277,6 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `allowedOperation`
 
 ### `dce virtual-machines vm get-vm-disk-count`
 
@@ -339,10 +339,10 @@
   - `--page-size` (query, int32): pageSize
   - `--page` (query, int32): page
   - `--search` (query): search
-  - `--sort-by` (query, default `created_at`, one of: created_at|field_name): sortBy
-  - `--sort-dir` (query, default `desc`, one of: desc|asc): sortDir
+  - `--sort-by` (query, default `created_at`, one of: `created_at` | `field_name`): sortBy
+  - `--sort-dir` (query, default `desc`, one of: `desc` | `asc`): sortDir
   - `--namespace` (query): namespace
-- Output: list path `items`; columns `name`, `namespace`, `createdAt`, `description`, `restoreTime`, `status`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `createdAt`, `description`, `restoreTime`, `status`; pagination `page`
 
 ### `dce virtual-machines vm list-cluster-storage-classes`
 
@@ -365,13 +365,13 @@
   - `--page-size` (query, int32): pageSize
   - `--page` (query, int32): page
   - `--search` (query): search
-  - `--sort-by` (query, default `created_at`, one of: created_at|field_name): sortBy
-  - `--sort-dir` (query, default `desc`, one of: desc|asc): sortDir
+  - `--sort-by` (query, default `created_at`, one of: `created_at` | `field_name`): sortBy
+  - `--sort-dir` (query, default `desc`, one of: `desc` | `asc`): sortDir
   - `--namespace` (query): namespace
   - `--ip` (query): 支持ipv4地址，可以为空
   - `--os-family` (query): osFamily
-  - `--status` (query, default `all`, one of: all|running|processing|error|poweroff|migrating): status
-- Output: list path `items`; columns `name`, `namespace`, `cpu`, `createdAt`, `memory`, `migNodeSelector`; pagination `offset`
+  - `--status` (query, default `all`, one of: `all` | `running` | `processing` | `error` | `poweroff` | `migrating`): status
+- Output: list path `items`; columns `name`, `namespace`, `cpu`, `createdAt`, `memory`, `migNodeSelector`; pagination `page`
 
 ### `dce virtual-machines vm list-network-interfaces`
 
@@ -381,7 +381,6 @@
 - Body: none
 - Flags:
   - `--cluster` (path, required): cluster
-- Output: list path `interfaces`; columns `networkInterface`
 
 ### `dce virtual-machines vm list-system-images`
 
@@ -405,11 +404,11 @@
   - `--page-size` (query, int32): pageSize
   - `--page` (query, int32): page
   - `--name` (query): name
-  - `--level` (query, default `UNSPECIFIED`, one of: UNSPECIFIED|Normal|Warning): - UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return.
+  - `--level` (query, default `UNSPECIFIED`, one of: `UNSPECIFIED` | `Normal` | `Warning`): - UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return.
   - `--resource.group` (query): resource.group
   - `--resource.version` (query): resource.version
   - `--resource.kind` (query): resource.kind
-- Output: list path `items`; columns `name`, `component`, `detail`, `level`, `time`; pagination `offset`
+- Output: list path `items`; columns `name`, `component`, `detail`, `level`, `time`; pagination `page`
 
 ### `dce virtual-machines vm list-vm-networks`
 
@@ -436,7 +435,7 @@
   - `--snapshot-name` (path, required): snapshotName
   - `--page-size` (query, int32): pageSize
   - `--page` (query, int32): page
-- Output: list path `items`; columns `name`, `complete`, `createdAt`, `description`, `lastRestore`, `restoreTime`; pagination `offset`
+- Output: list path `items`; columns `name`, `complete`, `createdAt`, `description`, `lastRestore`, `restoreTime`; pagination `page`
 
 ### `dce virtual-machines vm list-vm-snapshots`
 
@@ -451,7 +450,7 @@
   - `--page-size` (query, int32): pageSize
   - `--page` (query, int32): page
   - `--search` (query): search
-- Output: list path `items`; columns `name`, `namespace`, `createdAt`, `description`, `restoreTime`, `status`; pagination `offset`
+- Output: list path `items`; columns `name`, `namespace`, `createdAt`, `description`, `restoreTime`, `status`; pagination `page`
 
 ### `dce virtual-machines vm list-vm-storages`
 
@@ -466,7 +465,7 @@
   - `--page-size` (query, int32): pageSize
   - `--page` (query, int32): page
   - `--search` (query): search
-- Output: list path `items`; columns `name`, `type`, `allowExpand`, `capacity`, `hotpluggable`, `pvAccessMode`; pagination `offset`
+- Output: list path `items`; columns `name`, `type`, `allowExpand`, `capacity`, `hotpluggable`, `pvAccessMode`; pagination `page`
 
 ### `dce virtual-machines vm live-migrate-status`
 
@@ -595,7 +594,6 @@
 - Body: none
 - Flags:
   - `--name` (path, required): name
-- Output: list path `gpus`; columns `type`, `count`, `deviceName`
 
 ### `dce virtual-machines vmtemplate get-vm-template-count`
 
@@ -615,9 +613,9 @@
   - `--page-size` (query, int32): pageSize
   - `--page` (query, int32): page
   - `--search` (query): search
-  - `--sort-by` (query, default `UNSPECIFIED`, one of: UNSPECIFIED|created_at|field_name): - UNSPECIFIED: Unspecified is default, no sorting.
-  - `--sort-dir` (query, default `desc`, one of: desc|asc): sortDir
-- Output: list path `items`; columns `name`, `type`, `cpu`, `createdAt`, `memory`, `osFamily`; pagination `offset`
+  - `--sort-by` (query, default `UNSPECIFIED`, one of: `UNSPECIFIED` | `created_at` | `field_name`): - UNSPECIFIED: Unspecified is default, no sorting.
+  - `--sort-dir` (query, default `desc`, one of: `desc` | `asc`): sortDir
+- Output: list path `items`; columns `name`, `type`, `cpu`, `createdAt`, `memory`, `osFamily`; pagination `page`
 
 ### `dce virtual-machines vmtemplate update-custom-resource`
 

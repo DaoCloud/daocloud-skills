@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/gmagpie/v0.13.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## Fee
 
@@ -22,7 +24,7 @@
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
-- Output: list path `items`; columns `cluster`, `nodeCount`; pagination `offset`
+- Output: list path `items`; columns `cluster`, `nodeCount`; pagination `page`
 - Example:
 
 ```
@@ -43,7 +45,7 @@ dce operations-management fee list-clusters-fee --start 2026-05-01 --end 2026-05
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
   - `--workspace` (query): Filter by workspace name or ID
-- Output: list path `items`; columns `namespace`, `cluster`, `podCount`, `workspace`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `cluster`, `podCount`, `workspace`; pagination `page`
 - Example:
 
 ```
@@ -64,7 +66,7 @@ dce operations-management fee list-namespaces-fee --start 2026-05-01 --end 2026-
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
   - `--cluster` (query): Filter by cluster name or ID
-- Output: list path `items`; columns `type`, `cluster`, `ip`, `node`; pagination `offset`
+- Output: list path `items`; columns `type`, `cluster`, `ip`, `node`; pagination `page`
 - Example:
 
 ```
@@ -87,7 +89,7 @@ dce operations-management fee list-nodes-fee --start 2026-05-01 --end 2026-05-28
   - `--workspace` (query): Filter by workspace name or ID
   - `--namespace` (query): Filter by namespace
   - `--cluster` (query): Filter by cluster name or ID
-- Output: list path `items`; columns `namespace`, `cluster`, `pod`, `workspace`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `cluster`, `pod`, `workspace`; pagination `page`
 - Example:
 
 ```
@@ -107,7 +109,7 @@ dce operations-management fee list-pods-fee --workspace <workspace> --search app
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
-- Output: list path `items`; columns `namespaceCount`, `podCount`, `workspace`; pagination `offset`
+- Output: list path `items`; columns `namespaceCount`, `podCount`, `workspace`; pagination `page`
 - Example:
 
 ```
@@ -155,7 +157,6 @@ dce operations-management fee list-workspaces-fee --start 2026-05-01 --end 2026-
 - Auth: required
 - Body: none
 - Flags: none
-- Output: list path `gpuPrice`; columns `model`, `price`
 
 ## Report
 
@@ -171,7 +172,7 @@ dce operations-management fee list-workspaces-fee --start 2026-05-01 --end 2026-
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
-- Output: list path `items`; columns `cluster`, `critical`, `info`, `ip`, `node`, `total`; pagination `offset`
+- Output: list path `items`; columns `cluster`, `critical`, `info`, `ip`, `node`, `total`; pagination `page`
 - Example:
 
 ```
@@ -191,7 +192,7 @@ dce operations-management report list-alarms --start 2026-05-01 --end 2026-05-28
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
-- Output: list path `items`; columns `event`, `resourceType`, `total`; pagination `offset`
+- Output: list path `items`; columns `event`, `resourceType`, `total`; pagination `page`
 - Example:
 
 ```
@@ -211,7 +212,7 @@ dce operations-management report list-audit-resources --start 2026-05-01 --end 2
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
-- Output: list path `items`; columns `failed`, `success`, `total`, `username`; pagination `offset`
+- Output: list path `items`; columns `failed`, `success`, `total`, `username`; pagination `page`
 - Example:
 
 ```
@@ -231,7 +232,7 @@ dce operations-management report list-audit-users --start 2026-05-01 --end 2026-
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
-- Output: list path `items`; columns `cluster`, `nodeCount`; pagination `offset`
+- Output: list path `items`; columns `cluster`, `nodeCount`; pagination `page`
 - Example:
 
 ```
@@ -252,7 +253,7 @@ dce operations-management report list-clusters --start 2026-05-01 --end 2026-05-
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
   - `--workspace` (query): Filter by workspace name or ID
-- Output: list path `items`; columns `namespace`, `cluster`, `podCount`, `workspace`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `cluster`, `podCount`, `workspace`; pagination `page`
 - Example:
 
 ```
@@ -273,7 +274,7 @@ dce operations-management report list-namespaces --start 2026-05-01 --end 2026-0
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
   - `--cluster` (query): Filter by cluster name or ID
-- Output: list path `items`; columns `type`, `cluster`, `ip`, `node`; pagination `offset`
+- Output: list path `items`; columns `type`, `cluster`, `ip`, `node`; pagination `page`
 - Example:
 
 ```
@@ -296,7 +297,7 @@ dce operations-management report list-nodes --start 2026-05-01 --end 2026-05-28 
   - `--workspace` (query): Filter by workspace name or ID
   - `--namespace` (query): Filter by namespace
   - `--cluster` (query): Filter by cluster name or ID
-- Output: list path `items`; columns `namespace`, `cluster`, `pod`, `workspace`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `cluster`, `pod`, `workspace`; pagination `page`
 - Example:
 
 ```
@@ -316,7 +317,7 @@ dce operations-management report list-pods --workspace <workspace> --search app 
   - `--page` (query, default `1`, int32): Page is current page.
   - `--page-size` (query, default `20`, int32): Number of results per page
   - `--search` (query): Fuzzy search keyword
-- Output: list path `items`; columns `namespaceCount`, `podCount`, `workspace`; pagination `offset`
+- Output: list path `items`; columns `namespaceCount`, `podCount`, `workspace`; pagination `page`
 - Example:
 
 ```

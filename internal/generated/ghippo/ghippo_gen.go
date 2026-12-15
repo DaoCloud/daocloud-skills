@@ -3,12 +3,11 @@
 package ghippo
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/lathe-cli/lathe/pkg/runtime"
+	"github.com/spf13/cobra"
 )
 
-const generatedSchemaVersion = 17
+const generatedSchemaVersion = 27
 
 func Mount(root *cobra.Command) error {
 	if err := runtime.AssertSchema(generatedSchemaVersion); err != nil {
@@ -25,38 +24,65 @@ func MountFlat(root *cobra.Command) error {
 }
 
 var Specs = []runtime.CommandSpec{
-	{
+	runtime.CommandSpec{
 		Group:       "About",
 		Use:         "list-developers",
 		Short:       "About_ListDevelopers",
 		OperationID: "About_ListDevelopers",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/about/developers",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "message"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "message"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "About",
 		Use:         "list-g-product-versions",
 		Short:       "About_ListGProductVersions",
 		OperationID: "About_ListGProductVersions",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/about/versions",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "version"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "version"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "About",
 		Use:         "list-open-sources",
 		Short:       "About_ListOpenSources",
 		OperationID: "About_ListOpenSources",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/about/opensources",
-		Params: []runtime.ParamSpec{
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page: 当前页码，默认值为1 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "每页数量,默认为 10 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page: 当前页码，默认值为1 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "每页数量,默认为 10 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "license"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "license"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "certify-check",
 		Short:       "Account_CertifyCheck",
@@ -65,10 +91,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/certify/check",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"certOrder": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"certOrder": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "certify-init",
 		Short:       "Account_CertifyInit",
@@ -77,10 +108,20 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/certify",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"certName": &runtime.SchemaSpec{Type: "string"}, "certNo": &runtime.SchemaSpec{Type: "string"}, "certType": &runtime.SchemaSpec{Type: "string", Enum: []string{"AliPay", "WeChat"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"certName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "certNo": &runtime.SchemaSpec{
+					Type: "string",
+				}, "certType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"AliPay", "WeChat"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "create-access-token",
 		Short:       "Account_CreateAccessToken",
@@ -89,10 +130,17 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/accesstoken",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"expiredAt": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"expiredAt": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "create-ssh-key",
 		Short:       "Account_CreateSSHKey",
@@ -101,33 +149,58 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/sshkeys",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"expiredAt": &runtime.SchemaSpec{Type: "string"}, "publicKey": &runtime.SchemaSpec{Type: "string"}, "sshKeyName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"expiredAt": &runtime.SchemaSpec{
+					Type: "string",
+				}, "publicKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sshKeyName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "delete-access-token",
 		Short:       "Account_DeleteAccessToken",
 		OperationID: "Account_DeleteAccessToken",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/accesstokens/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "delete-ssh-key",
 		Short:       "Account_DeleteSSHKey",
 		OperationID: "Account_DeleteSSHKey",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/sshkeys/{sshkeyId}",
-		Params: []runtime.ParamSpec{
-			{Name: "sshkeyId", Flag: "sshkey-id", In: "path", GoType: "string", Help: "sshkeyId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "id", Flag: "id", In: "query", GoType: "string", Help: "id (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "sshkeyId",
+			Flag:     "sshkey-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "sshkeyId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "id",
+			Flag:   "id",
+			In:     "query",
+			GoType: "string",
+			Help:   "id (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "get-certify-info",
 		Short:       "Account_GetCertifyInfo",
@@ -135,16 +208,18 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/certify",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "get-global-permissions",
 		Short:       "Account_GetGlobalPermissions",
 		OperationID: "Account_GetGlobalPermissions",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/global-permissions",
-		Output:      runtime.OutputHints{ListPath: "permissions"},
+		Output: runtime.OutputHints{
+			ListPath: "permissions",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "get-user",
 		Aliases:     []string{"describe-user"},
@@ -153,25 +228,31 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "list-access-tokens",
 		Short:       "Account_ListAccessTokens",
 		OperationID: "Account_ListAccessTokens",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/accesstokens",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "createdAt", "expiredAt", "updatedAt"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "createdAt", "expiredAt", "updatedAt"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "list-ssh-keys",
 		Short:       "Account_ListSSHKeys",
 		OperationID: "Account_ListSSHKeys",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/sshkeys",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "createdAt", "expiredAt", "publicKey", "sshKeyName", "updatedAt"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "createdAt", "expiredAt", "publicKey", "sshKeyName", "updatedAt"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "password-description",
 		Short:       "Account_PasswordDescription",
@@ -179,7 +260,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/password-description",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "set-current-user-password",
 		Short:       "Account_SetCurrentUserPassword",
@@ -188,10 +269,17 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/set-password",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"newPassword": &runtime.SchemaSpec{Type: "string"}, "oldPassword": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"newPassword": &runtime.SchemaSpec{
+					Type: "string",
+				}, "oldPassword": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "update-email",
 		Short:       "Account_UpdateEmail",
@@ -200,10 +288,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/email",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"email": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"email": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "update-language",
 		Short:       "Account_UpdateLanguage",
@@ -212,10 +305,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/language",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"locale": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"locale": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "update-password",
 		Short:       "Account_UpdatePassword",
@@ -224,10 +322,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/password",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "update-phone",
 		Short:       "Account_UpdatePhone",
@@ -236,25 +339,47 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/phone",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"countryCode": &runtime.SchemaSpec{Type: "string"}, "phone": &runtime.SchemaSpec{Type: "string"}, "verificationCode": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"countryCode": &runtime.SchemaSpec{
+					Type: "string",
+				}, "phone": &runtime.SchemaSpec{
+					Type: "string",
+				}, "verificationCode": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "update-ssh-key",
 		Short:       "Account_UpdateSSHKey",
 		OperationID: "Account_UpdateSSHKey",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/sshkeys/{sshkeyId}",
-		Params: []runtime.ParamSpec{
-			{Name: "sshkeyId", Flag: "sshkey-id", In: "path", GoType: "string", Help: "sshkeyId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "sshkeyId",
+			Flag:     "sshkey-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "sshkeyId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"publicKey": &runtime.SchemaSpec{Type: "string"}, "sshKeyName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"publicKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sshKeyName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Account",
 		Use:         "update-user-first-and-last-name",
 		Short:       "Account_UpdateUserFirstAndLastName",
@@ -263,10 +388,17 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/current-user/name",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"firstname": &runtime.SchemaSpec{Type: "string"}, "lastname": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"firstname": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lastname": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "clear-audits-now",
 		Short:       "Audit_ClearAuditsNow",
@@ -275,10 +407,16 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/clear",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "clear-kube-audits-now",
 		Short:       "Audit_ClearKubeAuditsNow",
@@ -287,103 +425,268 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/kube/clear",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "export-audits",
 		Short:       "Audit_ExportAudits",
 		OperationID: "Audit_ExportAudits",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/export",
-		Params: []runtime.ParamSpec{
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
-			{Name: "auditName", Flag: "audit-name", In: "query", GoType: "string", Help: "auditName (query)", Required: false},
-			{Name: "sourceType", Flag: "source-type", In: "query", GoType: "string", Help: "sourceType (query)", Required: false},
-			{Name: "sourceName", Flag: "source-name", In: "query", GoType: "string", Help: "sourceName (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "gproduct", Flag: "gproduct", In: "query", GoType: "string", Help: "gproduct (query)", Required: false},
-			{Name: "status", Flag: "status", In: "query", GoType: "string", Help: "status (query, one of: all|succeeded|failed)", Required: false, Default: "all", Enum: []string{"all", "succeeded", "failed"}},
-			{Name: "searchType", Flag: "search-type", In: "query", GoType: "string", Help: "searchType (query, one of: fuzzy|exact)", Required: false, Default: "fuzzy", Enum: []string{"fuzzy", "exact"}},
-			{Name: "searchUser", Flag: "search-user", In: "query", GoType: "string", Help: "searchUser (query)", Required: false},
-			{Name: "exportType", Flag: "export-type", In: "query", GoType: "string", Help: "exportType (query, one of: Csv|Excel)", Required: false, Default: "Csv", Enum: []string{"Csv", "Excel"}},
-		},
-		Output: runtime.OutputHints{ListPath: "extensions", DefaultColumns: []string{"@type"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}, runtime.ParamSpec{
+			Name:   "auditName",
+			Flag:   "audit-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "auditName (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceType",
+			Flag:   "source-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceType (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceName",
+			Flag:   "source-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "gproduct",
+			Flag:   "gproduct",
+			In:     "query",
+			GoType: "string",
+			Help:   "gproduct (query)",
+		}, runtime.ParamSpec{
+			Name:    "status",
+			Flag:    "status",
+			In:      "query",
+			GoType:  "string",
+			Help:    "status (query, one of: all|succeeded|failed)",
+			Default: "all",
+			Enum:    []string{"all", "succeeded", "failed"},
+		}, runtime.ParamSpec{
+			Name:    "searchType",
+			Flag:    "search-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "searchType (query, one of: fuzzy|exact)",
+			Default: "fuzzy",
+			Enum:    []string{"fuzzy", "exact"},
+		}, runtime.ParamSpec{
+			Name:   "searchUser",
+			Flag:   "search-user",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchUser (query)",
+		}, runtime.ParamSpec{
+			Name:    "exportType",
+			Flag:    "export-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "exportType (query, one of: Csv|Excel)",
+			Default: "Csv",
+			Enum:    []string{"Csv", "Excel"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "export-kube-audits",
 		Short:       "Audit_ExportKubeAudits",
 		OperationID: "Audit_ExportKubeAudits",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/kube/export",
-		Params: []runtime.ParamSpec{
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
-			{Name: "auditName", Flag: "audit-name", In: "query", GoType: "string", Help: "auditName (query)", Required: false},
-			{Name: "sourceType", Flag: "source-type", In: "query", GoType: "string", Help: "sourceType (query)", Required: false},
-			{Name: "sourceName", Flag: "source-name", In: "query", GoType: "string", Help: "sourceName (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "status", Flag: "status", In: "query", GoType: "string", Help: "status (query, one of: all|succeeded|failed)", Required: false, Default: "all", Enum: []string{"all", "succeeded", "failed"}},
-			{Name: "searchType", Flag: "search-type", In: "query", GoType: "string", Help: "searchType (query, one of: fuzzy|exact)", Required: false, Default: "fuzzy", Enum: []string{"fuzzy", "exact"}},
-			{Name: "searchUser", Flag: "search-user", In: "query", GoType: "string", Help: "searchUser (query)", Required: false},
-			{Name: "exportType", Flag: "export-type", In: "query", GoType: "string", Help: "exportType (query, one of: Csv|Excel)", Required: false, Default: "Csv", Enum: []string{"Csv", "Excel"}},
-		},
-		Output: runtime.OutputHints{ListPath: "extensions", DefaultColumns: []string{"@type"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}, runtime.ParamSpec{
+			Name:   "auditName",
+			Flag:   "audit-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "auditName (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceType",
+			Flag:   "source-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceType (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceName",
+			Flag:   "source-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:    "status",
+			Flag:    "status",
+			In:      "query",
+			GoType:  "string",
+			Help:    "status (query, one of: all|succeeded|failed)",
+			Default: "all",
+			Enum:    []string{"all", "succeeded", "failed"},
+		}, runtime.ParamSpec{
+			Name:    "searchType",
+			Flag:    "search-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "searchType (query, one of: fuzzy|exact)",
+			Default: "fuzzy",
+			Enum:    []string{"fuzzy", "exact"},
+		}, runtime.ParamSpec{
+			Name:   "searchUser",
+			Flag:   "search-user",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchUser (query)",
+		}, runtime.ParamSpec{
+			Name:    "exportType",
+			Flag:    "export-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "exportType (query, one of: Csv|Excel)",
+			Default: "Csv",
+			Enum:    []string{"Csv", "Excel"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "external-audit",
 		Short:       "来自外部传递进来的审计日志，用于不经过apiserver的请求，例如直接请求keycloak的请求，由前端埋点调用",
 		OperationID: "Audit_ExternalAudit",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/audits/external",
-		Params: []runtime.ParamSpec{
-			{Name: "externalType", Flag: "external-type", In: "query", GoType: "string", Help: "externalType (query, one of: loginFailed|forgetPassword|resetPassword)", Required: false, Default: "loginFailed", Enum: []string{"loginFailed", "forgetPassword", "resetPassword"}},
-			{Name: "resourceName", Flag: "resource-name", In: "query", GoType: "string", Help: "resourceName (query)", Required: false},
-			{Name: "code", Flag: "code", In: "query", GoType: "int64", Help: "code (query, int32)", Required: false, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "externalType",
+			Flag:    "external-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "externalType (query, one of: loginFailed|forgetPassword|resetPassword)",
+			Default: "loginFailed",
+			Enum:    []string{"loginFailed", "forgetPassword", "resetPassword"},
+		}, runtime.ParamSpec{
+			Name:   "resourceName",
+			Flag:   "resource-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "code",
+			Flag:   "code",
+			In:     "query",
+			GoType: "int64",
+			Help:   "code (query, int32)",
+			Format: "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "get-audit-detail",
 		Short:       "Audit_GetAuditDetail",
 		OperationID: "Audit_GetAuditDetail",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "get-audit-resource-report",
 		Short:       "Audit_GetAuditResourceReport",
 		OperationID: "Audit_GetAuditResourceReport",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/audits/reports/resources",
-		Params: []runtime.ParamSpec{
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"Count", "EventName", "ResourceType"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"Count", "EventName", "ResourceType"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "get-audit-user-report",
 		Short:       "Audit_GetAuditUserReport",
 		OperationID: "Audit_GetAuditUserReport",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/audits/reports/users",
-		Params: []runtime.ParamSpec{
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"FailedCount", "SuccessCount", "TotalCount", "UserName"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"FailedCount", "SuccessCount", "TotalCount", "UserName"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "get-auto-clear-audit-time",
 		Short:       "Audit_GetAutoClearAuditTime",
@@ -391,29 +694,40 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/audits/clear",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "get-export-uri",
 		Short:       "Audit_GetExportURI",
 		OperationID: "Audit_GetExportURI",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/export/uri",
-		Params: []runtime.ParamSpec{
-			{Name: "module", Flag: "module", In: "query", GoType: "string", Help: "module (query, one of: audit|kube_audit)", Required: false, Default: "audit", Enum: []string{"audit", "kube_audit"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "module",
+			Flag:    "module",
+			In:      "query",
+			GoType:  "string",
+			Help:    "module (query, one of: audit|kube_audit)",
+			Default: "audit",
+			Enum:    []string{"audit", "kube_audit"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "get-kube-audit-detail",
 		Short:       "Audit_GetKubeAuditDetail",
 		OperationID: "Audit_GetKubeAuditDetail",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/kube/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "get-limit-range-time",
 		Short:       "Audit_GetLimitRangeTime",
@@ -421,7 +735,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/audits/limit-range",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "list-audits",
 		Aliases:     []string{"ls-audit"},
@@ -430,65 +744,266 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Audit_ListAudits",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits",
-		Params: []runtime.ParamSpec{
-			{Name: "auditName", Flag: "audit-name", In: "query", GoType: "string", Help: "auditName (query)", Required: false},
-			{Name: "sourceType", Flag: "source-type", In: "query", GoType: "string", Help: "sourceType (query)", Required: false},
-			{Name: "sourceName", Flag: "source-name", In: "query", GoType: "string", Help: "sourceName (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "status", Flag: "status", In: "query", GoType: "string", Help: "status (query, one of: all|succeeded|failed)", Required: false, Default: "all", Enum: []string{"all", "succeeded", "failed"}},
-			{Name: "searchType", Flag: "search-type", In: "query", GoType: "string", Help: "searchType (query, one of: fuzzy|exact)", Required: false, Default: "fuzzy", Enum: []string{"fuzzy", "exact"}},
-			{Name: "searchUser", Flag: "search-user", In: "query", GoType: "string", Help: "searchUser (query)", Required: false},
-			{Name: "gproduct", Flag: "gproduct", In: "query", GoType: "string", Help: "gproduct (query)", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "auditName",
+			Flag:   "audit-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "auditName (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceType",
+			Flag:   "source-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceType (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceName",
+			Flag:   "source-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:    "status",
+			Flag:    "status",
+			In:      "query",
+			GoType:  "string",
+			Help:    "status (query, one of: all|succeeded|failed)",
+			Default: "all",
+			Enum:    []string{"all", "succeeded", "failed"},
+		}, runtime.ParamSpec{
+			Name:    "searchType",
+			Flag:    "search-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "searchType (query, one of: fuzzy|exact)",
+			Default: "fuzzy",
+			Enum:    []string{"fuzzy", "exact"},
+		}, runtime.ParamSpec{
+			Name:   "searchUser",
+			Flag:   "search-user",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchUser (query)",
+		}, runtime.ParamSpec{
+			Name:   "gproduct",
+			Flag:   "gproduct",
+			In:     "query",
+			GoType: "string",
+			Help:   "gproduct (query)",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "auditName", "client", "clusterName", "createdAt", "gproduct"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "auditName", "client", "clusterName", "createdAt", "gproduct"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "list-csp-audits",
 		Short:       "Audit_ListCSPAudits",
 		OperationID: "Audit_ListCSPAudits",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/csp-audits",
-		Params: []runtime.ParamSpec{
-			{Name: "accountName", Flag: "account-name", In: "query", GoType: "string", Help: "accountName (query)", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
-			{Name: "gproduct", Flag: "gproduct", In: "query", GoType: "string", Help: "gproduct (query)", Required: false},
-			{Name: "resourceType", Flag: "resource-type", In: "query", GoType: "string", Help: "resourceType (query)", Required: false},
-			{Name: "resourceName", Flag: "resource-name", In: "query", GoType: "string", Help: "resourceName (query)", Required: false},
-			{Name: "verb", Flag: "verb", In: "query", GoType: "string", Help: "verb (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "accountName",
+			Flag:   "account-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "accountName (query)",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}, runtime.ParamSpec{
+			Name:   "gproduct",
+			Flag:   "gproduct",
+			In:     "query",
+			GoType: "string",
+			Help:   "gproduct (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceType",
+			Flag:   "resource-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceType (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceName",
+			Flag:   "resource-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "verb",
+			Flag:   "verb",
+			In:     "query",
+			GoType: "string",
+			Help:   "verb (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"createdAt", "gproduct", "ip", "operator", "resourceName", "resourceType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"createdAt", "gproduct", "ip", "operator", "resourceName", "resourceType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "list-kube-audits",
 		Short:       "Audit_ListKubeAudits",
 		OperationID: "Audit_ListKubeAudits",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/kube",
-		Params: []runtime.ParamSpec{
-			{Name: "auditName", Flag: "audit-name", In: "query", GoType: "string", Help: "auditName (query)", Required: false},
-			{Name: "sourceType", Flag: "source-type", In: "query", GoType: "string", Help: "sourceType (query)", Required: false},
-			{Name: "sourceName", Flag: "source-name", In: "query", GoType: "string", Help: "sourceName (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "status", Flag: "status", In: "query", GoType: "string", Help: "status (query, one of: all|succeeded|failed)", Required: false, Default: "all", Enum: []string{"all", "succeeded", "failed"}},
-			{Name: "searchType", Flag: "search-type", In: "query", GoType: "string", Help: "searchType (query, one of: fuzzy|exact)", Required: false, Default: "fuzzy", Enum: []string{"fuzzy", "exact"}},
-			{Name: "searchUser", Flag: "search-user", In: "query", GoType: "string", Help: "searchUser (query)", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "auditName",
+			Flag:   "audit-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "auditName (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceType",
+			Flag:   "source-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceType (query)",
+		}, runtime.ParamSpec{
+			Name:   "sourceName",
+			Flag:   "source-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "sourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:    "status",
+			Flag:    "status",
+			In:      "query",
+			GoType:  "string",
+			Help:    "status (query, one of: all|succeeded|failed)",
+			Default: "all",
+			Enum:    []string{"all", "succeeded", "failed"},
+		}, runtime.ParamSpec{
+			Name:    "searchType",
+			Flag:    "search-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "searchType (query, one of: fuzzy|exact)",
+			Default: "fuzzy",
+			Enum:    []string{"fuzzy", "exact"},
+		}, runtime.ParamSpec{
+			Name:   "searchUser",
+			Flag:   "search-user",
+			In:     "query",
+			GoType: "string",
+			Help:   "searchUser (query)",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "auditName", "client", "clusterName", "createdAt", "ip"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "auditName", "client", "clusterName", "createdAt", "ip"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "set-auto-clear-audit-setting",
 		Short:       "Audit_SetAutoClearAuditSetting",
@@ -497,10 +1012,16 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/set-auto-clear",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Audit",
 		Use:         "set-auto-clear-kube-audit-setting",
 		Short:       "Audit_SetAutoClearKubeAuditSetting",
@@ -509,10 +1030,16 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha3/audits/set-auto-clear/kube",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"days": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Client",
 		Use:         "create-client",
 		Short:       "Client_CreateClient",
@@ -521,59 +1048,97 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/clients",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"baseUrl": &runtime.SchemaSpec{Type: "string"}, "clientId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"baseUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Client",
 		Use:         "delete-client",
 		Short:       "Client_DeleteClient",
 		OperationID: "Client_DeleteClient",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/clients/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Client",
 		Use:         "get-client",
 		Short:       "Client_GetClient",
 		OperationID: "Client_GetClient",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/clients/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Client",
 		Use:         "list-clients",
 		Short:       "Client_ListClients",
 		OperationID: "Client_ListClients",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/clients",
-		Params: []runtime.ParamSpec{
-			{Name: "clientId", Flag: "client-id", In: "query", GoType: "string", Help: "clientId (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "clientId",
+			Flag:   "client-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "clientId (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "baseUrl", "clientId", "secret"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "baseUrl", "clientId", "secret"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Client",
 		Use:         "update-client",
 		Short:       "Client_UpdateClient",
 		OperationID: "Client_UpdateClient",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/clients/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"baseUrl": &runtime.SchemaSpec{Type: "string"}, "clientId": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"baseUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Domain",
 		Use:         "create-domain",
 		Short:       "Domain_CreateDomain",
@@ -582,41 +1147,69 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/domain",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"alipayPublicKey": &runtime.SchemaSpec{Type: "string"}, "appId": &runtime.SchemaSpec{Type: "string"}, "appPrivateKey": &runtime.SchemaSpec{Type: "string"}, "isProduction": &runtime.SchemaSpec{Type: "boolean"}, "name": &runtime.SchemaSpec{Type: "string"}, "subject": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"alipayPublicKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "appId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "appPrivateKey": &runtime.SchemaSpec{
+					Type: "string",
+				}, "isProduction": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "subject": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "FeatureGate",
 		Use:         "list-feature-gates",
 		Short:       "FeatureGate_ListFeatureGates",
 		OperationID: "FeatureGate_ListFeatureGates",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/feature-gate",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "description", "enabled"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "description", "enabled"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "GProductLicenses",
 		Use:         "delete-g-product-licenses",
 		Short:       "GProductLicenses_DeleteGProductLicenses",
 		OperationID: "GProductLicenses_DeleteGProductLicenses",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/gproduct-licenses/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "GProductLicenses",
 		Use:         "get-g-product-licenses",
 		Short:       "GProductLicenses_GetGProductLicenses",
 		OperationID: "GProductLicenses_GetGProductLicenses",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/gproduct-licenses/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "GProductLicenses",
 		Use:         "get-g-product-licenses-esn",
 		Short:       "GProductLicenses_GetGProductLicensesESN",
@@ -624,16 +1217,15 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/gproduct-licenses/esn",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "GProductLicenses",
 		Use:         "get-g-product-licenses-expired",
 		Short:       "GProductLicenses_GetGProductLicensesExpired",
 		OperationID: "GProductLicenses_GetGProductLicensesExpired",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/gproduct-licenses/expired",
-		Output:      runtime.OutputHints{ListPath: "expireSoonLicenses", DefaultColumns: []string{"name", "id", "expiredAt", "level", "module", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "GProductLicenses",
 		Use:         "get-g-product-licenses-yaml",
 		Short:       "GProductLicenses_GetGProductLicensesYaml",
@@ -641,7 +1233,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/gproduct-licenses/yaml",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "GProductLicenses",
 		Use:         "update-g-product-licenses",
 		Short:       "GProductLicenses_UpdateGProductLicenses",
@@ -650,23 +1242,38 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/gproduct-licenses",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"yaml": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"yaml": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "licenses", DefaultColumns: []string{"name", "id", "expiredAt", "level", "module", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "add-user-to-group",
 		Short:       "Group_AddUserToGroup",
 		OperationID: "Group_AddUserToGroup",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}/members/{userId}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "userId", Flag: "user-id", In: "path", GoType: "string", Help: "userId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "userId",
+			Flag:     "user-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "userId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "create-group",
 		Short:       "Create a user group",
@@ -676,33 +1283,56 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "delete-group",
 		Short:       "Delete a user group",
 		OperationID: "Group_DeleteGroup",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "delete-user-from-group",
 		Short:       "Group_DeleteUserFromGroup",
 		OperationID: "Group_DeleteUserFromGroup",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}/members/{userId}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "userId", Flag: "user-id", In: "path", GoType: "string", Help: "userId (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "userId",
+			Flag:     "user-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "userId (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "get-group",
 		Aliases:     []string{"describe-group"},
@@ -710,58 +1340,169 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Group_GetGroup",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "group-members",
 		Short:       "Group_GroupMembers",
 		OperationID: "Group_GroupMembers",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}/members",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "createdAt", "description", "email", "firstname"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "createdAt", "description", "email", "firstname"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "list-group-roles",
 		Short:       "Group_ListGroupRoles",
 		OperationID: "Group_ListGroupRoles",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}/roles",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "role type (query)", Required: false},
-			{Name: "authorized", Flag: "authorized", In: "query", GoType: "bool", Help: "是否授权 (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "type",
+			Flag:   "type",
+			In:     "query",
+			GoType: "string",
+			Help:   "role type (query)",
+		}, runtime.ParamSpec{
+			Name:   "authorized",
+			Flag:   "authorized",
+			In:     "query",
+			GoType: "bool",
+			Help:   "是否授权 (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "authorized", "createdAt", "description", "updatedAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "authorized", "createdAt", "description", "updatedAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "list-group-subjects",
 		Short:       "Group_ListGroupSubjects",
 		OperationID: "Group_ListGroupSubjects",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}/subjects",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "id", "roleId", "roleName", "subjectName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "id", "roleId", "roleName", "subjectName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "list-groups",
 		Aliases:     []string{"ls-groups"},
@@ -769,14 +1510,40 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Group_ListGroups",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups",
-		Params: []runtime.ParamSpec{
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "canAuthorize", "createdAt", "description", "userCount"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "canAuthorize", "createdAt", "description", "userCount"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "update-group",
 		Short:       "Update a user group",
@@ -784,30 +1551,60 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Group_UpdateGroup",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Group",
 		Use:         "update-group-roles",
 		Short:       "Group_UpdateGroupRoles",
 		OperationID: "Group_UpdateGroupRoles",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/groups/{id}/roles",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"addRoles": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "removeRoles": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"addRoles": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "removeRoles": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "HeaderActions",
 		Use:         "info",
 		Short:       "HeaderActions_Info",
@@ -815,7 +1612,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/header-actions/info",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "create-idp",
 		Short:       "IDP_CreateIDP",
@@ -824,43 +1621,87 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{Type: "string"}, "authorizationUrl": &runtime.SchemaSpec{Type: "string"}, "clientAuthentications": &runtime.SchemaSpec{Type: "string", Enum: []string{"client_secret_post", "client_secret_basic", "client_secret_jwt", "private_key_jwt"}}, "clientId": &runtime.SchemaSpec{Type: "string"}, "clientSecret": &runtime.SchemaSpec{Type: "string"}, "displayName": &runtime.SchemaSpec{Type: "string"}, "enableAutoLinkFlow": &runtime.SchemaSpec{Type: "boolean"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "logoutUrl": &runtime.SchemaSpec{Type: "string"}, "providerId": &runtime.SchemaSpec{Type: "string", Enum: []string{"oidc"}}, "tokenUrl": &runtime.SchemaSpec{Type: "string"}, "userInfoUrl": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{
+					Type: "string",
+				}, "authorizationUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientAuthentications": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"client_secret_post", "client_secret_basic", "client_secret_jwt", "private_key_jwt"},
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientSecret": &runtime.SchemaSpec{
+					Type: "string",
+				}, "displayName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "enableAutoLinkFlow": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "logoutUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerId": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"oidc"},
+				}, "tokenUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "userInfoUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "delete-idp",
 		Short:       "IDP_DeleteIDP",
 		OperationID: "IDP_DeleteIDP",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp/{alias}",
-		Params: []runtime.ParamSpec{
-			{Name: "alias", Flag: "alias", In: "path", GoType: "string", Help: "alias (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "alias",
+			Flag:     "alias",
+			In:       "path",
+			GoType:   "string",
+			Help:     "alias (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "get-idp",
 		Short:       "IDP_GetIDP",
 		OperationID: "IDP_GetIDP",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp/{alias}",
-		Params: []runtime.ParamSpec{
-			{Name: "alias", Flag: "alias", In: "path", GoType: "string", Help: "alias (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "alias",
+			Flag:     "alias",
+			In:       "path",
+			GoType:   "string",
+			Help:     "alias (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "get-redirect-url",
 		Short:       "IDP_GetRedirectUrl",
 		OperationID: "IDP_GetRedirectUrl",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp/{alias}/redirect-url",
-		Params: []runtime.ParamSpec{
-			{Name: "alias", Flag: "alias", In: "path", GoType: "string", Help: "alias (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "alias",
+			Flag:     "alias",
+			In:       "path",
+			GoType:   "string",
+			Help:     "alias (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "get-well-known-url",
 		Short:       "IDP_GetWellKnownUrl",
@@ -868,42 +1709,81 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp/wellknown-url",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "import-open-id-configuration",
 		Short:       "IDP_ImportOpenIdConfiguration",
 		OperationID: "IDP_ImportOpenIdConfiguration",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp/import-openid-configuration",
-		Params: []runtime.ParamSpec{
-			{Name: "url", Flag: "url", In: "query", GoType: "string", Help: "url (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "url",
+			Flag:   "url",
+			In:     "query",
+			GoType: "string",
+			Help:   "url (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "list-id-ps",
 		Short:       "IDP_ListIDPs",
 		OperationID: "IDP_ListIDPs",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"alias", "authorizationUrl", "clientAuthentications", "clientId", "clientSecret", "displayName"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"alias", "authorizationUrl", "clientAuthentications", "clientId", "clientSecret", "displayName"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "IDP",
 		Use:         "update-idp",
 		Short:       "IDP_UpdateIDP",
 		OperationID: "IDP_UpdateIDP",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/idp/{alias}",
-		Params: []runtime.ParamSpec{
-			{Name: "alias", Flag: "alias", In: "path", GoType: "string", Help: "alias (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "alias",
+			Flag:     "alias",
+			In:       "path",
+			GoType:   "string",
+			Help:     "alias (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"authorizationUrl": &runtime.SchemaSpec{Type: "string"}, "clientAuthentications": &runtime.SchemaSpec{Type: "string", Enum: []string{"client_secret_post", "client_secret_basic", "client_secret_jwt", "private_key_jwt"}}, "clientId": &runtime.SchemaSpec{Type: "string"}, "clientSecret": &runtime.SchemaSpec{Type: "string"}, "displayName": &runtime.SchemaSpec{Type: "string"}, "enableAutoLinkFlow": &runtime.SchemaSpec{Type: "boolean"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "logoutUrl": &runtime.SchemaSpec{Type: "string"}, "providerId": &runtime.SchemaSpec{Type: "string", Enum: []string{"oidc"}}, "tokenUrl": &runtime.SchemaSpec{Type: "string"}, "userInfoUrl": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"authorizationUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientAuthentications": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"client_secret_post", "client_secret_basic", "client_secret_jwt", "private_key_jwt"},
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientSecret": &runtime.SchemaSpec{
+					Type: "string",
+				}, "displayName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "enableAutoLinkFlow": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "logoutUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerId": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"oidc"},
+				}, "tokenUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "userInfoUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "KeycloakEvent",
 		Use:         "keycloak-event",
 		Short:       "KeycloakEvent_KeycloakEvent",
@@ -912,10 +1792,51 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/keycloak-event",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"authDetails": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clientId": &runtime.SchemaSpec{Type: "string"}, "ipAddress": &runtime.SchemaSpec{Type: "string"}, "realmId": &runtime.SchemaSpec{Type: "string"}, "sessionId": &runtime.SchemaSpec{Type: "string"}, "userId": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "details": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "error": &runtime.SchemaSpec{Type: "string"}, "operationType": &runtime.SchemaSpec{Type: "string"}, "realmId": &runtime.SchemaSpec{Type: "string"}, "representation": &runtime.SchemaSpec{Type: "string"}, "resourcePath": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string"}, "uid": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"authDetails": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clientId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "ipAddress": &runtime.SchemaSpec{
+						Type: "string",
+					}, "realmId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "sessionId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "userId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "username": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "details": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "error": &runtime.SchemaSpec{
+					Type: "string",
+				}, "operationType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "realmId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "representation": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourcePath": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+				}, "uid": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "create-ldap",
 		Short:       "Ldap_CreateLdap",
@@ -924,102 +1845,212 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldap",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"bindCredential": &runtime.SchemaSpec{Type: "string", Description: "Password of LDAP admin."}, "bindDn": &runtime.SchemaSpec{Type: "string"}, "connectionUrl": &runtime.SchemaSpec{Type: "string"}, "editMode": &runtime.SchemaSpec{Type: "string", Description: "READ_ONLY is a read-only LDAP store.\nWRITABLE means data will be synced back to LDAP on demand."}, "email": &runtime.SchemaSpec{Type: "string"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "firstName": &runtime.SchemaSpec{Type: "string"}, "fullSyncPeriod": &runtime.SchemaSpec{Type: "string"}, "lastName": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "rdnLdapAttribute": &runtime.SchemaSpec{Type: "string", Description: "Name of the LDAP attribute, which is used as RDN (top attribute) of typical user DN.\nUsually it's the same as the Username LDAP attribute, however it is not required.\nFor example for Active directory, it is common to use 'cn' as RDN attribute when username attribute might be 'sAMAccountName'."}, "readTimeout": &runtime.SchemaSpec{Type: "string", Description: "LDAP read timeout in milliseconds. This timeout applies for LDAP read operations."}, "startTls": &runtime.SchemaSpec{Type: "string", Description: "Encrypts the connection to LDAP using STARTTLS, which will disable connection pooling."}, "userLdapFilter": &runtime.SchemaSpec{Type: "string"}, "userObjectClasses": &runtime.SchemaSpec{Type: "string", Description: "All values of LDAP objectClass attribute for users in LDAP divided by comma.\nFor example: 'inetOrgPerson, organizationalPerson' .\nNewly created Keycloak users will be written to LDAP with all those object classes and existing LDAP user records are found just if they contain all those object classes."}, "username": &runtime.SchemaSpec{Type: "string"}, "usernameLdapAttribute": &runtime.SchemaSpec{Type: "string"}, "usersDn": &runtime.SchemaSpec{Type: "string"}, "uuidLdapAttribute": &runtime.SchemaSpec{Type: "string", Description: "Name of the LDAP attribute, which is used as a unique object identifier (UUID) for objects in LDAP.\nFor many LDAP server vendors, it is 'entryUUID'; however some are different.\nFor example, for Active directory it should be 'objectGUID'.\nIf your LDAP server does not support the notion of UUID, you can use any other attribute that is supposed to be unique among LDAP users in tree.\nFor example 'uid' or 'entryDN'."}, "vendor": &runtime.SchemaSpec{Type: "string", Enum: []string{"other", "ad"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"bindCredential": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Password of LDAP admin.",
+				}, "bindDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "connectionUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "editMode": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "READ_ONLY is a read-only LDAP store.\nWRITABLE means data will be synced back to LDAP on demand.",
+				}, "email": &runtime.SchemaSpec{
+					Type: "string",
+				}, "enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "firstName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "fullSyncPeriod": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lastName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "rdnLdapAttribute": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Name of the LDAP attribute, which is used as RDN (top attribute) of typical user DN.\nUsually it's the same as the Username LDAP attribute, however it is not required.\nFor example for Active directory, it is common to use 'cn' as RDN attribute when username attribute might be 'sAMAccountName'.",
+				}, "readTimeout": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "LDAP read timeout in milliseconds. This timeout applies for LDAP read operations.",
+				}, "startTls": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Encrypts the connection to LDAP using STARTTLS, which will disable connection pooling.",
+				}, "userLdapFilter": &runtime.SchemaSpec{
+					Type: "string",
+				}, "userObjectClasses": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "All values of LDAP objectClass attribute for users in LDAP divided by comma.\nFor example: 'inetOrgPerson, organizationalPerson' .\nNewly created Keycloak users will be written to LDAP with all those object classes and existing LDAP user records are found just if they contain all those object classes.",
+				}, "username": &runtime.SchemaSpec{
+					Type: "string",
+				}, "usernameLdapAttribute": &runtime.SchemaSpec{
+					Type: "string",
+				}, "usersDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "uuidLdapAttribute": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Name of the LDAP attribute, which is used as a unique object identifier (UUID) for objects in LDAP.\nFor many LDAP server vendors, it is 'entryUUID'; however some are different.\nFor example, for Active directory it should be 'objectGUID'.\nIf your LDAP server does not support the notion of UUID, you can use any other attribute that is supposed to be unique among LDAP users in tree.\nFor example 'uid' or 'entryDN'.",
+				}, "vendor": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"other", "ad"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "create-ldap-group",
 		Short:       "Ldap_CreateLdapGroup",
 		OperationID: "Ldap_CreateLdapGroup",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{id}/group",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"groupDn": &runtime.SchemaSpec{Type: "string"}, "groupNameLdapAttribute": &runtime.SchemaSpec{Type: "string"}, "groupObjectClasses": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"groupDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "groupNameLdapAttribute": &runtime.SchemaSpec{
+					Type: "string",
+				}, "groupObjectClasses": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "delete-ldap",
 		Short:       "Ldap_DeleteLdap",
 		OperationID: "Ldap_DeleteLdap",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "delete-ldap-group",
 		Short:       "Ldap_DeleteLdapGroup",
 		OperationID: "Ldap_DeleteLdapGroup",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{ldapId}/group/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "ldapId", Flag: "ldap-id", In: "path", GoType: "string", Help: "ldapId (path, required)", Required: true},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "ldapId",
+			Flag:     "ldap-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "ldapId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "get-ldap",
 		Short:       "Ldap_GetLdap",
 		OperationID: "Ldap_GetLdap",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "get-ldap-group",
 		Short:       "Ldap_GetLdapGroup",
 		OperationID: "Ldap_GetLdapGroup",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{id}/group",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "list-ldaps",
 		Short:       "Ldap_ListLdaps",
 		OperationID: "Ldap_ListLdaps",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "enabled", "vendor"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "enabled", "vendor"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "sync-ldap-groups",
 		Short:       "Ldap_SyncLdapGroups",
 		OperationID: "Ldap_SyncLdapGroups",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{ldapId}/group/{id}/sync",
-		Params: []runtime.ParamSpec{
-			{Name: "ldapId", Flag: "ldap-id", In: "path", GoType: "string", Help: "ldapId (path, required)", Required: true},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "ldapId",
+			Flag:     "ldap-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "ldapId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "sync-users",
 		Short:       "Ldap_SyncUsers",
 		OperationID: "Ldap_SyncUsers",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{id}/sync",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "test-ldap-authentication",
 		Short:       "Ldap_TestLdapAuthentication",
@@ -1028,10 +2059,30 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha2/testLdapAuthentication",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "bindCredential": &runtime.SchemaSpec{Type: "string", Description: "Password of LDAP admin."}, "bindDn": &runtime.SchemaSpec{Type: "string"}, "componentId": &runtime.SchemaSpec{Type: "string"}, "connectionTimeout": &runtime.SchemaSpec{Type: "string"}, "connectionUrl": &runtime.SchemaSpec{Type: "string"}, "startTls": &runtime.SchemaSpec{Type: "string"}, "useTruststoreSpi": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+				}, "bindCredential": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Password of LDAP admin.",
+				}, "bindDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "componentId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "connectionTimeout": &runtime.SchemaSpec{
+					Type: "string",
+				}, "connectionUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "startTls": &runtime.SchemaSpec{
+					Type: "string",
+				}, "useTruststoreSpi": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "test-ldap-connection",
 		Short:       "Ldap_TestLdapConnection",
@@ -1040,41 +2091,137 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha2/testLdapConnection",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "bindCredential": &runtime.SchemaSpec{Type: "string"}, "bindDn": &runtime.SchemaSpec{Type: "string"}, "componentId": &runtime.SchemaSpec{Type: "string"}, "connectionTimeout": &runtime.SchemaSpec{Type: "string"}, "connectionUrl": &runtime.SchemaSpec{Type: "string"}, "startTls": &runtime.SchemaSpec{Type: "string", Description: "Encrypts the connection to LDAP using STARTTLS, which will disable connection pooling."}, "useTruststoreSpi": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+				}, "bindCredential": &runtime.SchemaSpec{
+					Type: "string",
+				}, "bindDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "componentId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "connectionTimeout": &runtime.SchemaSpec{
+					Type: "string",
+				}, "connectionUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "startTls": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Encrypts the connection to LDAP using STARTTLS, which will disable connection pooling.",
+				}, "useTruststoreSpi": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "update-ldap",
 		Short:       "Ldap_UpdateLdap",
 		OperationID: "Ldap_UpdateLdap",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"bindCredential": &runtime.SchemaSpec{Type: "string", Description: "Password of LDAP admin."}, "bindDn": &runtime.SchemaSpec{Type: "string"}, "connectionUrl": &runtime.SchemaSpec{Type: "string"}, "editMode": &runtime.SchemaSpec{Type: "string", Description: "READ_ONLY is a read-only LDAP store.\nWRITABLE means data will be synced back to LDAP on demand."}, "email": &runtime.SchemaSpec{Type: "string"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "firstName": &runtime.SchemaSpec{Type: "string"}, "fullSyncPeriod": &runtime.SchemaSpec{Type: "string"}, "lastName": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "rdnLdapAttribute": &runtime.SchemaSpec{Type: "string", Description: "Name of the LDAP attribute, which is used as RDN (top attribute) of typical user DN.\nUsually it's the same as the Username LDAP attribute, however it is not required.\nFor example for Active directory, it is common to use 'cn' as RDN attribute when username attribute might be 'sAMAccountName'."}, "readTimeout": &runtime.SchemaSpec{Type: "string", Description: "LDAP read timeout in milliseconds. This timeout applies for LDAP read operations."}, "startTls": &runtime.SchemaSpec{Type: "string", Description: "Encrypts the connection to LDAP using STARTTLS, which will disable connection pooling."}, "userLdapFilter": &runtime.SchemaSpec{Type: "string"}, "userObjectClasses": &runtime.SchemaSpec{Type: "string", Description: "All values of LDAP objectClass attribute for users in LDAP divided by comma.\nFor example: 'inetOrgPerson, organizationalPerson' .\nNewly created Keycloak users will be written to LDAP with all those object classes and existing LDAP user records are found just if they contain all those object classes."}, "username": &runtime.SchemaSpec{Type: "string"}, "usernameLdapAttribute": &runtime.SchemaSpec{Type: "string"}, "usersDn": &runtime.SchemaSpec{Type: "string"}, "uuidLdapAttribute": &runtime.SchemaSpec{Type: "string", Description: "Name of the LDAP attribute, which is used as a unique object identifier (UUID) for objects in LDAP.\nFor many LDAP server vendors, it is 'entryUUID'; however some are different.\nFor example, for Active directory it should be 'objectGUID'.\nIf your LDAP server does not support the notion of UUID, you can use any other attribute that is supposed to be unique among LDAP users in tree.\nFor example 'uid' or 'entryDN'."}, "vendor": &runtime.SchemaSpec{Type: "string", Enum: []string{"other", "ad"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"bindCredential": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Password of LDAP admin.",
+				}, "bindDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "connectionUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "editMode": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "READ_ONLY is a read-only LDAP store.\nWRITABLE means data will be synced back to LDAP on demand.",
+				}, "email": &runtime.SchemaSpec{
+					Type: "string",
+				}, "enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "firstName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "fullSyncPeriod": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lastName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "rdnLdapAttribute": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Name of the LDAP attribute, which is used as RDN (top attribute) of typical user DN.\nUsually it's the same as the Username LDAP attribute, however it is not required.\nFor example for Active directory, it is common to use 'cn' as RDN attribute when username attribute might be 'sAMAccountName'.",
+				}, "readTimeout": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "LDAP read timeout in milliseconds. This timeout applies for LDAP read operations.",
+				}, "startTls": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Encrypts the connection to LDAP using STARTTLS, which will disable connection pooling.",
+				}, "userLdapFilter": &runtime.SchemaSpec{
+					Type: "string",
+				}, "userObjectClasses": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "All values of LDAP objectClass attribute for users in LDAP divided by comma.\nFor example: 'inetOrgPerson, organizationalPerson' .\nNewly created Keycloak users will be written to LDAP with all those object classes and existing LDAP user records are found just if they contain all those object classes.",
+				}, "username": &runtime.SchemaSpec{
+					Type: "string",
+				}, "usernameLdapAttribute": &runtime.SchemaSpec{
+					Type: "string",
+				}, "usersDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "uuidLdapAttribute": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Name of the LDAP attribute, which is used as a unique object identifier (UUID) for objects in LDAP.\nFor many LDAP server vendors, it is 'entryUUID'; however some are different.\nFor example, for Active directory it should be 'objectGUID'.\nIf your LDAP server does not support the notion of UUID, you can use any other attribute that is supposed to be unique among LDAP users in tree.\nFor example 'uid' or 'entryDN'.",
+				}, "vendor": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"other", "ad"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Ldap",
 		Use:         "update-ldap-group",
 		Short:       "Ldap_UpdateLdapGroup",
 		OperationID: "Ldap_UpdateLdapGroup",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha2/ldaps/{ldapId}/group/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "ldapId", Flag: "ldap-id", In: "path", GoType: "string", Help: "ldapId (path, required)", Required: true},
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "ldapId",
+			Flag:     "ldap-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "ldapId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"groupDn": &runtime.SchemaSpec{Type: "string"}, "groupNameLdapAttribute": &runtime.SchemaSpec{Type: "string"}, "groupObjectClasses": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"groupDn": &runtime.SchemaSpec{
+					Type: "string",
+				}, "groupNameLdapAttribute": &runtime.SchemaSpec{
+					Type: "string",
+				}, "groupObjectClasses": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Login",
 		Use:         "check-session-limit",
 		Short:       "Login_CheckSessionLimit",
@@ -1083,10 +2230,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/session-limit",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"username": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"username": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Login",
 		Use:         "oidc-login",
 		Short:       "Login_OIDCLogin",
@@ -1095,10 +2247,23 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"callbackUrl": &runtime.SchemaSpec{Type: "string"}, "code": &runtime.SchemaSpec{Type: "string"}, "sessionState": &runtime.SchemaSpec{Type: "string"}, "state": &runtime.SchemaSpec{Type: "string"}, "useSso": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"callbackUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "code": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sessionState": &runtime.SchemaSpec{
+					Type: "string",
+				}, "state": &runtime.SchemaSpec{
+					Type: "string",
+				}, "useSso": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Login",
 		Use:         "oidc-logout",
 		Short:       "Login_OIDCLogout",
@@ -1106,18 +2271,22 @@ var Specs = []runtime.CommandSpec{
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/logout",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Login",
 		Use:         "redirect-login",
 		Short:       "Login_RedirectLogin",
 		OperationID: "Login_RedirectLogin",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login",
-		Params: []runtime.ParamSpec{
-			{Name: "callbackUrl", Flag: "callback-url", In: "query", GoType: "string", Help: "callbackUrl (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "callbackUrl",
+			Flag:   "callback-url",
+			In:     "query",
+			GoType: "string",
+			Help:   "callbackUrl (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Login",
 		Use:         "refresh-token",
 		Short:       "Login_RefreshToken",
@@ -1126,10 +2295,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/refresh-token",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"refreshToken": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"refreshToken": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "get-info",
 		Short:       "LoginPage_GetInfo",
@@ -1137,7 +2311,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/info",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "get-login-page-logo-redirect-url",
 		Short:       "LoginPage_GetLoginPageLogoRedirectURL",
@@ -1145,7 +2319,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/logo-redirect-url",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "get-privacy-policy",
 		Short:       "LoginPage_GetPrivacyPolicy",
@@ -1153,7 +2327,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/privacy",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "get-support-qr-code",
 		Short:       "LoginPage_GetSupportQRCode",
@@ -1161,7 +2335,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/support_qrcode",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "get-terms-of-services",
 		Short:       "LoginPage_GetTermsOfServices",
@@ -1169,7 +2343,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/terms",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "get-version",
 		Short:       "LoginPage_GetVersion",
@@ -1177,7 +2351,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/version",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "reset-info",
 		Short:       "LoginPage_ResetInfo",
@@ -1185,7 +2359,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/reset",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "LoginPage",
 		Use:         "update-info",
 		Short:       "LoginPage_UpdateInfo",
@@ -1194,10 +2368,27 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/login-page/info",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"background": &runtime.SchemaSpec{Type: "string"}, "copyright": &runtime.SchemaSpec{Type: "string"}, "favicon": &runtime.SchemaSpec{Type: "string"}, "icon": &runtime.SchemaSpec{Type: "string"}, "isVideo": &runtime.SchemaSpec{Type: "boolean"}, "platformName": &runtime.SchemaSpec{Type: "string"}, "tabName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"background": &runtime.SchemaSpec{
+					Type: "string",
+				}, "copyright": &runtime.SchemaSpec{
+					Type: "string",
+				}, "favicon": &runtime.SchemaSpec{
+					Type: "string",
+				}, "icon": &runtime.SchemaSpec{
+					Type: "string",
+				}, "isVideo": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "platformName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tabName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Message",
 		Use:         "delete-messages",
 		Short:       "Message_DeleteMessages",
@@ -1206,21 +2397,36 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/messages/delete",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"ids": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"ids": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Message",
 		Use:         "get-message",
 		Short:       "Message_GetMessage",
 		OperationID: "Message_GetMessage",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/messages/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Message",
 		Use:         "get-messages-count",
 		Short:       "Message_GetMessagesCount",
@@ -1228,7 +2434,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/messages/count",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Message",
 		Use:         "get-system-message",
 		Short:       "Message_GetSystemMessage",
@@ -1236,23 +2442,61 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/messages/system/system-message",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Message",
 		Use:         "list-messages",
 		Short:       "List platform messages/notifications",
 		OperationID: "Message_ListMessages",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/messages",
-		Params: []runtime.ParamSpec{
-			{Name: "unreadCount", Flag: "unread-count", In: "query", GoType: "bool", Help: "是否只返回统计未读数量 (query)", Required: false},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "read", Flag: "read", In: "query", GoType: "string", Help: "是否只返回已读或未读，传\"read\"或\"unread\"来区分，不传返回已读和未读的消息 (query, one of: all|read|unread)", Required: false, Default: "all", Enum: []string{"all", "read", "unread"}},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "unreadCount",
+			Flag:   "unread-count",
+			In:     "query",
+			GoType: "bool",
+			Help:   "是否只返回统计未读数量 (query)",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "read",
+			Flag:    "read",
+			In:      "query",
+			GoType:  "string",
+			Help:    "是否只返回已读或未读，传\"read\"或\"unread\"来区分，不传返回已读和未读的消息 (query, one of: all|read|unread)",
+			Default: "all",
+			Enum:    []string{"all", "read", "unread"},
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "id", "createdAt", "message", "read", "subject"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "id", "createdAt", "message", "read", "subject"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Message",
 		Use:         "set-read-messages",
 		Short:       "Message_SetReadMessages",
@@ -1261,22 +2505,43 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/read-messages",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"all": &runtime.SchemaSpec{Type: "boolean"}, "ids": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"all": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "ids": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Message",
 		Use:         "toggle-unread-message",
 		Short:       "Message_ToggleUnreadMessage",
 		OperationID: "Message_ToggleUnreadMessage",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/messages/toggle-unread",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "query", GoType: "int64", Help: "id (query, int32)", Required: false, Format: "int32"},
-			{Name: "next", Flag: "next", In: "query", GoType: "bool", Help: "next (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "id",
+			Flag:   "id",
+			In:     "query",
+			GoType: "int64",
+			Help:   "id (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "next",
+			Flag:   "next",
+			In:     "query",
+			GoType: "bool",
+			Help:   "next (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "OIDC",
 		Use:         "oidc-logout",
 		Short:       "OIDC_OIDCLogout",
@@ -1284,7 +2549,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oidc/logout",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "OIDC",
 		Use:         "oidc-token",
 		Short:       "OIDC_OIDCToken",
@@ -1293,10 +2558,31 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oidc/token",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clientId": &runtime.SchemaSpec{Type: "string"}, "clientSecret": &runtime.SchemaSpec{Type: "string"}, "code": &runtime.SchemaSpec{Type: "string"}, "grantType": &runtime.SchemaSpec{Type: "string"}, "password": &runtime.SchemaSpec{Type: "string"}, "redirectUri": &runtime.SchemaSpec{Type: "string"}, "refreshToken": &runtime.SchemaSpec{Type: "string"}, "scope": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientSecret": &runtime.SchemaSpec{
+					Type: "string",
+				}, "code": &runtime.SchemaSpec{
+					Type: "string",
+				}, "grantType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "password": &runtime.SchemaSpec{
+					Type: "string",
+				}, "redirectUri": &runtime.SchemaSpec{
+					Type: "string",
+				}, "refreshToken": &runtime.SchemaSpec{
+					Type: "string",
+				}, "scope": &runtime.SchemaSpec{
+					Type: "string",
+				}, "username": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "OIDC",
 		Use:         "oidc-user-info",
 		Short:       "OIDC_OIDCUserInfo",
@@ -1304,7 +2590,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oidc/userinfo",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "OIDC",
 		Use:         "redirect-frontend-logout",
 		Short:       "OIDC_RedirectFrontendLogout",
@@ -1312,16 +2598,15 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oidc/logout",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "OIDC",
 		Use:         "well-known",
 		Short:       "OIDC_WellKnown",
 		OperationID: "OIDC_WellKnown",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/.well-known/openid-configuration",
-		Output:      runtime.OutputHints{ListPath: "idTokenSigningAlgValuesSupported"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Oauth2",
 		Use:         "create-oauth2",
 		Short:       "Oauth2_CreateOauth2",
@@ -1330,21 +2615,41 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oauth2",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"agentId": &runtime.SchemaSpec{Type: "string"}, "clientId": &runtime.SchemaSpec{Type: "string"}, "clientSecret": &runtime.SchemaSpec{Type: "string"}, "displayName": &runtime.SchemaSpec{Type: "string"}, "providerType": &runtime.SchemaSpec{Type: "string", Enum: []string{"wechatwork"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"agentId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientSecret": &runtime.SchemaSpec{
+					Type: "string",
+				}, "displayName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"wechatwork"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Oauth2",
 		Use:         "delete-oauth2",
 		Short:       "Oauth2_DeleteOauth2",
 		OperationID: "Oauth2_DeleteOauth2",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oauth2",
-		Params: []runtime.ParamSpec{
-			{Name: "providerType", Flag: "provider-type", In: "query", GoType: "string", Help: "providerType (query, one of: wechatwork)", Required: false, Default: "wechatwork", Enum: []string{"wechatwork"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "providerType",
+			Flag:    "provider-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "providerType (query, one of: wechatwork)",
+			Default: "wechatwork",
+			Enum:    []string{"wechatwork"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Oauth2",
 		Use:         "get-oauth2",
 		Short:       "Oauth2_GetOauth2",
@@ -1352,7 +2657,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oauth2",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Oauth2",
 		Use:         "get-oauth2redirect-domain",
 		Short:       "Oauth2_GetOauth2RedirectDomain",
@@ -1360,7 +2665,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oauth2/redirect-domain",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Oauth2",
 		Use:         "update-oauth2",
 		Short:       "Oauth2_UpdateOauth2",
@@ -1369,10 +2674,24 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/oauth2",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"agentId": &runtime.SchemaSpec{Type: "string"}, "clientId": &runtime.SchemaSpec{Type: "string"}, "clientSecret": &runtime.SchemaSpec{Type: "string"}, "displayName": &runtime.SchemaSpec{Type: "string"}, "providerType": &runtime.SchemaSpec{Type: "string", Enum: []string{"wechatwork"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"agentId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clientSecret": &runtime.SchemaSpec{
+					Type: "string",
+				}, "displayName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "providerType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"wechatwork"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Openapi",
 		Use:         "auth-token",
 		Short:       "Openapi_AuthToken",
@@ -1380,25 +2699,27 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/auth-token",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Openapi",
 		Use:         "certs",
 		Short:       "Openapi_Certs",
 		OperationID: "Openapi_Certs",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/certs",
-		Output:      runtime.OutputHints{ListPath: "keys", DefaultColumns: []string{"alg", "e", "kid", "kty", "n", "use"}},
+		Output: runtime.OutputHints{
+			ListPath:       "keys",
+			DefaultColumns: []string{"alg", "e", "kid", "kty", "n", "use"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ProductNavigator",
 		Use:         "info",
 		Short:       "ProductNavigator_Info",
 		OperationID: "ProductNavigator_Info",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/product-nav/info",
-		Output:      runtime.OutputHints{ListPath: "categories", DefaultColumns: []string{"name", "displayMode"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Publish",
 		Use:         "publish-message",
 		Short:       "Publish_PublishMessage",
@@ -1407,33 +2728,60 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/publish/messages",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"message": &runtime.SchemaSpec{Type: "string"}, "messageUid": &runtime.SchemaSpec{Type: "string"}, "subject": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string"}, "userId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"message": &runtime.SchemaSpec{
+					Type: "string",
+				}, "messageUid": &runtime.SchemaSpec{
+					Type: "string",
+				}, "subject": &runtime.SchemaSpec{
+					Type: "string",
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+				}, "userId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Register",
 		Use:         "redirect-register",
 		Short:       "Register_RedirectRegister",
 		OperationID: "Register_RedirectRegister",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/register",
-		Params: []runtime.ParamSpec{
-			{Name: "callbackUrl", Flag: "callback-url", In: "query", GoType: "string", Help: "callbackUrl (query)", Required: false},
-			{Name: "inviteCode", Flag: "invite-code", In: "query", GoType: "string", Help: "inviteCode (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "callbackUrl",
+			Flag:   "callback-url",
+			In:     "query",
+			GoType: "string",
+			Help:   "callbackUrl (query)",
+		}, runtime.ParamSpec{
+			Name:   "inviteCode",
+			Flag:   "invite-code",
+			In:     "query",
+			GoType: "string",
+			Help:   "inviteCode (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "check-role-name",
 		Short:       "Role_CheckRoleName",
 		OperationID: "Role_CheckRoleName",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/roles/check-role-name/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "create-role",
 		Short:       "Create a custom role",
@@ -1443,112 +2791,272 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/roles",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "perms": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "gproduct": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}}}}, "scope": &runtime.SchemaSpec{Type: "string", Enum: []string{"platform", "folder", "workspace"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "perms": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+							Type: "string",
+						}, "gproduct": &runtime.SchemaSpec{
+							Type: "string",
+						}, "resourceType": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "scope": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"platform", "folder", "workspace"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "delete-role",
 		Short:       "Delete a custom role",
 		OperationID: "Role_DeleteRole",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/roles/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "get-role",
 		Short:       "Get role details",
 		OperationID: "Role_GetRole",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/roles/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "gproductPerms"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "get-role-member-count",
 		Short:       "Role_GetRoleMemberCount",
 		OperationID: "Role_GetRoleMemberCount",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/roles/role-member-count/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "list-all-permissions",
 		Short:       "List all available permissions",
 		OperationID: "Role_ListAllPermissions",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/permissions",
-		Output:      runtime.OutputHints{ListPath: "gproductPerms"},
+		Output: runtime.OutputHints{
+			ListPath: "gproductPerms",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "list-folder-role-names",
 		Short:       "Role_ListFolderRoleNames",
 		OperationID: "Role_ListFolderRoleNames",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folderrolenames",
-		Params: []runtime.ParamSpec{
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "authScope", "description"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "authScope", "description"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "list-members-by-platform-role",
 		Short:       "Role_ListMembersByPlatformRole",
 		OperationID: "Role_ListMembersByPlatformRole",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/platformroles/{name}/members",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "id", "firstname", "lastname"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "id", "firstname", "lastname"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "list-members-folders-by-folder-role",
 		Short:       "Role_ListMembersFoldersByFolderRole",
 		OperationID: "Role_ListMembersFoldersByFolderRole",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folderroles/{name}/members-folders",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"firstname", "folderAlias", "folderId", "lastname", "memberId", "memberName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"firstname", "folderAlias", "folderId", "lastname", "memberId", "memberName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "list-members-workspaces-by-workspace-role",
 		Short:       "Role_ListMembersWorkspacesByWorkspaceRole",
 		OperationID: "Role_ListMembersWorkspacesByWorkspaceRole",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaceroles/{name}/members-workspaces",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"firstname", "lastname", "memberId", "memberName", "memberType", "workspaceAlias"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"firstname", "lastname", "memberId", "memberName", "memberType", "workspaceAlias"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "list-roles",
 		Aliases:     []string{"ls-roles"},
@@ -1556,30 +3064,96 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Role_ListRoles",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/roles",
-		Params: []runtime.ParamSpec{
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "每页条数 (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "当前页 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "roleType", Flag: "role-type", In: "query", GoType: "string", Help: "roleType (query, one of: query_all_role_type|query_system|query_custom)", Required: false, Default: "query_all_role_type", Enum: []string{"query_all_role_type", "query_system", "query_custom"}},
-			{Name: "scope", Flag: "scope", In: "query", GoType: "string", Help: "scope (query, one of: query_all_auth_scope|query_platform|query_folder|query_workspace)", Required: false, Default: "query_all_auth_scope", Enum: []string{"query_all_auth_scope", "query_platform", "query_folder", "query_workspace"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "每页条数 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "当前页 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "roleType",
+			Flag:    "role-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "roleType (query, one of: query_all_role_type|query_system|query_custom)",
+			Default: "query_all_role_type",
+			Enum:    []string{"query_all_role_type", "query_system", "query_custom"},
+		}, runtime.ParamSpec{
+			Name:    "scope",
+			Flag:    "scope",
+			In:      "query",
+			GoType:  "string",
+			Help:    "scope (query, one of: query_all_auth_scope|query_platform|query_folder|query_workspace)",
+			Default: "query_all_auth_scope",
+			Enum:    []string{"query_all_auth_scope", "query_platform", "query_folder", "query_workspace"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "createdAt", "description", "scope", "updatedAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "createdAt", "description", "scope", "updatedAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "list-workspace-role-names",
 		Short:       "Role_ListWorkspaceRoleNames",
 		OperationID: "Role_ListWorkspaceRoleNames",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspacerolenames",
-		Params: []runtime.ParamSpec{
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "authScope", "description"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "authScope", "description"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "update-role",
 		Short:       "Update a custom role",
@@ -1587,15 +3161,37 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Role_UpdateRole",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/roles/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "perms": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "gproduct": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "perms": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+							Type: "string",
+						}, "gproduct": &runtime.SchemaSpec{
+							Type: "string",
+						}, "resourceType": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-account-lockout-policy",
 		Short:       "SecurityPolicy_GetAccountLockoutPolicy",
@@ -1603,7 +3199,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/accountlockout",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-logout-policy",
 		Short:       "SecurityPolicy_GetLogoutPolicy",
@@ -1611,7 +3207,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/logout",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-mfa",
 		Short:       "SecurityPolicy_GetMFA",
@@ -1619,16 +3215,19 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/mfa",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-password-policy",
 		Short:       "SecurityPolicy_GetPasswordPolicy",
 		OperationID: "SecurityPolicy_GetPasswordPolicy",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/password",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "value"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "value"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-session-timeout",
 		Short:       "SecurityPolicy_GetSessionTimeout",
@@ -1636,7 +3235,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessiontimeout",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-system-session-limit",
 		Short:       "SecurityPolicy_GetSystemSessionLimit",
@@ -1644,7 +3243,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessionlimit/system",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-time-session-limit",
 		Short:       "SecurityPolicy_GetTimeSessionLimit",
@@ -1652,7 +3251,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessionlimit/time",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "get-user-session-limit",
 		Short:       "SecurityPolicy_GetUserSessionLimit",
@@ -1660,7 +3259,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessionlimit/user",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-account-lockout-policy",
 		Short:       "SecurityPolicy_SetAccountLockoutPolicy",
@@ -1669,10 +3268,24 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/accountlockout",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "failureResetSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "maxFailuresWaitSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "maxLoginFailures": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "failureResetSeconds": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "maxFailuresWaitSeconds": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "maxLoginFailures": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-logout-policy",
 		Short:       "SecurityPolicy_SetLogoutPolicy",
@@ -1681,10 +3294,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/logout",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-mfa",
 		Short:       "SecurityPolicy_SetMFA",
@@ -1693,10 +3311,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/mfa",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-password-policy",
 		Short:       "SecurityPolicy_SetPasswordPolicy",
@@ -1705,10 +3328,24 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/password",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MinimumLengthLabel", "NotRecentlyUsedLabel", "NotUsernameLabel", "NotEmailLabel", "DigitsLabel", "UppercaseCharactersLabel", "LowercaseCharactersLabel", "SpecialCharactersLabel", "ExpirePasswordLabel"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MinimumLengthLabel", "NotRecentlyUsedLabel", "NotUsernameLabel", "NotEmailLabel", "DigitsLabel", "UppercaseCharactersLabel", "LowercaseCharactersLabel", "SpecialCharactersLabel", "ExpirePasswordLabel"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-session-timeout",
 		Short:       "SecurityPolicy_SetSessionTimeout",
@@ -1717,10 +3354,16 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessiontimeout",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"timeoutSeconds": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"timeoutSeconds": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-system-session-limit",
 		Short:       "SecurityPolicy_SetSystemSessionLimit",
@@ -1729,10 +3372,18 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessionlimit/system",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "number": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "number": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-time-session-limit",
 		Short:       "SecurityPolicy_SetTimeSessionLimit",
@@ -1741,10 +3392,19 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessionlimit/time",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "end": &runtime.SchemaSpec{Type: "string"}, "start": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "end": &runtime.SchemaSpec{
+					Type: "string",
+				}, "start": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SecurityPolicy",
 		Use:         "set-user-session-limit",
 		Short:       "SecurityPolicy_SetUserSessionLimit",
@@ -1753,10 +3413,18 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/securitypolicy/sessionlimit/user",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{Type: "boolean"}, "number": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "number": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Sms",
 		Use:         "batch-create-sms-templates-by-domain",
 		Short:       "Sms_BatchCreateSmsTemplatesByDomain",
@@ -1765,10 +3433,27 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/sms/template/batch-by-domain",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"channel": &runtime.SchemaSpec{Type: "string"}, "domain": &runtime.SchemaSpec{Type: "string"}, "templates": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"channelTemplate": &runtime.SchemaSpec{Type: "string"}, "template": &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"channel": &runtime.SchemaSpec{
+					Type: "string",
+				}, "domain": &runtime.SchemaSpec{
+					Type: "string",
+				}, "templates": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"channelTemplate": &runtime.SchemaSpec{
+							Type: "string",
+						}, "template": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Sms",
 		Use:         "create-sms-template",
 		Short:       "Sms_CreateSmsTemplate",
@@ -1777,25 +3462,58 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/sms/template",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"channel": &runtime.SchemaSpec{Type: "string"}, "channelTemplate": &runtime.SchemaSpec{Type: "string"}, "domain": &runtime.SchemaSpec{Type: "string"}, "template": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"channel": &runtime.SchemaSpec{
+					Type: "string",
+				}, "channelTemplate": &runtime.SchemaSpec{
+					Type: "string",
+				}, "domain": &runtime.SchemaSpec{
+					Type: "string",
+				}, "template": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Sms",
 		Use:         "list-sms-template",
 		Short:       "Sms_ListSmsTemplate",
 		OperationID: "Sms_ListSmsTemplate",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/sms/template",
-		Params: []runtime.ParamSpec{
-			{Name: "template", Flag: "template", In: "query", GoType: "string", Help: "template (query)", Required: false},
-			{Name: "domain", Flag: "domain", In: "query", GoType: "string", Help: "domain (query)", Required: false},
-			{Name: "channel", Flag: "channel", In: "query", GoType: "string", Help: "channel (query)", Required: false},
-			{Name: "channelTemplate", Flag: "channel-template", In: "query", GoType: "string", Help: "channelTemplate (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "template",
+			Flag:   "template",
+			In:     "query",
+			GoType: "string",
+			Help:   "template (query)",
+		}, runtime.ParamSpec{
+			Name:   "domain",
+			Flag:   "domain",
+			In:     "query",
+			GoType: "string",
+			Help:   "domain (query)",
+		}, runtime.ParamSpec{
+			Name:   "channel",
+			Flag:   "channel",
+			In:     "query",
+			GoType: "string",
+			Help:   "channel (query)",
+		}, runtime.ParamSpec{
+			Name:   "channelTemplate",
+			Flag:   "channel-template",
+			In:     "query",
+			GoType: "string",
+			Help:   "channelTemplate (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "channel", "channelTemplate", "domain", "enable", "template"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "channel", "channelTemplate", "domain", "enable", "template"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Sms",
 		Use:         "send-verification-code",
 		Short:       "Sms_SendVerificationCode",
@@ -1804,10 +3522,20 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/sms/verification",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"countryCode": &runtime.SchemaSpec{Type: "string"}, "phone": &runtime.SchemaSpec{Type: "string"}, "scene": &runtime.SchemaSpec{Type: "string", Enum: []string{"Login", "Register", "ChangePhone"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"countryCode": &runtime.SchemaSpec{
+					Type: "string",
+				}, "phone": &runtime.SchemaSpec{
+					Type: "string",
+				}, "scene": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"Login", "Register", "ChangePhone"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SmtpSetting",
 		Use:         "get-smtp-server",
 		Short:       "SmtpSetting_GetSmtpServer",
@@ -1815,7 +3543,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/smtp-setting",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SmtpSetting",
 		Use:         "set-smtp-server",
 		Short:       "SmtpSetting_SetSmtpServer",
@@ -1824,10 +3552,28 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/smtp-setting",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"from": &runtime.SchemaSpec{Type: "string"}, "host": &runtime.SchemaSpec{Type: "string"}, "password": &runtime.SchemaSpec{Type: "string"}, "port": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "ssl": &runtime.SchemaSpec{Type: "boolean"}, "starttls": &runtime.SchemaSpec{Type: "boolean"}, "user": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"from": &runtime.SchemaSpec{
+					Type: "string",
+				}, "host": &runtime.SchemaSpec{
+					Type: "string",
+				}, "password": &runtime.SchemaSpec{
+					Type: "string",
+				}, "port": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "ssl": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "starttls": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "user": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "SmtpSetting",
 		Use:         "smtp-server-conn-test",
 		Short:       "SmtpSetting_SmtpServerConnTest",
@@ -1836,10 +3582,30 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/smtp-setting/conn-test",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"from": &runtime.SchemaSpec{Type: "string"}, "host": &runtime.SchemaSpec{Type: "string"}, "password": &runtime.SchemaSpec{Type: "string"}, "port": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "ssl": &runtime.SchemaSpec{Type: "boolean"}, "starttls": &runtime.SchemaSpec{Type: "boolean"}, "to": &runtime.SchemaSpec{Type: "string"}, "user": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"from": &runtime.SchemaSpec{
+					Type: "string",
+				}, "host": &runtime.SchemaSpec{
+					Type: "string",
+				}, "password": &runtime.SchemaSpec{
+					Type: "string",
+				}, "port": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "ssl": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "starttls": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "to": &runtime.SchemaSpec{
+					Type: "string",
+				}, "user": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "get-footer-theme-config",
 		Short:       "Theme_GetFooterThemeConfig",
@@ -1847,7 +3613,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/footer-theme",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "get-login-theme-config",
 		Short:       "Theme_GetLoginThemeConfig",
@@ -1855,16 +3621,15 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/login_page",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "get-login-theme-css",
 		Short:       "Theme_GetLoginThemeCSS",
 		OperationID: "Theme_GetLoginThemeCSS",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/login_page.css",
-		Output:      runtime.OutputHints{ListPath: "extensions", DefaultColumns: []string{"@type"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "get-theme-config",
 		Short:       "Theme_GetThemeConfig",
@@ -1872,16 +3637,15 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/theme",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "get-theme-css",
 		Short:       "Theme_GetThemeCSS",
 		OperationID: "Theme_GetThemeCSS",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/theme.css",
-		Output:      runtime.OutputHints{ListPath: "extensions", DefaultColumns: []string{"@type"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "reset-footer-theme-config",
 		Short:       "Theme_ResetFooterThemeConfig",
@@ -1889,7 +3653,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/footer/reset",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "reset-login-theme-config",
 		Short:       "Theme_ResetLoginThemeConfig",
@@ -1897,7 +3661,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/login_page/reset",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "reset-theme-config",
 		Short:       "Theme_ResetThemeConfig",
@@ -1905,7 +3669,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/theme/reset",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "set-footer-theme-config",
 		Short:       "Theme_SetFooterThemeConfig",
@@ -1914,10 +3678,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/footer-theme",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"css": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"css": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "set-login-theme-config",
 		Short:       "Theme_SetLoginThemeConfig",
@@ -1926,10 +3695,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/login_page",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"css": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"css": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Theme",
 		Use:         "set-theme-config",
 		Short:       "Theme_SetThemeConfig",
@@ -1938,10 +3712,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/themes/theme",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"css": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"css": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "TopNavigator",
 		Use:         "info",
 		Short:       "TopNavigator_Info",
@@ -1949,7 +3728,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/top-nav/info",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "TopNavigator",
 		Use:         "reset-top-nav",
 		Short:       "TopNavigator_ResetTopNav",
@@ -1957,7 +3736,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/top-nav/reset",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "TopNavigator",
 		Use:         "set-top-nav",
 		Short:       "TopNavigator_SetTopNav",
@@ -1966,32 +3745,51 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/top-nav",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"favicon": &runtime.SchemaSpec{Type: "string"}, "icon": &runtime.SchemaSpec{Type: "string"}, "tabName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"favicon": &runtime.SchemaSpec{
+					Type: "string",
+				}, "icon": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tabName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "check-user",
 		Short:       "Users_CheckUser",
 		OperationID: "Users_CheckUser",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/check/{username}",
-		Params: []runtime.ParamSpec{
-			{Name: "username", Flag: "username", In: "path", GoType: "string", Help: "username (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "username",
+			Flag:     "username",
+			In:       "path",
+			GoType:   "string",
+			Help:     "username (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "check-user-email",
 		Short:       "Users_CheckUserEmail",
 		OperationID: "Users_CheckUserEmail",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/check-user-email/{username}",
-		Params: []runtime.ParamSpec{
-			{Name: "username", Flag: "username", In: "path", GoType: "string", Help: "username (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "username",
+			Flag:     "username",
+			In:       "path",
+			GoType:   "string",
+			Help:     "username (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "create-user",
 		Short:       "Create a new platform user",
@@ -2001,10 +3799,21 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "password": &runtime.SchemaSpec{Type: "string"}, "temporary": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "password": &runtime.SchemaSpec{
+					Type: "string",
+				}, "temporary": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "create-user-access-token",
 		Short:       "Create an access token for a user",
@@ -2012,15 +3821,27 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Users_CreateUserAccessToken",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/accesstoken",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"expiredAt": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"expiredAt": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "create-user-without-password",
 		Short:       "Users_CreateUserWithoutPassword",
@@ -2029,33 +3850,54 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/without-password",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "delete-user",
 		Short:       "Delete a user by ID",
 		OperationID: "Users_DeleteUser",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "delete-user-access-token",
 		Short:       "Delete an access token",
 		OperationID: "Users_DeleteUserAccessToken",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/accesstokens/{aid}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "aid", Flag: "aid", In: "path", GoType: "string", Help: "aid (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "aid",
+			Flag:     "aid",
+			In:       "path",
+			GoType:   "string",
+			Help:     "aid (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "get-user",
 		Aliases:     []string{"describe-user"},
@@ -2063,81 +3905,205 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Users_GetUser",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "get-user-by-name",
 		Short:       "Users_GetUserByName",
 		OperationID: "Users_GetUserByName",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/username/{username}",
-		Params: []runtime.ParamSpec{
-			{Name: "username", Flag: "username", In: "path", GoType: "string", Help: "username (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "username",
+			Flag:     "username",
+			In:       "path",
+			GoType:   "string",
+			Help:     "username (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "list-user-access-tokens",
 		Short:       "List access tokens for a user",
 		OperationID: "Users_ListUserAccessTokens",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/accesstokens",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "createdAt", "expiredAt", "updatedAt"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "createdAt", "expiredAt", "updatedAt"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "list-user-groups",
 		Short:       "List groups a user belongs to",
 		OperationID: "Users_ListUserGroups",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/groups",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "list-user-roles",
 		Short:       "List roles assigned to a user",
 		OperationID: "Users_ListUserRoles",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/roles",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "role type (query)", Required: false},
-			{Name: "authorized", Flag: "authorized", In: "query", GoType: "bool", Help: "是否授权 (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "type",
+			Flag:   "type",
+			In:     "query",
+			GoType: "string",
+			Help:   "role type (query)",
+		}, runtime.ParamSpec{
+			Name:   "authorized",
+			Flag:   "authorized",
+			In:     "query",
+			GoType: "bool",
+			Help:   "是否授权 (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "authorized", "createdAt", "description", "updatedAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "authorized", "createdAt", "description", "updatedAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "list-user-subjects",
 		Short:       "Users_ListUserSubjects",
 		OperationID: "Users_ListUserSubjects",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/subjects",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "id", "roleName", "subjectName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "id", "roleName", "subjectName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "list-users",
 		Aliases:     []string{"ls-users"},
@@ -2146,25 +4112,56 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Users_ListUsers",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users",
-		Params: []runtime.ParamSpec{
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Number of results per page", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "当前页, 大于等于 0，小于等于 1000 (query, int32)", Required: false, Default: "1", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Number of results per page",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "当前页, 大于等于 0，小于等于 1000 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "canAuthorize", "createdAt", "description", "email"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "canAuthorize", "createdAt", "description", "email"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "reset-user-mfa",
 		Short:       "Users_ResetUserMFA",
 		OperationID: "Users_ResetUserMFA",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/mfa",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "set-user-password",
 		Short:       "Set or reset a user's password",
@@ -2172,15 +4169,25 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Users_SetUserPassword",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/password",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "update-user",
 		Short:       "Update user profile",
@@ -2188,15 +4195,33 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Users_UpdateUser",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "email": &runtime.SchemaSpec{Type: "string"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "firstname": &runtime.SchemaSpec{Type: "string"}, "lastname": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "email": &runtime.SchemaSpec{
+					Type: "string",
+				}, "enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "firstname": &runtime.SchemaSpec{
+					Type: "string",
+				}, "lastname": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "update-user-certify",
 		Short:       "Users_UpdateUserCertify",
@@ -2205,10 +4230,22 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/certify",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"certName": &runtime.SchemaSpec{Type: "string"}, "certNo": &runtime.SchemaSpec{Type: "string"}, "subject": &runtime.SchemaSpec{Type: "string", Enum: []string{"Individual", "Enterprise", "College"}}, "userId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"certName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "certNo": &runtime.SchemaSpec{
+					Type: "string",
+				}, "subject": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"Individual", "Enterprise", "College"},
+				}, "userId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Users",
 		Use:         "update-user-roles",
 		Short:       "Assign or update roles for a user",
@@ -2216,15 +4253,33 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Users_UpdateUserRoles",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/users/{id}/roles",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"addRoles": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "removeRoles": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"addRoles": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "removeRoles": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "create-webhook",
 		Short:       "接入管理",
@@ -2233,10 +4288,32 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"action_create", "action_update", "action_delete", "action_login", "action_logout"}}, "clientId": &runtime.SchemaSpec{Type: "string"}, "headers": &runtime.SchemaSpec{Type: "string"}, "method": &runtime.SchemaSpec{Type: "string", Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"}}, "name": &runtime.SchemaSpec{Type: "string"}, "requestParameter": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"resource_type_user"}}, "url": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"action_create", "action_update", "action_delete", "action_login", "action_logout"},
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "headers": &runtime.SchemaSpec{
+					Type: "string",
+				}, "method": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "requestParameter": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"resource_type_user"},
+				}, "url": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "create-webhook-endpoint",
 		Short:       "Webhook_CreateWebhookEndpoint",
@@ -2245,158 +4322,464 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-endpoint",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"domain": &runtime.SchemaSpec{Type: "string"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "gproducts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{Type: "string"}, "resources": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"actions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "methods": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "string"}, "method": &runtime.SchemaSpec{Type: "string", Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"}}}}}}}}, "resourceType": &runtime.SchemaSpec{Type: "string"}}}}}}}, "name": &runtime.SchemaSpec{Type: "string"}, "url": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"domain": &runtime.SchemaSpec{
+					Type: "string",
+				}, "enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "gproducts": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{
+							Type: "string",
+						}, "resources": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"actions": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+											Type: "string",
+										}, "methods": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+													Type: "string",
+												}, "method": &runtime.SchemaSpec{
+													Type: "string",
+													Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"},
+												}},
+											},
+										}},
+									},
+								}, "resourceType": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "url": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "delete-webhook",
 		Short:       "Webhook_DeleteWebhook",
 		OperationID: "Webhook_DeleteWebhook",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "delete-webhook-endpoint",
 		Short:       "Webhook_DeleteWebhookEndpoint",
 		OperationID: "Webhook_DeleteWebhookEndpoint",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-endpoint/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "get-webhook",
 		Short:       "Webhook_GetWebhook",
 		OperationID: "Webhook_GetWebhook",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "get-webhook-record",
 		Short:       "Webhook_GetWebhookRecord",
 		OperationID: "Webhook_GetWebhookRecord",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-record/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "list-gproduct-webhook-events",
 		Short:       "Webhook_ListGproductWebhookEvents",
 		OperationID: "Webhook_ListGproductWebhookEvents",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/gproduct-webhook-events",
-		Output:      runtime.OutputHints{ListPath: "gEvents", DefaultColumns: []string{"name", "localizedName"}},
+		Output: runtime.OutputHints{
+			ListPath:       "gEvents",
+			DefaultColumns: []string{"name", "localizedName"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "list-webhook-endpoint-events",
 		Short:       "Webhook_ListWebhookEndpointEvents",
 		OperationID: "Webhook_ListWebhookEndpointEvents",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-endpoint/{id}/events",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "eventName", Flag: "event-name", In: "query", GoType: "string", Help: "eventName (query)", Required: false},
-			{Name: "gproduct", Flag: "gproduct", In: "query", GoType: "string", Help: "gproduct (query)", Required: false},
-			{Name: "objectName", Flag: "object-name", In: "query", GoType: "string", Help: "objectName (query)", Required: false},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "eventName",
+			Flag:   "event-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "eventName (query)",
+		}, runtime.ParamSpec{
+			Name:   "gproduct",
+			Flag:   "gproduct",
+			In:     "query",
+			GoType: "string",
+			Help:   "gproduct (query)",
+		}, runtime.ParamSpec{
+			Name:   "objectName",
+			Flag:   "object-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "objectName (query)",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"body", "eventName", "gproduct", "headers", "method", "objectName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"body", "eventName", "gproduct", "headers", "method", "objectName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "list-webhook-endpoints",
 		Short:       "Webhook_ListWebhookEndpoints",
 		OperationID: "Webhook_ListWebhookEndpoints",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-endpoints",
-		Params: []runtime.ParamSpec{
-			{Name: "domain", Flag: "domain", In: "query", GoType: "string", Help: "domain (query)", Required: false},
-			{Name: "url", Flag: "url", In: "query", GoType: "string", Help: "url (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "name (query)", Required: false},
-			{Name: "enabled", Flag: "enabled", In: "query", GoType: "bool", Help: "enabled (query)", Required: false},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "domain",
+			Flag:   "domain",
+			In:     "query",
+			GoType: "string",
+			Help:   "domain (query)",
+		}, runtime.ParamSpec{
+			Name:   "url",
+			Flag:   "url",
+			In:     "query",
+			GoType: "string",
+			Help:   "url (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "name (query)",
+		}, runtime.ParamSpec{
+			Name:   "enabled",
+			Flag:   "enabled",
+			In:     "query",
+			GoType: "bool",
+			Help:   "enabled (query)",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "createdAt", "domain", "enabled", "endpoint"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "createdAt", "domain", "enabled", "endpoint"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "list-webhook-records-by-client-id",
 		Short:       "Webhook_ListWebhookRecordsByClientId",
 		OperationID: "Webhook_ListWebhookRecordsByClientId",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-record",
-		Params: []runtime.ParamSpec{
-			{Name: "clientId", Flag: "client-id", In: "query", GoType: "string", Help: "clientId (query)", Required: false},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
-			{Name: "status", Flag: "status", In: "query", GoType: "string", Help: "status (query, one of: all|successful|failed)", Required: false, Default: "all", Enum: []string{"all", "successful", "failed"}},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "clientId",
+			Flag:   "client-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "clientId (query)",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}, runtime.ParamSpec{
+			Name:    "status",
+			Flag:    "status",
+			In:      "query",
+			GoType:  "string",
+			Help:    "status (query, one of: all|successful|failed)",
+			Default: "all",
+			Enum:    []string{"all", "successful", "failed"},
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "action", "clientId", "errMessage", "eventData", "eventTime"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "action", "clientId", "errMessage", "eventData", "eventTime"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "list-webhooks-by-client-id",
 		Short:       "Webhook_ListWebhooksByClientId",
 		OperationID: "Webhook_ListWebhooksByClientId",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook",
-		Params: []runtime.ParamSpec{
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "clientId", Flag: "client-id", In: "query", GoType: "string", Help: "clientId (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "clientId",
+			Flag:   "client-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "clientId (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "action", "clientId", "createdAt", "headers"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "action", "clientId", "createdAt", "headers"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "update-webhook",
 		Short:       "Webhook_UpdateWebhook",
 		OperationID: "Webhook_UpdateWebhook",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string", Enum: []string{"action_create", "action_update", "action_delete", "action_login", "action_logout"}}, "clientId": &runtime.SchemaSpec{Type: "string"}, "headers": &runtime.SchemaSpec{Type: "string"}, "method": &runtime.SchemaSpec{Type: "string", Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"}}, "name": &runtime.SchemaSpec{Type: "string"}, "requestParameter": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string", Enum: []string{"resource_type_user"}}, "url": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"action_create", "action_update", "action_delete", "action_login", "action_logout"},
+				}, "clientId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "headers": &runtime.SchemaSpec{
+					Type: "string",
+				}, "method": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "requestParameter": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"resource_type_user"},
+				}, "url": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "update-webhook-endpoint",
 		Short:       "Webhook_UpdateWebhookEndpoint",
 		OperationID: "Webhook_UpdateWebhookEndpoint",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-endpoint/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"domain": &runtime.SchemaSpec{Type: "string"}, "enabled": &runtime.SchemaSpec{Type: "boolean"}, "gproducts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{Type: "string"}, "resources": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"actions": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "methods": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "string"}, "method": &runtime.SchemaSpec{Type: "string", Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"}}}}}}}}, "resourceType": &runtime.SchemaSpec{Type: "string"}}}}}}}, "name": &runtime.SchemaSpec{Type: "string"}, "url": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"domain": &runtime.SchemaSpec{
+					Type: "string",
+				}, "enabled": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "gproducts": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{
+							Type: "string",
+						}, "resources": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"actions": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "object",
+										Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+											Type: "string",
+										}, "methods": &runtime.SchemaSpec{
+											Type: "array",
+											Items: &runtime.SchemaSpec{
+												Type: "object",
+												Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+													Type: "string",
+												}, "method": &runtime.SchemaSpec{
+													Type: "string",
+													Enum: []string{"method_get", "method_post", "method_put", "method_delete", "method_patch"},
+												}},
+											},
+										}},
+									},
+								}, "resourceType": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}},
+					},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "url": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Webhook",
 		Use:         "webhook-endpoint-connectivity-test",
 		Short:       "Webhook_WebhookEndpointConnectivityTest",
@@ -2405,10 +4788,17 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/webhook-endpoint/connectivity-test",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{Type: "string"}, "url": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"headers": &runtime.SchemaSpec{
+					Type: "string",
+				}, "url": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "authorize",
 		Short:       "Grant a role to a user or group within a folder",
@@ -2416,60 +4806,136 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Workspace_Authorize",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/authorize",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"memberId": &runtime.SchemaSpec{Type: "string"}, "memberName": &runtime.SchemaSpec{Type: "string"}, "memberType": &runtime.SchemaSpec{Type: "string"}, "roleNames": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"memberId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "memberName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "memberType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "roleNames": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "bind-exclusive-resource-to-workspace",
 		Short:       "Workspace_BindExclusiveResourceToWorkspace",
 		OperationID: "Workspace_BindExclusiveResourceToWorkspace",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/bind-exclusiveresource",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{Type: "string"}, "resourceName": &runtime.SchemaSpec{Type: "string"}, "resourceScope": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceScope": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "bind-shared-resource-and-set-quota-hard-to-workspace",
 		Short:       "Workspace_BindSharedResourceAndSetQuotaHardToWorkspace",
 		OperationID: "Workspace_BindSharedResourceAndSetQuotaHardToWorkspace",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/bind-sharedresource-setquota",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "cluster 资源 resource_scope 为空 (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster 资源 resource_scope 为空 (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{Type: "string"}, "quotaHard": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "resourceName": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{
+					Type: "string",
+				}, "quotaHard": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "resourceName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "bind-shared-resource-to-workspace",
 		Short:       "Workspace_BindSharedResourceToWorkspace",
 		OperationID: "Workspace_BindSharedResourceToWorkspace",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/bind-sharedresource",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{Type: "string"}, "resourceName": &runtime.SchemaSpec{Type: "string"}, "resourceScope": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceScope": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "create-folder",
 		Short:       "Create a folder",
@@ -2479,10 +4945,21 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string", Description: "Deprecated: Do not use."}, "parentFolderId": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Deprecated: Do not use.",
+				}, "parentFolderId": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "create-workspace",
 		Short:       "Create a workspace",
@@ -2492,100 +4969,217 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{Type: "string"}, "parentFolderId": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{
+					Type: "string",
+				}, "parentFolderId": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "deauthorize",
 		Short:       "Workspace_Deauthorize",
 		OperationID: "Workspace_Deauthorize",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/deauthorize",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"memberId": &runtime.SchemaSpec{Type: "string"}, "memberName": &runtime.SchemaSpec{Type: "string"}, "memberType": &runtime.SchemaSpec{Type: "string"}, "roleName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"memberId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "memberName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "memberType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "roleName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "delete-folder",
 		Short:       "Delete a folder",
 		OperationID: "Workspace_DeleteFolder",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "delete-workspace",
 		Short:       "Delete a workspace",
 		OperationID: "Workspace_DeleteWorkspace",
 		Method:      "DELETE",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "folder-list-groups",
 		Short:       "Workspace_FolderListGroups",
 		OperationID: "Workspace_FolderListGroups",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/groups",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "搜索偏移量 (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "分页大小 (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "搜索偏移量 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "分页大小 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "authorized", "canAuthorize", "createdAt", "description"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "authorized", "canAuthorize", "createdAt", "description"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "folder-list-permissions",
 		Short:       "Workspace_FolderListPermissions",
 		OperationID: "Workspace_FolderListPermissions",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/permissions",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "permissions",
 		},
-		Output: runtime.OutputHints{ListPath: "permissions"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "folder-list-users",
 		Short:       "Workspace_FolderListUsers",
 		OperationID: "Workspace_FolderListUsers",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/users",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "每页条数 (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "当前页 (query, int32)", Required: false, Default: "1", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "每页条数 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "当前页 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "authorized", "canAuthorize", "description", "email"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "authorized", "canAuthorize", "description", "email"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "get-folder",
 		Short:       "Get folder details",
 		OperationID: "Workspace_GetFolder",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "get-workspace",
 		Aliases:     []string{"describe-workspace"},
@@ -2593,83 +5187,230 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Workspace_GetWorkspace",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "get-workspace-shared-resource-quota",
 		Short:       "Workspace_GetWorkspaceSharedResourceQuota",
 		OperationID: "Workspace_GetWorkspaceSharedResourceQuota",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspace-sharedresource-quota",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "query", GoType: "int64", Help: "workspaceId (query, int32)", Required: false, Format: "int32"},
-			{Name: "resourceName", Flag: "resource-name", In: "query", GoType: "string", Help: "resourceName (query)", Required: false},
-			{Name: "resourceType", Flag: "resource-type", In: "query", GoType: "string", Help: "resourceType (query)", Required: false},
-			{Name: "notFormatted", Flag: "not-formatted", In: "query", GoType: "bool", Help: "notFormatted (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "workspaceId",
+			Flag:   "workspace-id",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspaceId (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "resourceName",
+			Flag:   "resource-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceType",
+			Flag:   "resource-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceType (query)",
+		}, runtime.ParamSpec{
+			Name:   "notFormatted",
+			Flag:   "not-formatted",
+			In:     "query",
+			GoType: "bool",
+			Help:   "notFormatted (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-available-exclusive-resources-by-workspace",
 		Short:       "Workspace_ListAvailableExclusiveResourcesByWorkspace",
 		OperationID: "Workspace_ListAvailableExclusiveResourcesByWorkspace",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/available-exclusiveresources",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "resourceName", Flag: "resource-name", In: "query", GoType: "string", Help: "resourceName (query)", Required: false},
-			{Name: "resourceType", Flag: "resource-type", In: "query", GoType: "[]string", Help: "resourceType (query)", Required: false},
-			{Name: "resourceScope", Flag: "resource-scope", In: "query", GoType: "string", Help: "resourceScope (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "resourceName",
+			Flag:   "resource-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceType",
+			Flag:   "resource-type",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "resourceType (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceScope",
+			Flag:   "resource-scope",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceScope (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"bound", "clusterStatus", "gproduct", "resourceName", "resourceScope", "resourceType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"bound", "clusterStatus", "gproduct", "resourceName", "resourceScope", "resourceType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-available-shared-resources-by-workspace",
 		Short:       "Workspace_ListAvailableSharedResourcesByWorkspace",
 		OperationID: "Workspace_ListAvailableSharedResourcesByWorkspace",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/available-sharedresources",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "resourceName", Flag: "resource-name", In: "query", GoType: "string", Help: "resourceName (query)", Required: false},
-			{Name: "resourceType", Flag: "resource-type", In: "query", GoType: "[]string", Help: "resourceType (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "resourceName",
+			Flag:   "resource-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceType",
+			Flag:   "resource-type",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "resourceType (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"bound", "clusterStatus", "gproduct", "resourceName", "resourceScope", "resourceType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"bound", "clusterStatus", "gproduct", "resourceName", "resourceScope", "resourceType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-exclusive-resource-types",
 		Short:       "Workspace_ListExclusiveResourceTypes",
 		OperationID: "Workspace_ListExclusiveResourceTypes",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/exclusiveresource-types",
-		Output:      runtime.OutputHints{ListPath: "items"},
+		Output: runtime.OutputHints{
+			ListPath: "items",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-exclusive-resources-by-workspace",
 		Short:       "Workspace_ListExclusiveResourcesByWorkspace",
 		OperationID: "Workspace_ListExclusiveResourcesByWorkspace",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/exclusiveresources",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "resourceName", Flag: "resource-name", In: "query", GoType: "string", Help: "resourceName (query)", Required: false},
-			{Name: "resourceType", Flag: "resource-type", In: "query", GoType: "string", Help: "resourceType (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "resourceName",
+			Flag:   "resource-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceType",
+			Flag:   "resource-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceType (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"clusterStatus", "gproduct", "module", "resourceName", "resourceScope", "resourceType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"clusterStatus", "gproduct", "module", "resourceName", "resourceScope", "resourceType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-folder-tree",
 		Short:       "Workspace_ListFolderTree",
@@ -2677,7 +5418,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders-tree",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-folders",
 		Aliases:     []string{"ls-folders"},
@@ -2685,91 +5426,240 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Workspace_ListFolders",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders",
-		Params: []runtime.ParamSpec{
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "alias"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "alias"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-members-roles-by-folder",
 		Short:       "Workspace_ListMembersRolesByFolder",
 		OperationID: "Workspace_ListMembersRolesByFolder",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/members-roles",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "memberName", Flag: "member-name", In: "query", GoType: "string", Help: "memberName (query)", Required: false},
-			{Name: "memberType", Flag: "member-type", In: "query", GoType: "string", Help: "memberType (query)", Required: false},
-			{Name: "roleName", Flag: "role-name", In: "query", GoType: "string", Help: "roleName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "memberName",
+			Flag:   "member-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "memberName (query)",
+		}, runtime.ParamSpec{
+			Name:   "memberType",
+			Flag:   "member-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "memberType (query)",
+		}, runtime.ParamSpec{
+			Name:   "roleName",
+			Flag:   "role-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "roleName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"firstname", "folderId", "lastname", "memberId", "memberName", "memberType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"firstname", "folderId", "lastname", "memberId", "memberName", "memberType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-members-roles-by-workspace",
 		Short:       "Workspace_ListMembersRolesByWorkspace",
 		OperationID: "Workspace_ListMembersRolesByWorkspace",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/members-roles",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "memberName", Flag: "member-name", In: "query", GoType: "string", Help: "memberName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "memberName",
+			Flag:   "member-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "memberName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"firstname", "lastname", "memberId", "memberName", "memberType", "roleName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"firstname", "lastname", "memberId", "memberName", "memberType", "roleName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-resource-quota-types",
 		Short:       "Workspace_ListResourceQuotaTypes",
 		OperationID: "Workspace_ListResourceQuotaTypes",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/resourcequota-types",
-		Output:      runtime.OutputHints{ListPath: "items"},
+		Output: runtime.OutputHints{
+			ListPath: "items",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-shared-resource-types",
 		Short:       "Workspace_ListSharedResourceTypes",
 		OperationID: "Workspace_ListSharedResourceTypes",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/sharedresource-types",
-		Output:      runtime.OutputHints{ListPath: "items"},
+		Output: runtime.OutputHints{
+			ListPath: "items",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-shared-resources-by-workspace",
 		Short:       "Workspace_ListSharedResourcesByWorkspace",
 		OperationID: "Workspace_ListSharedResourcesByWorkspace",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/sharedresources",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "resourceName", Flag: "resource-name", In: "query", GoType: "string", Help: "resourceName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "resourceName",
+			Flag:   "resource-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"clusterStatus", "gproduct", "module", "resourceName", "resourceScope", "resourceType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"clusterStatus", "gproduct", "module", "resourceName", "resourceScope", "resourceType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-workspace-share-resource-quota-types",
 		Short:       "Workspace_ListWorkspaceShareResourceQuotaTypes",
 		OperationID: "Workspace_ListWorkspaceShareResourceQuotaTypes",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/sharedresource/{resourceName}/quota-types",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "resourceName", Flag: "resource-name", In: "path", GoType: "string", Help: "resourceName (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:     "resourceName",
+			Flag:     "resource-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "resourceName (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "gpus",
+			DefaultColumns: []string{"type", "alias", "isDynamic", "provider"},
 		},
-		Output: runtime.OutputHints{ListPath: "gpus", DefaultColumns: []string{"type", "alias", "isDynamic", "provider"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "list-workspaces",
 		Aliases:     []string{"ls-ws", "ls-workspaces"},
@@ -2778,58 +5668,143 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Workspace_ListWorkspaces",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces",
-		Params: []runtime.ParamSpec{
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "alias"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "alias"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "move-workspace",
 		Short:       "Workspace_MoveWorkspace",
 		OperationID: "Workspace_MoveWorkspace",
 		Method:      "POST",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/move",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"destFolderId": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"destFolderId": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "move-workspace-folder-list",
 		Short:       "Workspace_MoveWorkspaceFolderList",
 		OperationID: "Workspace_MoveWorkspaceFolderList",
 		Method:      "GET",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/move-folders",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "folder", Flag: "folder", In: "query", GoType: "string", Help: "folder (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "folder",
+			Flag:   "folder",
+			In:     "query",
+			GoType: "string",
+			Help:   "folder (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"folderAlias", "folderId", "parentAlias", "parentId"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"folderAlias", "folderId", "parentAlias", "parentId"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "reauthorize",
 		Short:       "Workspace_Reauthorize",
 		OperationID: "Workspace_Reauthorize",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}/reauthorize",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"memberId": &runtime.SchemaSpec{Type: "string"}, "memberName": &runtime.SchemaSpec{Type: "string"}, "memberType": &runtime.SchemaSpec{Type: "string"}, "newRoleName": &runtime.SchemaSpec{Type: "string"}, "oldRoleName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"memberId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "memberName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "memberType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "newRoleName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "oldRoleName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "set-quota-hard-for-workspace-shared-resource",
 		Short:       "Workspace_SetQuotaHardForWorkspaceSharedResource",
@@ -2838,25 +5813,55 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspace-sharedresource-quota-hard",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"quotaHard": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "workspaceResourceId": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"quotaHard": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "workspaceResourceId": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "unbind-resource-from-workspace",
 		Short:       "Workspace_UnbindResourceFromWorkspace",
 		OperationID: "Workspace_UnbindResourceFromWorkspace",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/workspaces/{workspaceId}/unbind-resource",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "path", GoType: "string", Help: "workspaceId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "workspaceId",
+			Flag:     "workspace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "workspaceId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{Type: "string"}, "resourceName": &runtime.SchemaSpec{Type: "string"}, "resourceScope": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceScope": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "update-folder",
 		Short:       "Update a folder",
@@ -2864,15 +5869,26 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Workspace_UpdateFolder",
 		Method:      "PUT",
 		PathTpl:     "/apis/ghippo.io/v1alpha1/folders/{folderId}",
-		Params: []runtime.ParamSpec{
-			{Name: "folderId", Flag: "folder-id", In: "path", GoType: "string", Help: "folderId (path, required, int32)", Required: true, Format: "int32"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "folderId",
+			Flag:     "folder-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "folderId (path, required, int32)",
+			Required: true,
+			Format:   "int32",
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"alias": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Workspace",
 		Use:         "update-quota-check",
 		Short:       "Workspace_UpdateQuotaCheck",
@@ -2881,7 +5897,28 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/ghippo.io/v1alpha1/update-quota-check",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{Type: "string"}, "quotaHard": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "resourceName": &runtime.SchemaSpec{Type: "string"}, "resourceScope": &runtime.SchemaSpec{Type: "string"}, "resourceType": &runtime.SchemaSpec{Type: "string"}, "workspaceId": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"gproduct": &runtime.SchemaSpec{
+					Type: "string",
+				}, "quotaHard": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "resourceName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceScope": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resourceType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "workspaceId": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}},
+			},
 		},
 	},
 }

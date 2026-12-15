@@ -3,12 +3,11 @@
 package leopard
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/lathe-cli/lathe/pkg/runtime"
+	"github.com/spf13/cobra"
 )
 
-const generatedSchemaVersion = 17
+const generatedSchemaVersion = 27
 
 func Mount(root *cobra.Command) error {
 	if err := runtime.AssertSchema(generatedSchemaVersion); err != nil {
@@ -25,7 +24,7 @@ func MountFlat(root *cobra.Command) error {
 }
 
 var Specs = []runtime.CommandSpec{
-	{
+	runtime.CommandSpec{
 		Group:       "Bill",
 		Use:         "get-account-bill-aggregation",
 		Short:       "Get bill aggregation",
@@ -33,38 +32,132 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Bill_GetAccountBillAggregation",
 		Method:      "GET",
 		PathTpl:     "/apis/leopard.io/v1alpha1/bills/aggregation",
-		Params: []runtime.ParamSpec{
-			{Name: "workspaceId", Flag: "workspace-id", In: "query", GoType: "int64", Help: "workspaceId (query, int32)", Required: false, Format: "int32"},
-			{Name: "username", Flag: "username", In: "query", GoType: "string", Help: "username (query)", Required: false},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime (query, uint64)", Required: false, Format: "uint64"},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime (query, uint64)", Required: false, Format: "uint64"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "workspaceId",
+			Flag:   "workspace-id",
+			In:     "query",
+			GoType: "int64",
+			Help:   "workspaceId (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "username",
+			Flag:   "username",
+			In:     "query",
+			GoType: "string",
+			Help:   "username (query)",
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime (query, uint64)",
+			Format: "uint64",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime (query, uint64)",
+			Format: "uint64",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"amountDue", "productName", "voucherPayment"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"amountDue", "productName", "voucherPayment"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Bill",
 		Use:         "list-bills",
 		Short:       "Bill_ListBills",
 		OperationID: "Bill_ListBills",
 		Method:      "GET",
 		PathTpl:     "/apis/leopard.io/v1alpha1/bills",
-		Params: []runtime.ParamSpec{
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "billId", Flag: "bill-id", In: "query", GoType: "string", Help: "billId (query)", Required: false},
-			{Name: "orderId", Flag: "order-id", In: "query", GoType: "string", Help: "orderId (query)", Required: false},
-			{Name: "resourceId", Flag: "resource-id", In: "query", GoType: "string", Help: "resourceId (query)", Required: false},
-			{Name: "billingType", Flag: "billing-type", In: "query", GoType: "string", Help: "billingType (query)", Required: false},
-			{Name: "productName", Flag: "product-name", In: "query", GoType: "string", Help: "productName (query)", Required: false},
-			{Name: "username", Flag: "username", In: "query", GoType: "string", Help: "username (query)", Required: false},
-			{Name: "billingTimeStart", Flag: "billing-time-start", In: "query", GoType: "string", Help: "billingTimeStart (query)", Required: false},
-			{Name: "billingTimeEnd", Flag: "billing-time-end", In: "query", GoType: "string", Help: "billingTimeEnd (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "billId",
+			Flag:   "bill-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "billId (query)",
+		}, runtime.ParamSpec{
+			Name:   "orderId",
+			Flag:   "order-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "orderId (query)",
+		}, runtime.ParamSpec{
+			Name:   "resourceId",
+			Flag:   "resource-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "resourceId (query)",
+		}, runtime.ParamSpec{
+			Name:   "billingType",
+			Flag:   "billing-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "billingType (query)",
+		}, runtime.ParamSpec{
+			Name:   "productName",
+			Flag:   "product-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "productName (query)",
+		}, runtime.ParamSpec{
+			Name:   "username",
+			Flag:   "username",
+			In:     "query",
+			GoType: "string",
+			Help:   "username (query)",
+		}, runtime.ParamSpec{
+			Name:   "billingTimeStart",
+			Flag:   "billing-time-start",
+			In:     "query",
+			GoType: "string",
+			Help:   "billingTimeStart (query)",
+		}, runtime.ParamSpec{
+			Name:   "billingTimeEnd",
+			Flag:   "billing-time-end",
+			In:     "query",
+			GoType: "string",
+			Help:   "billingTimeEnd (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "amountDue", "billId", "billingItem", "billingMonth", "billingType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "amountDue", "billId", "billingItem", "billingMonth", "billingType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Bill",
 		Use:         "query-bills",
 		Short:       "Query bills",
@@ -74,31 +167,85 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/leopard.io/v1alpha1/bills/query",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{Type: "string"}, "filter": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}, "filterByAnd": &runtime.SchemaSpec{Type: "boolean"}, "page": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "pageSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "productName": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "skuId": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "start": &runtime.SchemaSpec{Type: "string"}, "userId": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{
+					Type: "string",
+				}, "filter": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"values": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}},
+						},
+					},
+				}, "filterByAnd": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "page": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "pageSize": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "productName": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "skuId": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "start": &runtime.SchemaSpec{
+					Type: "string",
+				}, "userId": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"type", "amountDue", "billId", "billingItem", "billingMonth", "billingType"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"type", "amountDue", "billId", "billingItem", "billingMonth", "billingType"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Order",
 		Use:         "get-products",
 		Short:       "Order_GetProducts",
 		OperationID: "Order_GetProducts",
 		Method:      "GET",
 		PathTpl:     "/apis/leopard.io/v1alpha1/orders/products",
-		Output:      runtime.OutputHints{ListPath: "products", DefaultColumns: []string{"name", "id"}},
+		Output: runtime.OutputHints{
+			ListPath:       "products",
+			DefaultColumns: []string{"name", "id"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Product",
 		Use:         "get-sku-price",
 		Short:       "Product_GetSKUPrice",
 		OperationID: "Product_GetSKUPrice",
 		Method:      "GET",
 		PathTpl:     "/apis/leopard.io/v1alpha1/products/skus/{id}/price",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Product",
 		Use:         "list-product-sk-us",
 		Short:       "Product_ListProductSKUs",
@@ -107,44 +254,170 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/leopard.io/v1alpha1/products/skus",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"billingType": &runtime.SchemaSpec{Type: "string"}, "filter": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"values": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}, "filterByAnd": &runtime.SchemaSpec{Type: "boolean"}, "page": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "pageSize": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "product": &runtime.SchemaSpec{Type: "string"}, "regionId": &runtime.SchemaSpec{Type: "string"}, "sortOrder": &runtime.SchemaSpec{Type: "string", Enum: []string{"ASC", "DESC"}}, "sortType": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"billingType": &runtime.SchemaSpec{
+					Type: "string",
+				}, "filter": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"values": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}},
+						},
+					},
+				}, "filterByAnd": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "page": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "pageSize": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "product": &runtime.SchemaSpec{
+					Type: "string",
+				}, "regionId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sortOrder": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"ASC", "DESC"},
+				}, "sortType": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "available", "billingType", "canTransferPayAsYouGo", "displayOrder", "inventory"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "available", "billingType", "canTransferPayAsYouGo", "displayOrder", "inventory"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Product",
 		Use:         "list-sku-infos",
 		Short:       "Product_ListSKUInfos",
 		OperationID: "Product_ListSKUInfos",
 		Method:      "GET",
 		PathTpl:     "/apis/leopard.io/v1alpha1/products/sku-infos",
-		Params: []runtime.ParamSpec{
-			{Name: "product", Flag: "product", In: "query", GoType: "string", Help: "product (query)", Required: false},
-			{Name: "region", Flag: "region", In: "query", GoType: "string", Help: "region (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "product",
+			Flag:   "product",
+			In:     "query",
+			GoType: "string",
+			Help:   "product (query)",
+		}, runtime.ParamSpec{
+			Name:   "region",
+			Flag:   "region",
+			In:     "query",
+			GoType: "string",
+			Help:   "region (query)",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "available", "billingType", "canTransferPayAsYouGo", "displayOrder", "inventory"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "available", "billingType", "canTransferPayAsYouGo", "displayOrder", "inventory"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Transaction",
 		Use:         "list-transactions",
 		Short:       "Transaction_ListTransactions",
 		OperationID: "Transaction_ListTransactions",
 		Method:      "GET",
 		PathTpl:     "/apis/leopard.io/v1alpha1/transactions",
-		Params: []runtime.ParamSpec{
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "serialNumber", Flag: "serial-number", In: "query", GoType: "string", Help: "serialNumber (query)", Required: false},
-			{Name: "billingId", Flag: "billing-id", In: "query", GoType: "string", Help: "billingId (query)", Required: false},
-			{Name: "paymentType", Flag: "payment-type", In: "query", GoType: "string", Help: "paymentType (query)", Required: false},
-			{Name: "transactionType", Flag: "transaction-type", In: "query", GoType: "string", Help: "transactionType (query)", Required: false},
-			{Name: "transactionChannel", Flag: "transaction-channel", In: "query", GoType: "string", Help: "transactionChannel (query)", Required: false},
-			{Name: "username", Flag: "username", In: "query", GoType: "string", Help: "username (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query)",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "serialNumber",
+			Flag:   "serial-number",
+			In:     "query",
+			GoType: "string",
+			Help:   "serialNumber (query)",
+		}, runtime.ParamSpec{
+			Name:   "billingId",
+			Flag:   "billing-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "billingId (query)",
+		}, runtime.ParamSpec{
+			Name:   "paymentType",
+			Flag:   "payment-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "paymentType (query)",
+		}, runtime.ParamSpec{
+			Name:   "transactionType",
+			Flag:   "transaction-type",
+			In:     "query",
+			GoType: "string",
+			Help:   "transactionType (query)",
+		}, runtime.ParamSpec{
+			Name:   "transactionChannel",
+			Flag:   "transaction-channel",
+			In:     "query",
+			GoType: "string",
+			Help:   "transactionChannel (query)",
+		}, runtime.ParamSpec{
+			Name:   "username",
+			Flag:   "username",
+			In:     "query",
+			GoType: "string",
+			Help:   "username (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"amount", "balance", "billingId", "paymentType", "serialNumber", "transactionChannel"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"amount", "balance", "billingId", "paymentType", "serialNumber", "transactionChannel"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
 }

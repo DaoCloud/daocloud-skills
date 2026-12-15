@@ -3,12 +3,11 @@
 package insight
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/lathe-cli/lathe/pkg/runtime"
+	"github.com/spf13/cobra"
 )
 
-const generatedSchemaVersion = 17
+const generatedSchemaVersion = 27
 
 func Mount(root *cobra.Command) error {
 	if err := runtime.AssertSchema(generatedSchemaVersion); err != nil {
@@ -25,7 +24,7 @@ func MountFlat(root *cobra.Command) error {
 }
 
 var Specs = []runtime.CommandSpec{
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "add-group-rule",
 		Short:       "Add a rule to an existing group",
@@ -33,15 +32,65 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_AddGroupRule",
 		Method:      "POST",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}/rules",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "required; (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"rule": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "duration": &runtime.SchemaSpec{Type: "string"}, "expr": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "logFilterCondition": &runtime.SchemaSpec{Type: "string", Description: "logs alert part\nonly need when rule source is LOG_TPL.", Enum: []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"}}, "logQueryString": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"}}, "thresholdNum": &runtime.SchemaSpec{Type: "number", Format: "float"}, "thresholdSymbol": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"rule": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "description": &runtime.SchemaSpec{
+						Type: "string",
+					}, "duration": &runtime.SchemaSpec{
+						Type: "string",
+					}, "expr": &runtime.SchemaSpec{
+						Type: "string",
+					}, "labels": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "logFilterCondition": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "logs alert part\nonly need when rule source is LOG_TPL.",
+						Enum:        []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"},
+					}, "logQueryString": &runtime.SchemaSpec{
+						Type: "string",
+					}, "name": &runtime.SchemaSpec{
+						Type: "string",
+					}, "severity": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+					}, "source": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"},
+					}, "thresholdNum": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "float",
+					}, "thresholdSymbol": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "clean-alert-history",
 		Short:       "Trigger cleanup of alert history (respects retention config)",
@@ -50,7 +99,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/history/clean",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "count-alert",
 		Short:       "Count alerts grouped by time/severity/target",
@@ -58,21 +107,80 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_CountAlert",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/alertcount",
-		Params: []runtime.ParamSpec{
-			{Name: "resolved", Flag: "resolved", In: "query", GoType: "bool", Help: "resolved (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "targetType", Flag: "target-type", In: "query", GoType: "string", Help: "targetType (query, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD)", Required: false, Default: "TARGET_TYPE_UNSPECIFIED", Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"}},
-			{Name: "target", Flag: "target", In: "query", GoType: "string", Help: "target (query)", Required: false},
-			{Name: "severity", Flag: "severity", In: "query", GoType: "string", Help: "severity (query, one of: SEVERITY_UNSPECIFIED|CRITICAL|WARNING|INFO)", Required: false, Default: "SEVERITY_UNSPECIFIED", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start == 0 means from 1970.01.01 (query, int64)", Required: false, Format: "int64"},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "step unit is minute (query, int64)", Required: false, Format: "int64"},
-			{Name: "groupByType", Flag: "group-by-type", In: "query", GoType: "bool", Help: "groupByType (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "resolved",
+			Flag:   "resolved",
+			In:     "query",
+			GoType: "bool",
+			Help:   "resolved (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:    "targetType",
+			Flag:    "target-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "targetType (query, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD)",
+			Default: "TARGET_TYPE_UNSPECIFIED",
+			Enum:    []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"},
+		}, runtime.ParamSpec{
+			Name:   "target",
+			Flag:   "target",
+			In:     "query",
+			GoType: "string",
+			Help:   "target (query)",
+		}, runtime.ParamSpec{
+			Name:    "severity",
+			Flag:    "severity",
+			In:      "query",
+			GoType:  "string",
+			Help:    "severity (query, one of: SEVERITY_UNSPECIFIED|CRITICAL|WARNING|INFO)",
+			Default: "SEVERITY_UNSPECIFIED",
+			Enum:    []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start == 0 means from 1970.01.01 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "step unit is minute (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "groupByType",
+			Flag:   "group-by-type",
+			In:     "query",
+			GoType: "bool",
+			Help:   "groupByType (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "data",
+			DefaultColumns: []string{"end", "start"},
 		},
-		Output: runtime.OutputHints{ListPath: "data", DefaultColumns: []string{"end", "start"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "create-group",
 		Short:       "Create an alert group (with rules / receivers)",
@@ -82,11 +190,102 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "notificationTemplate": &runtime.SchemaSpec{Type: "string"}, "notifyRepeatConfig": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"interval": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}}}}, "receivers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"names": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"}}}}}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "duration": &runtime.SchemaSpec{Type: "string"}, "expr": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "logFilterCondition": &runtime.SchemaSpec{Type: "string", Description: "logs alert part\nonly need when rule source is LOG_TPL.", Enum: []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"}}, "logQueryString": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"}}, "thresholdNum": &runtime.SchemaSpec{Type: "number", Format: "float"}, "thresholdSymbol": &runtime.SchemaSpec{Type: "string"}}}}, "targetType": &runtime.SchemaSpec{Type: "string", Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"}}, "targets": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "notificationTemplate": &runtime.SchemaSpec{
+					Type: "string",
+				}, "notifyRepeatConfig": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"interval": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "severity": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+						}},
+					},
+				}, "receivers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"names": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"},
+						}},
+					},
+				}, "rules": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "description": &runtime.SchemaSpec{
+							Type: "string",
+						}, "duration": &runtime.SchemaSpec{
+							Type: "string",
+						}, "expr": &runtime.SchemaSpec{
+							Type: "string",
+						}, "labels": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "logFilterCondition": &runtime.SchemaSpec{
+							Type:        "string",
+							Description: "logs alert part\nonly need when rule source is LOG_TPL.",
+							Enum:        []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"},
+						}, "logQueryString": &runtime.SchemaSpec{
+							Type: "string",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "severity": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+						}, "source": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"},
+						}, "thresholdNum": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "float",
+						}, "thresholdSymbol": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "targetType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"},
+				}, "targets": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "notifyRepeatConfig", DefaultColumns: []string{"interval", "severity"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "create-inhibition",
 		Short:       "Create an inhibition rule (source matchers suppress target matchers)",
@@ -96,11 +295,52 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/inhibitions",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "equal": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "sourceMatchers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "targetMatchers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "equal": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sourceMatchers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "targetMatchers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "equal"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "create-provider",
 		Short:       "Create an SMS provider",
@@ -110,10 +350,52 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/providers",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aliyun": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKeyId": &runtime.SchemaSpec{Type: "string"}, "accessKeySecret": &runtime.SchemaSpec{Type: "string"}, "signName": &runtime.SchemaSpec{Type: "string"}, "templateCode": &runtime.SchemaSpec{Type: "string"}}}, "createAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "custom": &runtime.SchemaSpec{Type: "object"}, "name": &runtime.SchemaSpec{Type: "string"}, "template": &runtime.SchemaSpec{Type: "string"}, "tencent": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secretId": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}, "sign": &runtime.SchemaSpec{Type: "string"}, "smsSdkAppId": &runtime.SchemaSpec{Type: "string"}, "templateId": &runtime.SchemaSpec{Type: "string"}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_TYPE_UNSPECIFIED", "aliyun", "tencent", "custom"}}, "updateAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"aliyun": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"accessKeyId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "accessKeySecret": &runtime.SchemaSpec{
+						Type: "string",
+					}, "signName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateCode": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "createAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "custom": &runtime.SchemaSpec{
+					Type: "object",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "template": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tencent": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secretId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "secretKey": &runtime.SchemaSpec{
+						Type: "string",
+					}, "sign": &runtime.SchemaSpec{
+						Type: "string",
+					}, "smsSdkAppId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateId": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"PROVIDER_TYPE_UNSPECIFIED", "aliyun", "tencent", "custom"},
+				}, "updateAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "create-receiver",
 		Short:       "Create a notification receiver (email/dingtalk/wecom/webhook/lark/sms/message)",
@@ -123,10 +405,115 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/receivers",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"createAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "description": &runtime.SchemaSpec{Type: "string"}, "dingtalk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{Type: "string"}, "webhook": &runtime.SchemaSpec{Type: "string"}}}, "email": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"to": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "lark": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{Type: "string", Description: "For chat bot secrity, add sign for every request, more detail in https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN#3c6592d6\nIf secret is empty string, we will not try to sign request body."}, "webhook": &runtime.SchemaSpec{Type: "string"}}}, "message": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"users": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "userId": &runtime.SchemaSpec{Type: "string"}}}}}}, "name": &runtime.SchemaSpec{Type: "string"}, "sms": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"contact": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "phone": &runtime.SchemaSpec{Type: "string"}}}}, "provider": &runtime.SchemaSpec{Type: "string"}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"}}, "updateAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "webhook": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"httpConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"basicAuth": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "bearerToken": &runtime.SchemaSpec{Type: "string"}, "headers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Description: "See k8s.io.api.core.v1.HTTPHeader.", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "tlsConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"insecureSkipVerify": &runtime.SchemaSpec{Type: "boolean"}}}}}, "url": &runtime.SchemaSpec{Type: "string"}}}, "wecom": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"webhook": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"createAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "dingtalk": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{
+						Type: "string",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "email": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"to": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "lark": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "For chat bot secrity, add sign for every request, more detail in https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN#3c6592d6\nIf secret is empty string, we will not try to sign request body.",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "message": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"users": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "userId": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sms": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"contact": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "phone": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "provider": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"},
+				}, "updateAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "webhook": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"httpConfig": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"basicAuth": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+								Type: "string",
+							}, "username": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "bearerToken": &runtime.SchemaSpec{
+							Type: "string",
+						}, "headers": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "See k8s.io.api.core.v1.HTTPHeader.",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "tlsConfig": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"insecureSkipVerify": &runtime.SchemaSpec{
+								Type: "boolean",
+							}},
+						}},
+					}, "url": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "wecom": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "create-rule-template",
 		Short:       "Create a rule template (bundle of rules)",
@@ -136,11 +523,65 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/rule-templates",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "duration": &runtime.SchemaSpec{Type: "string"}, "expr": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "logFilterCondition": &runtime.SchemaSpec{Type: "string", Description: "logs alert part\nonly need when rule source is LOG_TPL.", Enum: []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"}}, "logQueryString": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"}}, "thresholdNum": &runtime.SchemaSpec{Type: "number", Format: "float"}, "thresholdSymbol": &runtime.SchemaSpec{Type: "string"}}}}, "targetType": &runtime.SchemaSpec{Type: "string", Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "rules": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "description": &runtime.SchemaSpec{
+							Type: "string",
+						}, "duration": &runtime.SchemaSpec{
+							Type: "string",
+						}, "expr": &runtime.SchemaSpec{
+							Type: "string",
+						}, "labels": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "logFilterCondition": &runtime.SchemaSpec{
+							Type:        "string",
+							Description: "logs alert part\nonly need when rule source is LOG_TPL.",
+							Enum:        []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"},
+						}, "logQueryString": &runtime.SchemaSpec{
+							Type: "string",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "severity": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+						}, "source": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"},
+						}, "thresholdNum": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "float",
+						}, "thresholdSymbol": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "targetType": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "rules", DefaultColumns: []string{"name", "description", "duration", "expr", "logFilterCondition", "logQueryString"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "create-silence",
 		Short:       "Create an alert silence (label matchers + optional schedule)",
@@ -150,11 +591,57 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/silences",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"activeTimeInterval": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"timeRanges": &runtime.SchemaSpec{Type: "array", Description: "if weekday_range is null, start and end is the unix timestamp like\n1678350699;\nif weekday_range is not null, start and end represents a range\nof seconds within a 86400 second day.In this case, start can be greater\nthan end; For example, 17:00 to End of the day would Start at 61200 and End\nat 86400.[default timezone is UTC]\nsupport multiple timerange if weekday_range is not null.", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "start": &runtime.SchemaSpec{Type: "string", Format: "int64"}}}}, "weekdayRange": &runtime.SchemaSpec{Type: "array", Description: "A list ranges between [0, 6] where 0 = Sunday.\nFor example: [1,2] means Monday and Tuesday.\n[0,1,2,3,4,5,6] means all week.", Items: &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "clusterName": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "matches": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"activeTimeInterval": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"timeRanges": &runtime.SchemaSpec{
+						Type:        "array",
+						Description: "if weekday_range is null, start and end is the unix timestamp like\n1678350699;\nif weekday_range is not null, start and end represents a range\nof seconds within a 86400 second day.In this case, start can be greater\nthan end; For example, 17:00 to End of the day would Start at 61200 and End\nat 86400.[default timezone is UTC]\nsupport multiple timerange if weekday_range is not null.",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}, "start": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}},
+						},
+					}, "weekdayRange": &runtime.SchemaSpec{
+						Type:        "array",
+						Description: "A list ranges between [0, 6] where 0 = Sunday.\nFor example: [1,2] means Monday and Tuesday.\n[0,1,2,3,4,5,6] means all week.",
+						Items: &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						},
+					}},
+				}, "clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "matches": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "matches", DefaultColumns: []string{"type", "key", "value"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "create-template",
 		Short:       "Create a notification template (body per channel)",
@@ -164,10 +651,37 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/templates",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dingtalk": &runtime.SchemaSpec{Type: "string"}, "email": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{Type: "string"}, "subject": &runtime.SchemaSpec{Type: "string"}}}, "lark": &runtime.SchemaSpec{Type: "string"}, "message": &runtime.SchemaSpec{Type: "string"}, "webhook": &runtime.SchemaSpec{Type: "string"}, "wecom": &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dingtalk": &runtime.SchemaSpec{
+						Type: "string",
+					}, "email": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{
+							Type: "string",
+						}, "subject": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "lark": &runtime.SchemaSpec{
+						Type: "string",
+					}, "message": &runtime.SchemaSpec{
+						Type: "string",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}, "wecom": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-group",
 		Short:       "Delete an alert group",
@@ -175,11 +689,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteGroup",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-group-rule",
 		Short:       "Delete a rule from a group",
@@ -187,12 +706,23 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteGroupRule",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}/rules/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "required; id is group id (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "required; name is rule name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; id is group id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; name is rule name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-inhibition",
 		Short:       "Delete an inhibition rule",
@@ -200,11 +730,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteInhibition",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/inhibitions/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-provider",
 		Short:       "Delete an SMS provider",
@@ -212,11 +747,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteProvider",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/providers/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-receiver",
 		Short:       "Delete a notification receiver",
@@ -224,11 +764,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteReceiver",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/receivers/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-rule-template",
 		Short:       "Delete a rule template",
@@ -236,11 +781,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteRuleTemplate",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/rule-templates/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-silence",
 		Short:       "Delete an alert silence",
@@ -248,11 +798,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteSilence",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/silences/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "delete-template",
 		Short:       "Delete a notification template",
@@ -260,11 +815,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_DeleteTemplate",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/templates/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-alert",
 		Aliases:     []string{"describe-alert"},
@@ -273,12 +833,23 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetAlert",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/alerts/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, int64)", Required: true, Format: "int64"},
-			{Name: "resolved", Flag: "resolved", In: "query", GoType: "bool", Help: "resolved (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, int64)",
+			Required: true,
+			Format:   "int64",
+		}, runtime.ParamSpec{
+			Name:   "resolved",
+			Flag:   "resolved",
+			In:     "query",
+			GoType: "bool",
+			Help:   "resolved (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-group",
 		Aliases:     []string{"describe-group"},
@@ -287,12 +858,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetGroup",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "notifyRepeatConfig", DefaultColumns: []string{"interval", "severity"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-group-rule",
 		Short:       "Get a single rule by group id + rule name",
@@ -300,12 +875,23 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetGroupRule",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}/rules/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "required; id is group id (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "required; name is rule name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; id is group id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; name is rule name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-inhibition",
 		Short:       "Get an inhibition by ID",
@@ -313,12 +899,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetInhibition",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/inhibitions/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "equal"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-provider",
 		Short:       "Get an SMS provider by name",
@@ -326,11 +916,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetProvider",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/providers/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-receiver",
 		Aliases:     []string{"describe-receiver"},
@@ -339,12 +934,24 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetReceiver",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/receivers/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "Required. webhook | email | dingtalk | wecom | sms | message | lark", Required: false, Default: "RECEIVER_TYPE_UNSPECIFIED", Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "type",
+			Flag:    "type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "Required. webhook | email | dingtalk | wecom | sms | message | lark",
+			Default: "RECEIVER_TYPE_UNSPECIFIED",
+			Enum:    []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-rule-template",
 		Short:       "Get a rule template by ID",
@@ -352,12 +959,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetRuleTemplate",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/rule-templates/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "rules", DefaultColumns: []string{"name", "description", "duration", "expr", "logFilterCondition", "logQueryString"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-silence",
 		Short:       "Get a silence by ID",
@@ -365,12 +976,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetSilence",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/silences/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "matches", DefaultColumns: []string{"type", "key", "value"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-smtp-status",
 		Short:       "Check whether SMTP is configured (required for email receivers)",
@@ -379,7 +994,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/smtp",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "get-template",
 		Short:       "Get a notification template by name",
@@ -387,11 +1002,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_GetTemplate",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/templates/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-alerts",
 		Aliases:     []string{"ls-alerts"},
@@ -400,25 +1020,110 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListAlerts",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/alerts",
-		Params: []runtime.ParamSpec{
-			{Name: "resolved", Flag: "resolved", In: "query", GoType: "bool", Help: "set resolved to True shows alert histories (query)", Required: false},
-			{Name: "groupName", Flag: "group-name", In: "query", GoType: "string", Help: "filter alerts by group name fuzzily (query)", Required: false},
-			{Name: "groupId", Flag: "group-id", In: "query", GoType: "string", Help: "filter alerts by group id (query)", Required: false},
-			{Name: "ruleName", Flag: "rule-name", In: "query", GoType: "string", Help: "filter alerts by rule name fuzzily (query)", Required: false},
-			{Name: "ruleId", Flag: "rule-id", In: "query", GoType: "string", Help: "filter alerts by rule id (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "filter alerts by cluster name (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter alerts by namespace (query)", Required: false},
-			{Name: "severity", Flag: "severity", In: "query", GoType: "string", Help: "SEVERITY_UNSPECIFIED | CRITICAL | WARNING | INFO", Required: false, Default: "SEVERITY_UNSPECIFIED", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}},
-			{Name: "targetType", Flag: "target-type", In: "query", GoType: "string", Help: "TARGET_TYPE_UNSPECIFIED | GLOBAL | CLUSTER | NAMESPACE | NODE | DEPLOYMENT | STATEFULSET | DAEMONSET | POD", Required: false, Default: "TARGET_TYPE_UNSPECIFIED", Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"}},
-			{Name: "target", Flag: "target", In: "query", GoType: "string", Help: "filter alerts by target (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
-			{Name: "status", Flag: "status", In: "query", GoType: "[]string", Help: "filter by alert's status (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "resolved",
+			Flag:   "resolved",
+			In:     "query",
+			GoType: "bool",
+			Help:   "set resolved to True shows alert histories (query)",
+		}, runtime.ParamSpec{
+			Name:   "groupName",
+			Flag:   "group-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by group name fuzzily (query)",
+		}, runtime.ParamSpec{
+			Name:   "groupId",
+			Flag:   "group-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by group id (query)",
+		}, runtime.ParamSpec{
+			Name:   "ruleName",
+			Flag:   "rule-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by rule name fuzzily (query)",
+		}, runtime.ParamSpec{
+			Name:   "ruleId",
+			Flag:   "rule-id",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by rule id (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by cluster name (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by namespace (query)",
+		}, runtime.ParamSpec{
+			Name:    "severity",
+			Flag:    "severity",
+			In:      "query",
+			GoType:  "string",
+			Help:    "SEVERITY_UNSPECIFIED | CRITICAL | WARNING | INFO",
+			Default: "SEVERITY_UNSPECIFIED",
+			Enum:    []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+		}, runtime.ParamSpec{
+			Name:    "targetType",
+			Flag:    "target-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "TARGET_TYPE_UNSPECIFIED | GLOBAL | CLUSTER | NAMESPACE | NODE | DEPLOYMENT | STATEFULSET | DAEMONSET | POD",
+			Default: "TARGET_TYPE_UNSPECIFIED",
+			Enum:    []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"},
+		}, runtime.ParamSpec{
+			Name:   "target",
+			Flag:   "target",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by target (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}, runtime.ParamSpec{
+			Name:   "status",
+			Flag:   "status",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "filter by alert's status (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "id", "builtin", "clusterName", "description", "groupId"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "id", "builtin", "clusterName", "description", "groupId"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-group-rules",
 		Aliases:     []string{"ls-group-rules"},
@@ -427,18 +1132,69 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListGroupRules",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}/rules",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter rule by name (query)", Required: false},
-			{Name: "severity", Flag: "severity", In: "query", GoType: "string", Help: "SEVERITY_UNSPECIFIED | CRITICAL | WARNING | INFO", Required: false, Default: "SEVERITY_UNSPECIFIED", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}},
-			{Name: "status", Flag: "status", In: "query", GoType: "string", Help: "UNSPECIFIED | FIRING | ENABLED", Required: false, Default: "UNSPECIFIED", Enum: []string{"UNSPECIFIED", "FIRING", "ENABLED"}},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter rule by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "severity",
+			Flag:    "severity",
+			In:      "query",
+			GoType:  "string",
+			Help:    "SEVERITY_UNSPECIFIED | CRITICAL | WARNING | INFO",
+			Default: "SEVERITY_UNSPECIFIED",
+			Enum:    []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+		}, runtime.ParamSpec{
+			Name:    "status",
+			Flag:    "status",
+			In:      "query",
+			GoType:  "string",
+			Help:    "UNSPECIFIED | FIRING | ENABLED",
+			Default: "UNSPECIFIED",
+			Enum:    []string{"UNSPECIFIED", "FIRING", "ENABLED"},
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "createAt", "description", "duration", "expr"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "createAt", "description", "duration", "expr"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-groups",
 		Aliases:     []string{"ls-groups"},
@@ -447,18 +1203,64 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListGroups",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups",
-		Params: []runtime.ParamSpec{
-			{Name: "builtin", Flag: "builtin", In: "query", GoType: "bool", Help: "builtin (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter group by name (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "filter alerts by cluster name (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter alerts by namespace (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "builtin",
+			Flag:   "builtin",
+			In:     "query",
+			GoType: "bool",
+			Help:   "builtin (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter group by name (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by cluster name (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter alerts by namespace (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "id", "builtin", "clusterName", "createAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "id", "builtin", "clusterName", "createAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-inhibitions",
 		Aliases:     []string{"ls-inhibitions"},
@@ -467,17 +1269,58 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListInhibitions",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/inhibitions",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "name (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "name (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "id", "clusterName", "createAt", "description"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "id", "clusterName", "createAt", "description"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-providers",
 		Short:       "List SMS providers (Aliyun / Tencent / custom)",
@@ -485,16 +1328,52 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListProviders",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/providers",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter template by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
-			{Name: "exactSearch", Flag: "exact-search", In: "query", GoType: "bool", Help: "exact search by name (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter template by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}, runtime.ParamSpec{
+			Name:   "exactSearch",
+			Flag:   "exact-search",
+			In:     "query",
+			GoType: "bool",
+			Help:   "exact search by name (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "createAt", "template", "updateAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "createAt", "template", "updateAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-receivers",
 		Aliases:     []string{"ls-receivers"},
@@ -503,17 +1382,60 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListReceivers",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/receivers",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "name (query)", Required: false},
-			{Name: "type", Flag: "type", In: "query", GoType: "string", Help: "RECEIVER_TYPE_UNSPECIFIED | webhook | email | dingtalk | wecom | sms | message | lark", Required: false, Default: "RECEIVER_TYPE_UNSPECIFIED", Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"}},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
-			{Name: "exactSearch", Flag: "exact-search", In: "query", GoType: "bool", Help: "exact search by name (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "name (query)",
+		}, runtime.ParamSpec{
+			Name:    "type",
+			Flag:    "type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "RECEIVER_TYPE_UNSPECIFIED | webhook | email | dingtalk | wecom | sms | message | lark",
+			Default: "RECEIVER_TYPE_UNSPECIFIED",
+			Enum:    []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"},
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}, runtime.ParamSpec{
+			Name:   "exactSearch",
+			Flag:   "exact-search",
+			In:     "query",
+			GoType: "bool",
+			Help:   "exact search by name (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "createAt", "description", "updateAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "createAt", "description", "updateAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-rule-template-summary",
 		Short:       "List rule template summaries (id/name/targetType only)",
@@ -521,12 +1443,21 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListRuleTemplateSummary",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/rule-template-summary",
-		Params: []runtime.ParamSpec{
-			{Name: "targetType", Flag: "target-type", In: "query", GoType: "string", Help: "filter by target type (query, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD)", Required: false, Default: "TARGET_TYPE_UNSPECIFIED", Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:    "targetType",
+			Flag:    "target-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "filter by target type (query, one of: TARGET_TYPE_UNSPECIFIED|GLOBAL|CLUSTER|NAMESPACE|NODE|DEPLOYMENT|STATEFULSET|DAEMONSET|POD)",
+			Default: "TARGET_TYPE_UNSPECIFIED",
+			Enum:    []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "targetType"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "targetType"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-rule-templates",
 		Short:       "List alert rule templates (reusable rule bundles)",
@@ -534,17 +1465,60 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListRuleTemplates",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/rule-templates",
-		Params: []runtime.ParamSpec{
-			{Name: "builtin", Flag: "builtin", In: "query", GoType: "bool", Help: "builtin (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter group by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
-			{Name: "targetType", Flag: "target-type", In: "query", GoType: "string", Help: "TARGET_TYPE_UNSPECIFIED | GLOBAL | CLUSTER | NAMESPACE | NODE | DEPLOYMENT | STATEFULSET | DAEMONSET | POD", Required: false, Default: "TARGET_TYPE_UNSPECIFIED", Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "builtin",
+			Flag:   "builtin",
+			In:     "query",
+			GoType: "bool",
+			Help:   "builtin (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter group by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}, runtime.ParamSpec{
+			Name:    "targetType",
+			Flag:    "target-type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "TARGET_TYPE_UNSPECIFIED | GLOBAL | CLUSTER | NAMESPACE | NODE | DEPLOYMENT | STATEFULSET | DAEMONSET | POD",
+			Default: "TARGET_TYPE_UNSPECIFIED",
+			Enum:    []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "count", "createAt", "description", "targetType"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "count", "createAt", "description", "targetType"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-silences",
 		Aliases:     []string{"ls-silences"},
@@ -553,15 +1527,37 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListSilences",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/silences",
-		Params: []runtime.ParamSpec{
-			{Name: "expired", Flag: "expired", In: "query", GoType: "bool", Help: "set \"expired\" to false show silences that vaild for now, otherwise show (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "name (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "expired",
+			Flag:   "expired",
+			In:     "query",
+			GoType: "bool",
+			Help:   "set \"expired\" to false show silences that vaild for now, otherwise show (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "name (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "id", "clusterName", "createAt", "description"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "id", "clusterName", "createAt", "description"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-template-summary",
 		Short:       "List notification template summaries (lightweight)",
@@ -569,17 +1565,58 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListTemplateSummary",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/template-summary",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter template by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
-			{Name: "exactSearch", Flag: "exact-search", In: "query", GoType: "bool", Help: "exact search by name (query)", Required: false},
-			{Name: "builtin", Flag: "builtin", In: "query", GoType: "bool", Help: "search builtin only (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter template by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}, runtime.ParamSpec{
+			Name:   "exactSearch",
+			Flag:   "exact-search",
+			In:     "query",
+			GoType: "bool",
+			Help:   "exact search by name (query)",
+		}, runtime.ParamSpec{
+			Name:   "builtin",
+			Flag:   "builtin",
+			In:     "query",
+			GoType: "bool",
+			Help:   "search builtin only (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "builtin", "description", "updateAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "builtin", "description", "updateAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "list-templates",
 		Aliases:     []string{"ls-templates"},
@@ -588,17 +1625,58 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_ListTemplates",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/templates",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter template by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "[]string", Help: "sorts determines the data list order, support multiple sort option. (query)", Required: false},
-			{Name: "exactSearch", Flag: "exact-search", In: "query", GoType: "bool", Help: "exact search by name (query)", Required: false},
-			{Name: "builtin", Flag: "builtin", In: "query", GoType: "bool", Help: "search builtin only (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter template by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "sorts determines the data list order, support multiple sort option. (query)",
+		}, runtime.ParamSpec{
+			Name:   "exactSearch",
+			Flag:   "exact-search",
+			In:     "query",
+			GoType: "bool",
+			Help:   "exact search by name (query)",
+		}, runtime.ParamSpec{
+			Name:   "builtin",
+			Flag:   "builtin",
+			In:     "query",
+			GoType: "bool",
+			Help:   "search builtin only (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "builtin", "createAt", "description", "updateAt"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "builtin", "createAt", "description", "updateAt"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "preview-rule",
 		Short:       "Preview a rule's evaluation (matrix output) before saving",
@@ -608,11 +1686,82 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/rules/preview",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"group": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "targetType": &runtime.SchemaSpec{Type: "string", Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"}}, "targets": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "params": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "start": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "step": &runtime.SchemaSpec{Type: "number", Format: "double"}}}, "rule": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "duration": &runtime.SchemaSpec{Type: "string"}, "expr": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "logFilterCondition": &runtime.SchemaSpec{Type: "string", Description: "logs alert part\nonly need when rule source is LOG_TPL.", Enum: []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"}}, "logQueryString": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"}}, "thresholdNum": &runtime.SchemaSpec{Type: "number", Format: "float"}, "thresholdSymbol": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"group": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "namespace": &runtime.SchemaSpec{
+						Type: "string",
+					}, "targetType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"TARGET_TYPE_UNSPECIFIED", "GLOBAL", "CLUSTER", "NAMESPACE", "NODE", "DEPLOYMENT", "STATEFULSET", "DAEMONSET", "POD"},
+					}, "targets": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "params": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "int64",
+					}, "start": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "int64",
+					}, "step": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}},
+				}, "rule": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "description": &runtime.SchemaSpec{
+						Type: "string",
+					}, "duration": &runtime.SchemaSpec{
+						Type: "string",
+					}, "expr": &runtime.SchemaSpec{
+						Type: "string",
+					}, "labels": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "logFilterCondition": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "logs alert part\nonly need when rule source is LOG_TPL.",
+						Enum:        []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"},
+					}, "logQueryString": &runtime.SchemaSpec{
+						Type: "string",
+					}, "name": &runtime.SchemaSpec{
+						Type: "string",
+					}, "severity": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+					}, "source": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"},
+					}, "thresholdNum": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "float",
+					}, "thresholdSymbol": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "matrix"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "preview-silence",
 		Short:       "Preview which alerts a silence definition would match",
@@ -622,11 +1771,37 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/silences/preview",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "matches": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "namespace": &runtime.SchemaSpec{Type: "string"}, "size": &runtime.SchemaSpec{Type: "string", Format: "int64"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "matches": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "size": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "id", "builtin", "clusterName", "description", "groupId"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "id", "builtin", "clusterName", "description", "groupId"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "preview-template",
 		Short:       "Render a notification template against sample alert data",
@@ -636,10 +1811,100 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/templates/preview",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dingtalk": &runtime.SchemaSpec{Type: "string"}, "email": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{Type: "string"}, "subject": &runtime.SchemaSpec{Type: "string"}}}, "lark": &runtime.SchemaSpec{Type: "string"}, "message": &runtime.SchemaSpec{Type: "string"}, "webhook": &runtime.SchemaSpec{Type: "string"}, "wecom": &runtime.SchemaSpec{Type: "string"}}}, "data": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"alerts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "endsAt": &runtime.SchemaSpec{Type: "string"}, "fingerprint": &runtime.SchemaSpec{Type: "string"}, "generatorURL": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "startsAt": &runtime.SchemaSpec{Type: "string"}, "status": &runtime.SchemaSpec{Type: "string"}}}}, "commonAnnotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "commonLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "externalURL": &runtime.SchemaSpec{Type: "string"}, "groupKey": &runtime.SchemaSpec{Type: "string"}, "groupLabels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "receiver": &runtime.SchemaSpec{Type: "string"}, "status": &runtime.SchemaSpec{Type: "string"}, "truncatedAlerts": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "version": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dingtalk": &runtime.SchemaSpec{
+						Type: "string",
+					}, "email": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{
+							Type: "string",
+						}, "subject": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "lark": &runtime.SchemaSpec{
+						Type: "string",
+					}, "message": &runtime.SchemaSpec{
+						Type: "string",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}, "wecom": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "data": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"alerts": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+								Type: "object",
+								AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+									Schema: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								},
+							}, "endsAt": &runtime.SchemaSpec{
+								Type: "string",
+							}, "fingerprint": &runtime.SchemaSpec{
+								Type: "string",
+							}, "generatorURL": &runtime.SchemaSpec{
+								Type: "string",
+							}, "labels": &runtime.SchemaSpec{
+								Type: "object",
+								AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+									Schema: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								},
+							}, "startsAt": &runtime.SchemaSpec{
+								Type: "string",
+							}, "status": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "commonAnnotations": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "commonLabels": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "externalURL": &runtime.SchemaSpec{
+						Type: "string",
+					}, "groupKey": &runtime.SchemaSpec{
+						Type: "string",
+					}, "groupLabels": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "receiver": &runtime.SchemaSpec{
+						Type: "string",
+					}, "status": &runtime.SchemaSpec{
+						Type: "string",
+					}, "truncatedAlerts": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "int64",
+					}, "version": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "test-receiver",
 		Short:       "Send a test message to a receiver definition",
@@ -649,10 +1914,115 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/receivers/test",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"createAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "description": &runtime.SchemaSpec{Type: "string"}, "dingtalk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{Type: "string"}, "webhook": &runtime.SchemaSpec{Type: "string"}}}, "email": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"to": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "lark": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{Type: "string", Description: "For chat bot secrity, add sign for every request, more detail in https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN#3c6592d6\nIf secret is empty string, we will not try to sign request body."}, "webhook": &runtime.SchemaSpec{Type: "string"}}}, "message": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"users": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "userId": &runtime.SchemaSpec{Type: "string"}}}}}}, "name": &runtime.SchemaSpec{Type: "string"}, "sms": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"contact": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "phone": &runtime.SchemaSpec{Type: "string"}}}}, "provider": &runtime.SchemaSpec{Type: "string"}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"}}, "updateAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "webhook": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"httpConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"basicAuth": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "bearerToken": &runtime.SchemaSpec{Type: "string"}, "headers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Description: "See k8s.io.api.core.v1.HTTPHeader.", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "tlsConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"insecureSkipVerify": &runtime.SchemaSpec{Type: "boolean"}}}}}, "url": &runtime.SchemaSpec{Type: "string"}}}, "wecom": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"webhook": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"createAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "dingtalk": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{
+						Type: "string",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "email": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"to": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "lark": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "For chat bot secrity, add sign for every request, more detail in https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN#3c6592d6\nIf secret is empty string, we will not try to sign request body.",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "message": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"users": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "userId": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sms": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"contact": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "phone": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "provider": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"},
+				}, "updateAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "webhook": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"httpConfig": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"basicAuth": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+								Type: "string",
+							}, "username": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "bearerToken": &runtime.SchemaSpec{
+							Type: "string",
+						}, "headers": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "See k8s.io.api.core.v1.HTTPHeader.",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "tlsConfig": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"insecureSkipVerify": &runtime.SchemaSpec{
+								Type: "boolean",
+							}},
+						}},
+					}, "url": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "wecom": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-group",
 		Short:       "Update an alert group (description / receivers / notify only)",
@@ -660,16 +2030,53 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateGroup",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "notificationTemplate": &runtime.SchemaSpec{Type: "string"}, "notifyRepeatConfig": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"interval": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}}}}, "receivers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"names": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "notificationTemplate": &runtime.SchemaSpec{
+					Type: "string",
+				}, "notifyRepeatConfig": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"interval": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "severity": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+						}},
+					},
+				}, "receivers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"names": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"},
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "notifyRepeatConfig", DefaultColumns: []string{"interval", "severity"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-group-rule",
 		Short:       "Update a rule in a group",
@@ -677,16 +2084,64 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateGroupRule",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/{id}/rules/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "required; id is group id (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "required; (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; id is group id (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "duration": &runtime.SchemaSpec{Type: "string"}, "expr": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "logFilterCondition": &runtime.SchemaSpec{Type: "string", Description: "logs alert part\nonly need when rule source is LOG_TPL.", Enum: []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"}}, "logQueryString": &runtime.SchemaSpec{Type: "string"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}, "thresholdNum": &runtime.SchemaSpec{Type: "number", Format: "float"}, "thresholdSymbol": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "duration": &runtime.SchemaSpec{
+					Type: "string",
+				}, "expr": &runtime.SchemaSpec{
+					Type: "string",
+				}, "labels": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "logFilterCondition": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "logs alert part\nonly need when rule source is LOG_TPL.",
+					Enum:        []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"},
+				}, "logQueryString": &runtime.SchemaSpec{
+					Type: "string",
+				}, "severity": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+				}, "thresholdNum": &runtime.SchemaSpec{
+					Type:   "number",
+					Format: "float",
+				}, "thresholdSymbol": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-inhibition",
 		Short:       "Update an inhibition rule",
@@ -694,16 +2149,56 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateInhibition",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/inhibitions/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "equal": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "sourceMatchers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "targetMatchers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "equal": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "sourceMatchers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "targetMatchers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "equal"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-provider",
 		Short:       "Update an SMS provider",
@@ -711,15 +2206,60 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateProvider",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/providers/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aliyun": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"accessKeyId": &runtime.SchemaSpec{Type: "string"}, "accessKeySecret": &runtime.SchemaSpec{Type: "string"}, "signName": &runtime.SchemaSpec{Type: "string"}, "templateCode": &runtime.SchemaSpec{Type: "string"}}}, "createAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "custom": &runtime.SchemaSpec{Type: "object"}, "template": &runtime.SchemaSpec{Type: "string"}, "tencent": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secretId": &runtime.SchemaSpec{Type: "string"}, "secretKey": &runtime.SchemaSpec{Type: "string"}, "sign": &runtime.SchemaSpec{Type: "string"}, "smsSdkAppId": &runtime.SchemaSpec{Type: "string"}, "templateId": &runtime.SchemaSpec{Type: "string"}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"PROVIDER_TYPE_UNSPECIFIED", "aliyun", "tencent", "custom"}}, "updateAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"aliyun": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"accessKeyId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "accessKeySecret": &runtime.SchemaSpec{
+						Type: "string",
+					}, "signName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateCode": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "createAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "custom": &runtime.SchemaSpec{
+					Type: "object",
+				}, "template": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tencent": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secretId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "secretKey": &runtime.SchemaSpec{
+						Type: "string",
+					}, "sign": &runtime.SchemaSpec{
+						Type: "string",
+					}, "smsSdkAppId": &runtime.SchemaSpec{
+						Type: "string",
+					}, "templateId": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"PROVIDER_TYPE_UNSPECIFIED", "aliyun", "tencent", "custom"},
+				}, "updateAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-receiver",
 		Short:       "Update a notification receiver",
@@ -727,15 +2267,123 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateReceiver",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/receivers/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"createAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "description": &runtime.SchemaSpec{Type: "string"}, "dingtalk": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{Type: "string"}, "webhook": &runtime.SchemaSpec{Type: "string"}}}, "email": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"to": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "lark": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{Type: "string", Description: "For chat bot secrity, add sign for every request, more detail in https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN#3c6592d6\nIf secret is empty string, we will not try to sign request body."}, "webhook": &runtime.SchemaSpec{Type: "string"}}}, "message": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"users": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "userId": &runtime.SchemaSpec{Type: "string"}}}}}}, "sms": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"contact": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "phone": &runtime.SchemaSpec{Type: "string"}}}}, "provider": &runtime.SchemaSpec{Type: "string"}}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"}}, "updateAt": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "webhook": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"httpConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"basicAuth": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}, "bearerToken": &runtime.SchemaSpec{Type: "string"}, "headers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Description: "See k8s.io.api.core.v1.HTTPHeader.", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "tlsConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"insecureSkipVerify": &runtime.SchemaSpec{Type: "boolean"}}}}}, "url": &runtime.SchemaSpec{Type: "string"}}}, "wecom": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"webhook": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"createAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "dingtalk": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{
+						Type: "string",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "email": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"to": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "lark": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"secret": &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "For chat bot secrity, add sign for every request, more detail in https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN#3c6592d6\nIf secret is empty string, we will not try to sign request body.",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "message": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"users": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "userId": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}},
+				}, "sms": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"contact": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "phone": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "provider": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"RECEIVER_TYPE_UNSPECIFIED", "webhook", "email", "dingtalk", "wecom", "sms", "message", "lark"},
+				}, "updateAt": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "webhook": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"httpConfig": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"basicAuth": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+								Type: "string",
+							}, "username": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						}, "bearerToken": &runtime.SchemaSpec{
+							Type: "string",
+						}, "headers": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type:        "object",
+								Description: "See k8s.io.api.core.v1.HTTPHeader.",
+								Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "value": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "tlsConfig": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"insecureSkipVerify": &runtime.SchemaSpec{
+								Type: "boolean",
+							}},
+						}},
+					}, "url": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "wecom": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-rule-template",
 		Short:       "Update a rule template",
@@ -743,16 +2391,70 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateRuleTemplate",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/rule-templates/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{Type: "string"}, "rules": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}, "duration": &runtime.SchemaSpec{Type: "string"}, "expr": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "logFilterCondition": &runtime.SchemaSpec{Type: "string", Description: "logs alert part\nonly need when rule source is LOG_TPL.", Enum: []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"}}, "logQueryString": &runtime.SchemaSpec{Type: "string"}, "name": &runtime.SchemaSpec{Type: "string"}, "severity": &runtime.SchemaSpec{Type: "string", Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"}}, "source": &runtime.SchemaSpec{Type: "string", Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"}}, "thresholdNum": &runtime.SchemaSpec{Type: "number", Format: "float"}, "thresholdSymbol": &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "rules": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"annotations": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "description": &runtime.SchemaSpec{
+							Type: "string",
+						}, "duration": &runtime.SchemaSpec{
+							Type: "string",
+						}, "expr": &runtime.SchemaSpec{
+							Type: "string",
+						}, "labels": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "logFilterCondition": &runtime.SchemaSpec{
+							Type:        "string",
+							Description: "logs alert part\nonly need when rule source is LOG_TPL.",
+							Enum:        []string{"FILTER_CONDITION_UNSPECIFIED", "AND", "OR", "REG", "FUZZINESS", "WILD_CARD"},
+						}, "logQueryString": &runtime.SchemaSpec{
+							Type: "string",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "severity": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SEVERITY_UNSPECIFIED", "CRITICAL", "WARNING", "INFO"},
+						}, "source": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"RULE_SOURCE_UNSPECIFIED", "METRIC_TPL", "PROMQL", "LOG_TPL", "EVENT_TPL"},
+						}, "thresholdNum": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "float",
+						}, "thresholdSymbol": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "rules", DefaultColumns: []string{"name", "description", "duration", "expr", "logFilterCondition", "logQueryString"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-silence",
 		Short:       "Update an alert silence",
@@ -760,16 +2462,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateSilence",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/silences/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"activeTimeInterval": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"timeRanges": &runtime.SchemaSpec{Type: "array", Description: "if weekday_range is null, start and end is the unix timestamp like\n1678350699;\nif weekday_range is not null, start and end represents a range\nof seconds within a 86400 second day.In this case, start can be greater\nthan end; For example, 17:00 to End of the day would Start at 61200 and End\nat 86400.[default timezone is UTC]\nsupport multiple timerange if weekday_range is not null.", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "start": &runtime.SchemaSpec{Type: "string", Format: "int64"}}}}, "weekdayRange": &runtime.SchemaSpec{Type: "array", Description: "A list ranges between [0, 6] where 0 = Sunday.\nFor example: [1,2] means Monday and Tuesday.\n[0,1,2,3,4,5,6] means all week.", Items: &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}}, "description": &runtime.SchemaSpec{Type: "string"}, "matches": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"activeTimeInterval": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"timeRanges": &runtime.SchemaSpec{
+						Type:        "array",
+						Description: "if weekday_range is null, start and end is the unix timestamp like\n1678350699;\nif weekday_range is not null, start and end represents a range\nof seconds within a 86400 second day.In this case, start can be greater\nthan end; For example, 17:00 to End of the day would Start at 61200 and End\nat 86400.[default timezone is UTC]\nsupport multiple timerange if weekday_range is not null.",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}, "start": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}},
+						},
+					}, "weekdayRange": &runtime.SchemaSpec{
+						Type:        "array",
+						Description: "A list ranges between [0, 6] where 0 = Sunday.\nFor example: [1,2] means Monday and Tuesday.\n[0,1,2,3,4,5,6] means all week.",
+						Items: &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						},
+					}},
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "matches": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"MATCH_TYPE_UNSPECIFIED", "EQUAL", "NOT_EQUAL", "REGEXP"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "matches", DefaultColumns: []string{"type", "key", "value"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "update-template",
 		Short:       "Update a notification template",
@@ -777,15 +2524,45 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Alert_UpdateTemplate",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/templates/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dingtalk": &runtime.SchemaSpec{Type: "string"}, "email": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{Type: "string"}, "subject": &runtime.SchemaSpec{Type: "string"}}}, "lark": &runtime.SchemaSpec{Type: "string"}, "message": &runtime.SchemaSpec{Type: "string"}, "webhook": &runtime.SchemaSpec{Type: "string"}, "wecom": &runtime.SchemaSpec{Type: "string"}}}, "description": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dingtalk": &runtime.SchemaSpec{
+						Type: "string",
+					}, "email": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"body": &runtime.SchemaSpec{
+							Type: "string",
+						}, "subject": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "lark": &runtime.SchemaSpec{
+						Type: "string",
+					}, "message": &runtime.SchemaSpec{
+						Type: "string",
+					}, "webhook": &runtime.SchemaSpec{
+						Type: "string",
+					}, "wecom": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Alert",
 		Use:         "validate-group",
 		Short:       "Validate a group definition (PrometheusRule YAML)",
@@ -795,11 +2572,19 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/alert/groups/validate",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "yamlString": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "yamlString": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "errors", DefaultColumns: []string{"code", "message"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Event",
 		Use:         "get-reasons",
 		Short:       "Get the predefined event reason vocabulary grouped by object kind",
@@ -807,9 +2592,8 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Event_GetReasons",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/event/reasons",
-		Output:      runtime.OutputHints{ListPath: "daemonSet"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Event",
 		Use:         "query-event-context",
 		Short:       "Fetch surrounding events around a specific timestamp (context view)",
@@ -817,21 +2601,84 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Event_QueryEventContext",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/event/cluster/{clusterName}/events/context",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "timestamp", Flag: "timestamp", In: "query", GoType: "string", Help: "timestamp e.g. 2023-06-20T16:05:16.887681657Z (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Optional. (query)", Required: false},
-			{Name: "filter.type", Flag: "filter.type", In: "query", GoType: "string", Help: "此接口忽略；仅 involve-object-kind/involve-object-name 生效", Required: false, Default: "TYPE_UNSPECIFIED", Enum: []string{"TYPE_UNSPECIFIED", "Normal", "Warning"}},
-			{Name: "filter.involveObjectKind", Flag: "filter.involve-object-kind", In: "query", GoType: "string", Help: "filter.involveObjectKind (query)", Required: false},
-			{Name: "filter.reason", Flag: "filter.reason", In: "query", GoType: "string", Help: "filter.reason (query)", Required: false},
-			{Name: "filter.involveObjectName", Flag: "filter.involve-object-name", In: "query", GoType: "string", Help: "fuzzy search (query)", Required: false},
-			{Name: "filter.message", Flag: "filter.message", In: "query", GoType: "string", Help: "fuzzy search (query)", Required: false},
-			{Name: "before", Flag: "before", In: "query", GoType: "int64", Help: "Optional. (query, int32)", Required: false, Default: "50", Format: "int32"},
-			{Name: "after", Flag: "after", In: "query", GoType: "int64", Help: "Optional. (query, int32)", Required: false, Default: "50", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "timestamp",
+			Flag:   "timestamp",
+			In:     "query",
+			GoType: "string",
+			Help:   "timestamp e.g. 2023-06-20T16:05:16.887681657Z (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. (query)",
+		}, runtime.ParamSpec{
+			Name:    "filter.type",
+			Flag:    "filter.type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "此接口忽略；仅 involve-object-kind/involve-object-name 生效",
+			Default: "TYPE_UNSPECIFIED",
+			Enum:    []string{"TYPE_UNSPECIFIED", "Normal", "Warning"},
+		}, runtime.ParamSpec{
+			Name:   "filter.involveObjectKind",
+			Flag:   "filter.involve-object-kind",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter.involveObjectKind (query)",
+		}, runtime.ParamSpec{
+			Name:   "filter.reason",
+			Flag:   "filter.reason",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter.reason (query)",
+		}, runtime.ParamSpec{
+			Name:   "filter.involveObjectName",
+			Flag:   "filter.involve-object-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "fuzzy search (query)",
+		}, runtime.ParamSpec{
+			Name:   "filter.message",
+			Flag:   "filter.message",
+			In:     "query",
+			GoType: "string",
+			Help:   "fuzzy search (query)",
+		}, runtime.ParamSpec{
+			Name:    "before",
+			Flag:    "before",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Optional. (query, int32)",
+			Default: "50",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "after",
+			Flag:    "after",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Optional. (query, int32)",
+			Default: "50",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"metadata.name", "metadata.namespace", "type", "metadata.creationTimestamp", "action", "clusterName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   "cursor",
+				TokenParam: "after",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"metadata.name", "metadata.namespace", "type", "metadata.creationTimestamp", "action", "clusterName"}, Pagination: &runtime.PaginationHint{Strategy: "cursor", TokenParam: "after"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Event",
 		Use:         "query-event-count",
 		Short:       "Aggregate event counts in a time range (POST body supports multiple filters)",
@@ -839,16 +2686,53 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Event_QueryEventCount",
 		Method:      "POST",
 		PathTpl:     "/apis/insight.io/v1alpha1/event/cluster/{clusterName}/events/count",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{Type: "string", Description: "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00\nOptional.\nDefault = now."}, "filters": &runtime.SchemaSpec{Type: "array", Description: "support key value:\n- name: imagePullFailed\n  value: {\"reason\":\"BackOff\",\"message\":\"Back-off pulling image\"}\n- name: healthyCheckFail\n  value: {\"reason\":\"Unhealthy\"}\n- name: podFailed\n  value: {\"involve_object_kind\":\"Pod\",\"reason\":\"Failed\"}\n- name: podFailedScheduling\n  value: {\"involve_object_kind\":\"Pod\",\"reason\":\"FailedScheduling\"}\n- name: podFailedMount\n  value: {\"reason\":\"FailedMount\"}\n- name: containerRestartingFailed\n  value: {\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container\"}\nRequired.\nDefault = [imagePullFail, healthyCheckFail, podFailed, podFailedScheduling, containerRestartingFailed, podFailedMount].", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"involveObjectKind": &runtime.SchemaSpec{Type: "string"}, "involveObjectName": &runtime.SchemaSpec{Type: "string"}, "message": &runtime.SchemaSpec{Type: "string"}, "reason": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"TYPE_UNSPECIFIED", "Normal", "Warning"}}}}}, "namespace": &runtime.SchemaSpec{Type: "string", Description: "Optional."}, "startTime": &runtime.SchemaSpec{Type: "string", Description: "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00\nOptional.\nDefault = now-24 hour."}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00\nOptional.\nDefault = now.",
+				}, "filters": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "support key value:\n- name: imagePullFailed\n  value: {\"reason\":\"BackOff\",\"message\":\"Back-off pulling image\"}\n- name: healthyCheckFail\n  value: {\"reason\":\"Unhealthy\"}\n- name: podFailed\n  value: {\"involve_object_kind\":\"Pod\",\"reason\":\"Failed\"}\n- name: podFailedScheduling\n  value: {\"involve_object_kind\":\"Pod\",\"reason\":\"FailedScheduling\"}\n- name: podFailedMount\n  value: {\"reason\":\"FailedMount\"}\n- name: containerRestartingFailed\n  value: {\"reason\":\"BackOff\",\"message\":\"Back-off restarting failed container\"}\nRequired.\nDefault = [imagePullFail, healthyCheckFail, podFailed, podFailedScheduling, containerRestartingFailed, podFailedMount].",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"involveObjectKind": &runtime.SchemaSpec{
+							Type: "string",
+						}, "involveObjectName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "message": &runtime.SchemaSpec{
+							Type: "string",
+						}, "reason": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"TYPE_UNSPECIFIED", "Normal", "Warning"},
+						}},
+					},
+				}, "namespace": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Optional.",
+				}, "startTime": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00\nOptional.\nDefault = now-24 hour.",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items"},
+		Output: runtime.OutputHints{
+			ListPath: "items",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Event",
 		Use:         "query-event-filter-options",
 		Short:       "List available filter options (object kinds / reasons) for the event UI",
@@ -856,15 +2740,34 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Event_QueryEventFilterOptions",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/event/cluster/{clusterName}/events/filter-options",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Optional. (query)", Required: false},
-		},
-		Output: runtime.OutputHints{ListPath: "involvedObjectKinds"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Event",
 		Use:         "query-event-histogram",
 		Short:       "Bucket event counts over time (normal vs warning)",
@@ -872,16 +2775,44 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Event_QueryEventHistogram",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/event/cluster/{clusterName}/events/histogram",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)", Required: false},
-			{Name: "interval", Flag: "interval", In: "query", GoType: "string", Help: "interval e.g 1440s (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Optional. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)",
+		}, runtime.ParamSpec{
+			Name:   "interval",
+			Flag:   "interval",
+			In:     "query",
+			GoType: "string",
+			Help:   "interval e.g 1440s (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"normalCount", "timestamp", "warningCount"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"normalCount", "timestamp", "warningCount"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Event",
 		Use:         "query-events",
 		Aliases:     []string{"ls-events"},
@@ -890,23 +2821,97 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Event_QueryEvents",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/event/cluster/{clusterName}/events",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "startTime", Flag: "start-time", In: "query", GoType: "string", Help: "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Optional. (query)", Required: false},
-			{Name: "filter.type", Flag: "filter.type", In: "query", GoType: "string", Help: "TYPE_UNSPECIFIED | Normal | Warning", Required: false, Default: "TYPE_UNSPECIFIED", Enum: []string{"TYPE_UNSPECIFIED", "Normal", "Warning"}},
-			{Name: "filter.involveObjectKind", Flag: "filter.involve-object-kind", In: "query", GoType: "string", Help: "filter.involveObjectKind (query)", Required: false},
-			{Name: "filter.reason", Flag: "filter.reason", In: "query", GoType: "string", Help: "filter.reason (query)", Required: false},
-			{Name: "filter.involveObjectName", Flag: "filter.involve-object-name", In: "query", GoType: "string", Help: "fuzzy search (query)", Required: false},
-			{Name: "filter.message", Flag: "filter.message", In: "query", GoType: "string", Help: "fuzzy search (query)", Required: false},
-			{Name: "sort", Flag: "sort", In: "query", GoType: "string", Help: "timestamp,desc (默认) | timestamp,asc | type,desc | type,asc", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "startTime",
+			Flag:   "start-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "startTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "endTime e.g. 2006-01-02T15:04:05.999999999Z07:00 (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. (query)",
+		}, runtime.ParamSpec{
+			Name:    "filter.type",
+			Flag:    "filter.type",
+			In:      "query",
+			GoType:  "string",
+			Help:    "TYPE_UNSPECIFIED | Normal | Warning",
+			Default: "TYPE_UNSPECIFIED",
+			Enum:    []string{"TYPE_UNSPECIFIED", "Normal", "Warning"},
+		}, runtime.ParamSpec{
+			Name:   "filter.involveObjectKind",
+			Flag:   "filter.involve-object-kind",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter.involveObjectKind (query)",
+		}, runtime.ParamSpec{
+			Name:   "filter.reason",
+			Flag:   "filter.reason",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter.reason (query)",
+		}, runtime.ParamSpec{
+			Name:   "filter.involveObjectName",
+			Flag:   "filter.involve-object-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "fuzzy search (query)",
+		}, runtime.ParamSpec{
+			Name:   "filter.message",
+			Flag:   "filter.message",
+			In:     "query",
+			GoType: "string",
+			Help:   "fuzzy search (query)",
+		}, runtime.ParamSpec{
+			Name:   "sort",
+			Flag:   "sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "timestamp,desc (默认) | timestamp,asc | type,desc | type,asc",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"metadata.name", "metadata.namespace", "type", "metadata.creationTimestamp", "action", "clusterName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"metadata.name", "metadata.namespace", "type", "metadata.creationTimestamp", "action", "clusterName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "FeatureGate",
 		Use:         "get-feature-gate-by-id",
 		Short:       "Get a single feature gate by ID",
@@ -914,11 +2919,17 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "FeatureGate_GetFeatureGateByID",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/feature-gates/{id}",
-		Params: []runtime.ParamSpec{
-			{Name: "id", Flag: "id", In: "path", GoType: "string", Help: "id (path, required, one of: METRICS|LOGGING|TRACING|GRAPH_VIRTUAL_NODE|LOG_ALERT|NET_FLOW|EVENT|SLOW_SQL)", Required: true, Enum: []string{"METRICS", "LOGGING", "TRACING", "GRAPH_VIRTUAL_NODE", "LOG_ALERT", "NET_FLOW", "EVENT", "SLOW_SQL"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "id",
+			Flag:     "id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "id (path, required, one of: METRICS|LOGGING|TRACING|GRAPH_VIRTUAL_NODE|LOG_ALERT|NET_FLOW|EVENT|SLOW_SQL)",
+			Required: true,
+			Enum:     []string{"METRICS", "LOGGING", "TRACING", "GRAPH_VIRTUAL_NODE", "LOG_ALERT", "NET_FLOW", "EVENT", "SLOW_SQL"},
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "FeatureGate",
 		Use:         "get-feature-gates",
 		Aliases:     []string{"ls-feature-gates"},
@@ -927,9 +2938,12 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "FeatureGate_GetFeatureGates",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/feature-gates",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "description", "enabled", "status"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "description", "enabled", "status"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Insight",
 		Use:         "get-global-config",
 		Short:       "Get Insight global configuration (retention, thresholds)",
@@ -937,9 +2951,8 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Insight_GetGlobalConfig",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/config",
-		Output:      runtime.OutputHints{ListPath: "errorRateThresholds"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Insight",
 		Use:         "get-helm-install-config",
 		Short:       "Generate Helm install parameters for the Insight agent chart",
@@ -949,10 +2962,24 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/agentinstallparam",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"chartName": &runtime.SchemaSpec{Type: "string"}, "extra": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "version": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"chartName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "extra": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "version": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Insight",
 		Use:         "get-userinfo",
 		Short:       "Get current user's Insight permissions and accessible resource types",
@@ -960,9 +2987,8 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Insight_GetUserinfo",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/userinfo",
-		Output:      runtime.OutputHints{ListPath: "resourceTypes"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Insight",
 		Use:         "get-version",
 		Short:       "Get Insight server version info",
@@ -971,7 +2997,7 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/version",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Insight",
 		Use:         "update-global-config",
 		Short:       "Update Insight global configuration (retention, thresholds)",
@@ -981,11 +3007,43 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/config",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"alertHistoryRetentionTime": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "errorRateThresholds": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "number", Format: "double"}}, "k8sEventLogRetentionTime": &runtime.SchemaSpec{Type: "string"}, "latencyThresholds": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "number", Format: "double"}}, "logRetentionTime": &runtime.SchemaSpec{Type: "string"}, "skoalaLogRetentionTime": &runtime.SchemaSpec{Type: "string"}, "slowSqlThreshold": &runtime.SchemaSpec{Type: "number", Format: "double"}, "traceApdexThreshold": &runtime.SchemaSpec{Type: "string"}, "traceDataRetentionTime": &runtime.SchemaSpec{Type: "string"}, "vmStorageRetentionTime": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"alertHistoryRetentionTime": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "errorRateThresholds": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					},
+				}, "k8sEventLogRetentionTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "latencyThresholds": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					},
+				}, "logRetentionTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "skoalaLogRetentionTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "slowSqlThreshold": &runtime.SchemaSpec{
+					Type:   "number",
+					Format: "double",
+				}, "traceApdexThreshold": &runtime.SchemaSpec{
+					Type: "string",
+				}, "traceDataRetentionTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "vmStorageRetentionTime": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "errorRateThresholds"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Log",
 		Use:         "download-log",
 		Short:       "Export logs (or a context window) to a downloadable file",
@@ -995,10 +3053,181 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/log/export",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"fields": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string", Enum: []string{"LOG_FIELD_UNSPECIFIED", "Timestamp", "Cluster", "Namespace", "Pod", "Container", "Node", "File"}}}, "maxLines": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "queryLog": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{Type: "string"}, "event": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "page": &runtime.SchemaSpec{Type: "integer", Description: "Page is current page.", Format: "int32"}, "pageSize": &runtime.SchemaSpec{Type: "integer", Description: "Size is the data number shown per page.", Format: "int32"}, "resource": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "containerFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "containerSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "luceneFilter": &runtime.SchemaSpec{Type: "string"}, "namespaceFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "podFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "podSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "traceIdSearch": &runtime.SchemaSpec{Type: "string"}, "workloadFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "workloadSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "sorts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "startTime": &runtime.SchemaSpec{Type: "string"}, "system": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "fileFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "luceneFilter": &runtime.SchemaSpec{Type: "string"}, "nodeFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}, "queryLogContext": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"after": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "before": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "endTime": &runtime.SchemaSpec{Type: "string"}, "event": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}}}, "nanotimestamp": &runtime.SchemaSpec{Type: "string"}, "resource": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "container": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "pod": &runtime.SchemaSpec{Type: "string"}}}, "startTime": &runtime.SchemaSpec{Type: "string"}, "system": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "file": &runtime.SchemaSpec{Type: "string"}, "node": &runtime.SchemaSpec{Type: "string"}}}}}, "sorts": &runtime.SchemaSpec{Type: "array", Description: "the default sort is time,desc", Items: &runtime.SchemaSpec{Type: "string"}}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"TEXT", "CSV", "JSON"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"fields": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"LOG_FIELD_UNSPECIFIED", "Timestamp", "Cluster", "Namespace", "Pod", "Container", "Node", "File"},
+					},
+				}, "maxLines": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "queryLog": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "event": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "logSearch": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}},
+					}, "page": &runtime.SchemaSpec{
+						Type:        "integer",
+						Description: "Page is current page.",
+						Format:      "int32",
+					}, "pageSize": &runtime.SchemaSpec{
+						Type:        "integer",
+						Description: "Size is the data number shown per page.",
+						Format:      "int32",
+					}, "resource": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "containerFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "containerSearch": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "logSearch": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "luceneFilter": &runtime.SchemaSpec{
+							Type: "string",
+						}, "namespaceFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "podFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "podSearch": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "traceIdSearch": &runtime.SchemaSpec{
+							Type: "string",
+						}, "workloadFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "workloadSearch": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}},
+					}, "sorts": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "startTime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "system": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "fileFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "logSearch": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}, "luceneFilter": &runtime.SchemaSpec{
+							Type: "string",
+						}, "nodeFilter": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}},
+					}},
+				}, "queryLogContext": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"after": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "before": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}, "endTime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "event": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "nanotimestamp": &runtime.SchemaSpec{
+						Type: "string",
+					}, "resource": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+							Type: "string",
+						}, "container": &runtime.SchemaSpec{
+							Type: "string",
+						}, "namespace": &runtime.SchemaSpec{
+							Type: "string",
+						}, "pod": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "startTime": &runtime.SchemaSpec{
+						Type: "string",
+					}, "system": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+							Type: "string",
+						}, "file": &runtime.SchemaSpec{
+							Type: "string",
+						}, "node": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "sorts": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "the default sort is time,desc",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "type": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"TEXT", "CSV", "JSON"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Log",
 		Use:         "list-log-file-paths",
 		Aliases:     []string{"ls-log-file-paths"},
@@ -1007,14 +3236,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Log_ListLogFilePaths",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/log/filepaths",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "node", Flag: "node", In: "query", GoType: "string", Help: "node (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "node",
+			Flag:   "node",
+			In:     "query",
+			GoType: "string",
+			Help:   "node (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "paths",
 		},
-		Output: runtime.OutputHints{ListPath: "paths"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Log",
 		Use:         "query-log",
 		Short:       "Query container or system logs with filters and pagination",
@@ -1024,11 +3269,124 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/log/query",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{Type: "string"}, "event": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "page": &runtime.SchemaSpec{Type: "integer", Description: "Page is current page.", Format: "int32"}, "pageSize": &runtime.SchemaSpec{Type: "integer", Description: "Size is the data number shown per page.", Format: "int32"}, "resource": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "containerFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "containerSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "luceneFilter": &runtime.SchemaSpec{Type: "string"}, "namespaceFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "podFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "podSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "traceIdSearch": &runtime.SchemaSpec{Type: "string"}, "workloadFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "workloadSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "sorts": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "startTime": &runtime.SchemaSpec{Type: "string"}, "system": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "fileFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "luceneFilter": &runtime.SchemaSpec{Type: "string"}, "nodeFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "event": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "logSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "page": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Page is current page.",
+					Format:      "int32",
+				}, "pageSize": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Size is the data number shown per page.",
+					Format:      "int32",
+				}, "resource": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "containerFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "containerSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "logSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "luceneFilter": &runtime.SchemaSpec{
+						Type: "string",
+					}, "namespaceFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "podFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "podSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "traceIdSearch": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workloadFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "workloadSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "sorts": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "startTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "system": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "fileFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "logSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "luceneFilter": &runtime.SchemaSpec{
+						Type: "string",
+					}, "nodeFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"log", "timestamp"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"log", "timestamp"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Log",
 		Use:         "query-log-context",
 		Short:       "Fetch lines before/after a specific log entry (context view)",
@@ -1038,11 +3396,54 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/log/context",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"after": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "before": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "endTime": &runtime.SchemaSpec{Type: "string"}, "event": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}}}, "nanotimestamp": &runtime.SchemaSpec{Type: "string"}, "resource": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "container": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "pod": &runtime.SchemaSpec{Type: "string"}}}, "startTime": &runtime.SchemaSpec{Type: "string"}, "system": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "file": &runtime.SchemaSpec{Type: "string"}, "node": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"after": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "before": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int32",
+				}, "endTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "event": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "nanotimestamp": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resource": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "container": &runtime.SchemaSpec{
+						Type: "string",
+					}, "namespace": &runtime.SchemaSpec{
+						Type: "string",
+					}, "pod": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "startTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "system": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "file": &runtime.SchemaSpec{
+						Type: "string",
+					}, "node": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"log", "timestamp"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"log", "timestamp"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Log",
 		Use:         "query-log-histogram",
 		Short:       "Bucket log counts over time (histogram)",
@@ -1052,11 +3453,113 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/log/histogram",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{Type: "string"}, "event": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "interval": &runtime.SchemaSpec{Type: "string"}, "resource": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "containerFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "containerSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "luceneFilter": &runtime.SchemaSpec{Type: "string"}, "namespaceFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "podFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "podSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "traceIdSearch": &runtime.SchemaSpec{Type: "string"}, "workloadFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "workloadSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}, "startTime": &runtime.SchemaSpec{Type: "string"}, "system": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "fileFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "logSearch": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "luceneFilter": &runtime.SchemaSpec{Type: "string"}, "nodeFilter": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"endTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "event": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "logSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "interval": &runtime.SchemaSpec{
+					Type: "string",
+				}, "resource": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "containerFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "containerSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "logSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "luceneFilter": &runtime.SchemaSpec{
+						Type: "string",
+					}, "namespaceFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "podFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "podSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "traceIdSearch": &runtime.SchemaSpec{
+						Type: "string",
+					}, "workloadFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "workloadSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}, "startTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "system": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"clusterFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "fileFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "logSearch": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}, "luceneFilter": &runtime.SchemaSpec{
+						Type: "string",
+					}, "nodeFilter": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					}},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"count", "timestamp"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"count", "timestamp"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Log",
 		Use:         "search-log",
 		Short:       "Raw Elasticsearch DSL passthrough (advanced)",
@@ -1064,12 +3567,21 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Log_SearchLog",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/log/search",
-		Params: []runtime.ParamSpec{
-			{Name: "index", Flag: "index", In: "query", GoType: "string", Help: "index (query)", Required: false},
-			{Name: "query", Flag: "query", In: "query", GoType: "string", Help: "query (query)", Required: false},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "index",
+			Flag:   "index",
+			In:     "query",
+			GoType: "string",
+			Help:   "index (query)",
+		}, runtime.ParamSpec{
+			Name:   "query",
+			Flag:   "query",
+			In:     "query",
+			GoType: "string",
+			Help:   "query (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Metric",
 		Use:         "batch-query-metric",
 		Short:       "Run multiple PromQL instant queries in one call (shared label match)",
@@ -1079,11 +3591,44 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/metric/query",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchLabel": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "clusterName": &runtime.SchemaSpec{Type: "string"}, "extraLabel": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "namespace": &runtime.SchemaSpec{Type: "string"}}}, "param": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"time": &runtime.SchemaSpec{Type: "string", Format: "int64"}}}, "queryList": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"matchLabel": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "clusterName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "extraLabel": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "namespace": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "param": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"time": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "int64",
+					}},
+				}, "queryList": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "data", DefaultColumns: []string{"errorMessage", "status"}},
+		Output: runtime.OutputHints{
+			ListPath:       "data",
+			DefaultColumns: []string{"errorMessage", "status"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Metric",
 		Use:         "batch-query-range-metric",
 		Short:       "Run multiple PromQL range queries in one call (shared label match)",
@@ -1093,11 +3638,50 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/metric/queryrange",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"matchLabel": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "clusterName": &runtime.SchemaSpec{Type: "string"}, "extraLabel": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "namespace": &runtime.SchemaSpec{Type: "string"}}}, "param": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "start": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "step": &runtime.SchemaSpec{Type: "number", Format: "double"}}}, "queryList": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"matchLabel": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+						Type: "string",
+					}, "clusterName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "extraLabel": &runtime.SchemaSpec{
+						Type: "object",
+						AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+							Schema: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						},
+					}, "namespace": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "param": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"end": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "int64",
+					}, "start": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "int64",
+					}, "step": &runtime.SchemaSpec{
+						Type:   "number",
+						Format: "double",
+					}},
+				}, "queryList": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "data", DefaultColumns: []string{"errorMessage", "status"}},
+		Output: runtime.OutputHints{
+			ListPath:       "data",
+			DefaultColumns: []string{"errorMessage", "status"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Metric",
 		Use:         "format-query",
 		Short:       "Pretty-print / normalize a PromQL expression (server-side formatter)",
@@ -1107,10 +3691,15 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/metric/format_query",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"query": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"query": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Metric",
 		Use:         "query-metric",
 		Short:       "Run a PromQL instant query (Prometheus /api/v1/query)",
@@ -1118,16 +3707,43 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Metric_QueryMetric",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/metric/query",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "query", Flag: "query", In: "query", GoType: "string", Help: "query (query)", Required: false},
-			{Name: "time", Flag: "time", In: "query", GoType: "string", Help: "Optional, current server time is used if the time parameter is omitted. (query, int64)", Required: false, Format: "int64"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "query",
+			Flag:   "query",
+			In:     "query",
+			GoType: "string",
+			Help:   "query (query)",
+		}, runtime.ParamSpec{
+			Name:   "time",
+			Flag:   "time",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional, current server time is used if the time parameter is omitted. (query, int64)",
+			Format: "int64",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "vector",
 		},
-		Output: runtime.OutputHints{ListPath: "vector"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Metric",
 		Use:         "query-range-metric",
 		Short:       "Run a PromQL range query (Prometheus /api/v1/query_range)",
@@ -1135,18 +3751,57 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Metric_QueryRangeMetric",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/metric/queryrange",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "query", Flag: "query", In: "query", GoType: "string", Help: "query (query)", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query, int64)", Required: false, Format: "int64"},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "step (query, double)", Required: false, Format: "double"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "query",
+			Flag:   "query",
+			In:     "query",
+			GoType: "string",
+			Help:   "query (query)",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "step (query, double)",
+			Format: "double",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "matrix",
 		},
-		Output: runtime.OutputHints{ListPath: "matrix"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Overview",
 		Use:         "get-resources-count",
 		Short:       "Get global resource counts (clusters / nodes / pods / deployments / GPU / log / trace)",
@@ -1154,13 +3809,26 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Overview_GetResourcesCount",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/overview/resources/count",
-		Params: []runtime.ParamSpec{
-			{Name: "time", Flag: "time", In: "query", GoType: "string", Help: "time unix timestamp .e.g. 1697597347 (query, int64)", Required: false, Format: "int64"},
-			{Name: "filters", Flag: "filters", In: "query", GoType: "[]string", Help: "可重复传入。可选值：\n  CLUSTER_TOTAL | CLUSTER_NORMAL_TOTAL\n  NODE_TOTAL    | NODE_NORMAL_TOTAL\n  DEPLOYMENT_TOTAL  | DEPLOYMENT_NORMAL_TOTAL\n  STATEFULSET_TOTAL | STATEFULSET_NORMAL_TOTAL\n  DAEMONSET_TOTAL   | DAEMONSET_NORMAL_TOTAL\n  JOB_TOTAL         | JOB_NORMAL_TOTAL\n  POD_TOTAL         | POD_NORMAL_TOTAL\n  GPU_COUNT | GPU_ALLOCATED_COUNT\n  LOG_TOTAL | TRACE_TOTAL\n省略时返回上述全部 16 项。\n", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "time",
+			Flag:   "time",
+			In:     "query",
+			GoType: "string",
+			Help:   "time unix timestamp .e.g. 1697597347 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "filters",
+			Flag:   "filters",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "可重复传入。可选值：\n  CLUSTER_TOTAL | CLUSTER_NORMAL_TOTAL\n  NODE_TOTAL    | NODE_NORMAL_TOTAL\n  DEPLOYMENT_TOTAL  | DEPLOYMENT_NORMAL_TOTAL\n  STATEFULSET_TOTAL | STATEFULSET_NORMAL_TOTAL\n  DAEMONSET_TOTAL   | DAEMONSET_NORMAL_TOTAL\n  JOB_TOTAL         | JOB_NORMAL_TOTAL\n  POD_TOTAL         | POD_NORMAL_TOTAL\n  GPU_COUNT | GPU_ALLOCATED_COUNT\n  LOG_TOTAL | TRACE_TOTAL\n省略时返回上述全部 16 项。\n",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "data",
+			DefaultColumns: []string{"errorMessage", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "data", DefaultColumns: []string{"errorMessage", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Overview",
 		Use:         "get-resources-range",
 		Short:       "Get resource counts over a time range (sparkline data)",
@@ -1168,15 +3836,40 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Overview_GetResourcesRange",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/overview/resources/range",
-		Params: []runtime.ParamSpec{
-			{Name: "filters", Flag: "filters", In: "query", GoType: "[]string", Help: "可重复传入。可选值：\n  NODE_TOTAL | POD_TOTAL | POD_NORMAL_TOTAL | POD_ABNORMAL_TOTAL\n省略时默认 [NODE_TOTAL, POD_NORMAL_TOTAL, POD_ABNORMAL_TOTAL]。\n", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start unix timestamp .e.g. 1697597347 (query, int64)", Required: false, Format: "int64"},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end unix timestamp .e.g. 1697597347 (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "采样间隔秒 (double)。默认 60。", Required: false, Format: "double"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "filters",
+			Flag:   "filters",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "可重复传入。可选值：\n  NODE_TOTAL | POD_TOTAL | POD_NORMAL_TOTAL | POD_ABNORMAL_TOTAL\n省略时默认 [NODE_TOTAL, POD_NORMAL_TOTAL, POD_ABNORMAL_TOTAL]。\n",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start unix timestamp .e.g. 1697597347 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end unix timestamp .e.g. 1697597347 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "采样间隔秒 (double)。默认 60。",
+			Format: "double",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "data",
+			DefaultColumns: []string{"errorMessage", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "data", DefaultColumns: []string{"errorMessage", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Overview",
 		Use:         "get-resources-usage",
 		Short:       "Get top-N resource usage time series (CPU / memory / disk) for clusters or nodes",
@@ -1184,16 +3877,47 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Overview_GetResourcesUsage",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/overview/resources/usage",
-		Params: []runtime.ParamSpec{
-			{Name: "filters", Flag: "filters", In: "query", GoType: "[]string", Help: "可重复传入。可选值：\n  CLUSTER_CPU_USAGE | CLUSTER_MEM_USAGE | CLUSTER_DISK_USAGE\n  NODE_CPU_USAGE    | NODE_MEM_USAGE    | NODE_DISK_USAGE\n省略时默认 [CLUSTER_CPU_USAGE, NODE_CPU_USAGE]。\n", Required: false},
-			{Name: "limit", Flag: "limit", In: "query", GoType: "int64", Help: "Top-N 上限（按值降序）。默认 5。", Required: false, Format: "int64"},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start unix timestamp .e.g. 1697597347 (query, int64)", Required: false, Format: "int64"},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end unix timestamp .e.g. 1697597347 (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "采样间隔秒 (double)。默认 60。", Required: false, Format: "double"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "filters",
+			Flag:   "filters",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "可重复传入。可选值：\n  CLUSTER_CPU_USAGE | CLUSTER_MEM_USAGE | CLUSTER_DISK_USAGE\n  NODE_CPU_USAGE    | NODE_MEM_USAGE    | NODE_DISK_USAGE\n省略时默认 [CLUSTER_CPU_USAGE, NODE_CPU_USAGE]。\n",
+		}, runtime.ParamSpec{
+			Name:   "limit",
+			Flag:   "limit",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Top-N 上限（按值降序）。默认 5。",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start unix timestamp .e.g. 1697597347 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end unix timestamp .e.g. 1697597347 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "采样间隔秒 (double)。默认 60。",
+			Format: "double",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "data",
+			DefaultColumns: []string{"errorMessage", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "data", DefaultColumns: []string{"errorMessage", "status"}, Pagination: &runtime.PaginationHint{Strategy: "cursor", LimitParam: "limit"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Overview",
 		Use:         "get-services-monitor",
 		Short:       "Get a snapshot of service-level APM signals (avg latency / error rate)",
@@ -1201,15 +3925,39 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Overview_GetServicesMonitor",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/overview/services/monitor",
-		Params: []runtime.ParamSpec{
-			{Name: "filters", Flag: "filters", In: "query", GoType: "[]string", Help: "可重复传入。可选值：\n  AVG_LATENCY  返回值单位 ms\n  ERR_RATE     返回值为百分比\n省略时默认 [AVG_LATENCY, ERR_RATE]。\n", Required: false},
-			{Name: "limit", Flag: "limit", In: "query", GoType: "int64", Help: "Top-N 上限（按值降序）。默认 5。", Required: false, Format: "int64"},
-			{Name: "time", Flag: "time", In: "query", GoType: "string", Help: "timestamp unix timestamp .e.g. 1697597347 (query, int64)", Required: false, Format: "int64"},
-			{Name: "spanKinds", Flag: "span-kinds", In: "query", GoType: "[]string", Help: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "filters",
+			Flag:   "filters",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "可重复传入。可选值：\n  AVG_LATENCY  返回值单位 ms\n  ERR_RATE     返回值为百分比\n省略时默认 [AVG_LATENCY, ERR_RATE]。\n",
+		}, runtime.ParamSpec{
+			Name:   "limit",
+			Flag:   "limit",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Top-N 上限（按值降序）。默认 5。",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "time",
+			Flag:   "time",
+			In:     "query",
+			GoType: "string",
+			Help:   "timestamp unix timestamp .e.g. 1697597347 (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "spanKinds",
+			Flag:   "span-kinds",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "OTel span kind 过滤（逻辑 OR），可重复。常用值：\n  SPAN_KIND_SERVER   入站服务端\n  SPAN_KIND_CLIENT   出站客户端\n  SPAN_KIND_PRODUCER | SPAN_KIND_CONSUMER | SPAN_KIND_INTERNAL\n省略时默认 [SPAN_KIND_SERVER, SPAN_KIND_CLIENT]。\n",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "data",
+			DefaultColumns: []string{"errorMessage", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "data", DefaultColumns: []string{"errorMessage", "status"}, Pagination: &runtime.PaginationHint{Strategy: "cursor", LimitParam: "limit"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Probe",
 		Use:         "add-probe",
 		Short:       "Create a probe (PrometheusOperator Probe / blackbox-exporter)",
@@ -1217,16 +3965,159 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Probe_AddProbe",
 		Method:      "POST",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{clusterName}/namespaces/{namespace}/probes",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "clusterName (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "clusterName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"probe": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"enableHttp2": &runtime.SchemaSpec{Type: "boolean"}, "filterRunning": &runtime.SchemaSpec{Type: "boolean"}, "followRedirects": &runtime.SchemaSpec{Type: "boolean"}, "honorLabels": &runtime.SchemaSpec{Type: "boolean"}, "honorTimestamps": &runtime.SchemaSpec{Type: "boolean"}, "interval": &runtime.SchemaSpec{Type: "string"}, "jobName": &runtime.SchemaSpec{Type: "string"}, "metricRelabelings": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "modulus": &runtime.SchemaSpec{Type: "string", Format: "uint64"}, "regex": &runtime.SchemaSpec{Type: "string"}, "replacement": &runtime.SchemaSpec{Type: "string"}, "separator": &runtime.SchemaSpec{Type: "string"}, "sourceLabels": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "targetLabel": &runtime.SchemaSpec{Type: "string"}}}}, "module": &runtime.SchemaSpec{Type: "string"}, "prober": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{Type: "string"}, "path": &runtime.SchemaSpec{Type: "string"}, "proxyUrl": &runtime.SchemaSpec{Type: "string"}, "scheme": &runtime.SchemaSpec{Type: "string"}, "url": &runtime.SchemaSpec{Type: "string"}}}, "proxyUrl": &runtime.SchemaSpec{Type: "string"}, "relabelings": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "modulus": &runtime.SchemaSpec{Type: "string", Format: "uint64"}, "regex": &runtime.SchemaSpec{Type: "string"}, "replacement": &runtime.SchemaSpec{Type: "string"}, "separator": &runtime.SchemaSpec{Type: "string"}, "sourceLabels": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "targetLabel": &runtime.SchemaSpec{Type: "string"}}}}, "sampleLimit": &runtime.SchemaSpec{Type: "string", Format: "uint64"}, "scrapeTimeout": &runtime.SchemaSpec{Type: "string"}, "targets": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"staticConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "relabelingConfigs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "modulus": &runtime.SchemaSpec{Type: "string", Format: "uint64"}, "regex": &runtime.SchemaSpec{Type: "string"}, "replacement": &runtime.SchemaSpec{Type: "string"}, "separator": &runtime.SchemaSpec{Type: "string"}, "sourceLabels": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "targetLabel": &runtime.SchemaSpec{Type: "string"}}}}, "static": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"probe": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"enableHttp2": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "filterRunning": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "followRedirects": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "honorLabels": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "honorTimestamps": &runtime.SchemaSpec{
+						Type: "boolean",
+					}, "interval": &runtime.SchemaSpec{
+						Type: "string",
+					}, "jobName": &runtime.SchemaSpec{
+						Type: "string",
+					}, "metricRelabelings": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+								Type: "string",
+							}, "modulus": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "uint64",
+							}, "regex": &runtime.SchemaSpec{
+								Type: "string",
+							}, "replacement": &runtime.SchemaSpec{
+								Type: "string",
+							}, "separator": &runtime.SchemaSpec{
+								Type: "string",
+							}, "sourceLabels": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "targetLabel": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "module": &runtime.SchemaSpec{
+						Type: "string",
+					}, "prober": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "path": &runtime.SchemaSpec{
+							Type: "string",
+						}, "proxyUrl": &runtime.SchemaSpec{
+							Type: "string",
+						}, "scheme": &runtime.SchemaSpec{
+							Type: "string",
+						}, "url": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}, "proxyUrl": &runtime.SchemaSpec{
+						Type: "string",
+					}, "relabelings": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+								Type: "string",
+							}, "modulus": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "uint64",
+							}, "regex": &runtime.SchemaSpec{
+								Type: "string",
+							}, "replacement": &runtime.SchemaSpec{
+								Type: "string",
+							}, "separator": &runtime.SchemaSpec{
+								Type: "string",
+							}, "sourceLabels": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "targetLabel": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "sampleLimit": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "uint64",
+					}, "scrapeTimeout": &runtime.SchemaSpec{
+						Type: "string",
+					}, "targets": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"staticConfig": &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"labels": &runtime.SchemaSpec{
+								Type: "object",
+								AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+									Schema: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								},
+							}, "relabelingConfigs": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "object",
+									Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+										Type: "string",
+									}, "modulus": &runtime.SchemaSpec{
+										Type:   "string",
+										Format: "uint64",
+									}, "regex": &runtime.SchemaSpec{
+										Type: "string",
+									}, "replacement": &runtime.SchemaSpec{
+										Type: "string",
+									}, "separator": &runtime.SchemaSpec{
+										Type: "string",
+									}, "sourceLabels": &runtime.SchemaSpec{
+										Type: "array",
+										Items: &runtime.SchemaSpec{
+											Type: "string",
+										},
+									}, "targetLabel": &runtime.SchemaSpec{
+										Type: "string",
+									}},
+								},
+							}, "static": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}},
+						}},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Probe",
 		Use:         "delete-probe",
 		Short:       "Delete a probe by cluster + namespace + jobName",
@@ -1234,13 +4125,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Probe_DeleteProbe",
 		Method:      "DELETE",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{clusterName}/namespaces/{namespace}/probes/{jobName}",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "clusterName (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "jobName", Flag: "job-name", In: "path", GoType: "string", Help: "jobName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "clusterName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "jobName",
+			Flag:     "job-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "jobName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Probe",
 		Use:         "get-probe",
 		Aliases:     []string{"describe-probe"},
@@ -1249,13 +4157,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Probe_GetProbe",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{clusterName}/namespaces/{namespace}/probes/{jobName}",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "clusterName (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "jobName", Flag: "job-name", In: "path", GoType: "string", Help: "jobName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "clusterName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "jobName",
+			Flag:     "job-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "jobName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Probe",
 		Use:         "list-probers",
 		Aliases:     []string{"ls-probers"},
@@ -1264,12 +4189,19 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Probe_ListProbers",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{clusterName}/probers",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "clusterName (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "clusterName (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "probers",
 		},
-		Output: runtime.OutputHints{ListPath: "probers"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Probe",
 		Use:         "list-probes",
 		Aliases:     []string{"ls-probes"},
@@ -1278,17 +4210,60 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Probe_ListProbes",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{clusterName}/namespaces/{namespace}/probes",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "clusterName (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "fuzzyName", Flag: "fuzzy-name", In: "query", GoType: "string", Help: "FuzzyName is used to fuzzy search by multiple parameters including name. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sorts", Flag: "sorts", In: "query", GoType: "string", Help: "单一排序字段，格式 \"<field>[,asc|desc]\"，仅省略方向时默认 desc。\n支持：job_name,desc | job_name,asc | create_at,desc | create_at,asc\n默认：create_at,desc\n", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "clusterName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "fuzzyName",
+			Flag:   "fuzzy-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "在 jobName 等字段做模糊匹配",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sorts",
+			Flag:   "sorts",
+			In:     "query",
+			GoType: "string",
+			Help:   "单一排序字段，格式 \"<field>[,asc|desc]\"，仅省略方向时默认 desc。\n支持：job_name,desc | job_name,asc | create_at,desc | create_at,asc\n默认：create_at,desc\n",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"metadata.name", "metadata.namespace", "status.phase", "kind", "metadata.creationTimestamp", "apiVersion"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"metadata.name", "metadata.namespace", "status.phase", "kind", "metadata.creationTimestamp", "apiVersion"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Probe",
 		Use:         "update-probe",
 		Short:       "Update a probe's interval / scrapeTimeout / module / targets",
@@ -1296,17 +4271,85 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Probe_UpdateProbe",
 		Method:      "PUT",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{clusterName}/namespaces/{namespace}/probes/{jobName}",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "clusterName (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "jobName", Flag: "job-name", In: "path", GoType: "string", Help: "jobName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "clusterName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "jobName",
+			Flag:     "job-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "jobName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"interval": &runtime.SchemaSpec{Type: "string"}, "module": &runtime.SchemaSpec{Type: "string"}, "scrapeTimeout": &runtime.SchemaSpec{Type: "string"}, "targets": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"staticConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "relabelingConfigs": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{Type: "string"}, "modulus": &runtime.SchemaSpec{Type: "string", Format: "uint64"}, "regex": &runtime.SchemaSpec{Type: "string"}, "replacement": &runtime.SchemaSpec{Type: "string"}, "separator": &runtime.SchemaSpec{Type: "string"}, "sourceLabels": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "targetLabel": &runtime.SchemaSpec{Type: "string"}}}}, "static": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"interval": &runtime.SchemaSpec{
+					Type: "string",
+				}, "module": &runtime.SchemaSpec{
+					Type: "string",
+				}, "scrapeTimeout": &runtime.SchemaSpec{
+					Type: "string",
+				}, "targets": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"staticConfig": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"labels": &runtime.SchemaSpec{
+							Type: "object",
+							AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+								Schema: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							},
+						}, "relabelingConfigs": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"action": &runtime.SchemaSpec{
+									Type: "string",
+								}, "modulus": &runtime.SchemaSpec{
+									Type:   "string",
+									Format: "uint64",
+								}, "regex": &runtime.SchemaSpec{
+									Type: "string",
+								}, "replacement": &runtime.SchemaSpec{
+									Type: "string",
+								}, "separator": &runtime.SchemaSpec{
+									Type: "string",
+								}, "sourceLabels": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "targetLabel": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							},
+						}, "static": &runtime.SchemaSpec{
+							Type: "array",
+							Items: &runtime.SchemaSpec{
+								Type: "string",
+							},
+						}},
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-agent-summary",
 		Short:       "Get the insight-agent component summary for a cluster",
@@ -1314,11 +4357,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetAgentSummary",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/agent",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "use cluster_name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "use cluster_name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-cluster",
 		Aliases:     []string{"describe-cluster"},
@@ -1327,11 +4375,16 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetCluster",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-cronjob",
 		Aliases:     []string{"describe-cronjob"},
@@ -1340,14 +4393,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetCronjob",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/cronjobs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "conditions", DefaultColumns: []string{"type", "lastTransitionTime", "lastUpdateTime", "message", "reason", "status"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-cronjob-pods",
 		Short:       "List pods spawned by a CronJob",
@@ -1355,17 +4424,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetCronjobPods",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/cronjobs/{name}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "pod", Flag: "pod", In: "query", GoType: "string", Help: "pod (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pod",
+			Flag:   "pod",
+			In:     "query",
+			GoType: "string",
+			Help:   "pod (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-daemonset",
 		Aliases:     []string{"describe-daemonset"},
@@ -1374,14 +4487,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetDaemonset",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/daemonsets/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "conditions", DefaultColumns: []string{"type", "lastTransitionTime", "lastUpdateTime", "message", "reason", "status"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-daemonset-pods",
 		Short:       "List pods belonging to a DaemonSet",
@@ -1389,17 +4518,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetDaemonsetPods",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/daemonsets/{name}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "pod", Flag: "pod", In: "query", GoType: "string", Help: "pod (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pod",
+			Flag:   "pod",
+			In:     "query",
+			GoType: "string",
+			Help:   "pod (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-deployment",
 		Aliases:     []string{"describe-deployment"},
@@ -1408,14 +4581,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetDeployment",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/deployments/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "conditions", DefaultColumns: []string{"type", "lastTransitionTime", "lastUpdateTime", "message", "reason", "status"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-deployment-pods",
 		Short:       "List pods belonging to a Deployment",
@@ -1423,17 +4612,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetDeploymentPods",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/deployments/{name}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "pod", Flag: "pod", In: "query", GoType: "string", Help: "pod (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pod",
+			Flag:   "pod",
+			In:     "query",
+			GoType: "string",
+			Help:   "pod (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-job",
 		Aliases:     []string{"describe-job"},
@@ -1442,14 +4675,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetJob",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/jobs/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "conditions", DefaultColumns: []string{"type", "lastTransitionTime", "lastUpdateTime", "message", "reason", "status"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-job-pods",
 		Short:       "List pods belonging to a Job",
@@ -1457,17 +4706,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetJobPods",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/jobs/{name}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "pod", Flag: "pod", In: "query", GoType: "string", Help: "pod (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pod",
+			Flag:   "pod",
+			In:     "query",
+			GoType: "string",
+			Help:   "pod (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-namespace",
 		Short:       "Get a namespace by cluster + name",
@@ -1475,12 +4768,23 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetNamespace",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-node",
 		Aliases:     []string{"describe-node"},
@@ -1489,12 +4793,23 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetNode",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/nodes/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-node-gpu-dashboards",
 		Short:       "Get GPU dashboard URLs for a node",
@@ -1502,13 +4817,27 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetNodeGPUDashboards",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/nodes/{name}/dashboards/gpu",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "urls",
+			DefaultColumns: []string{"en", "vendor", "zh"},
 		},
-		Output: runtime.OutputHints{ListPath: "urls", DefaultColumns: []string{"en", "vendor", "zh"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-pod",
 		Aliases:     []string{"describe-pod"},
@@ -1517,14 +4846,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetPod",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/pods/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "conditions", DefaultColumns: []string{"type", "lastTransitionTime", "lastUpdateTime", "message", "reason", "status"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-pod-gpu-dashboards",
 		Short:       "Get GPU dashboard URLs for a pod",
@@ -1532,14 +4877,34 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetPodGPUDashboards",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/pods/{name}/dashboards/gpu",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "urls",
+			DefaultColumns: []string{"en", "vendor", "zh"},
 		},
-		Output: runtime.OutputHints{ListPath: "urls", DefaultColumns: []string{"en", "vendor", "zh"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-pod-jvm-dashboards",
 		Short:       "Get JVM dashboard URLs for a pod (Java workloads)",
@@ -1547,16 +4912,51 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetPodJVMDashboards",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/pods/{name}/dashboards/jvm",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "required; (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "required; (path, required)", Required: true},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start (query, int64)", Required: false, Format: "int64"},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "end (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "step (query, double)", Required: false, Format: "double"},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "required; (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "end (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "step (query, double)",
+			Format: "double",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-pod-metrics",
 		Short:       "Get pod metrics over a time range (CPU / memory / network)",
@@ -1564,18 +4964,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetPodMetrics",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/pods/{name}/metrics",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "Required; (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "Required, Pod's name; (path, required)", Required: true},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "start=<rfc3339 | unix_timestamp> Start timestamp, inclusive. (query, int64)", Required: false, Format: "int64"},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "start=<rfc3339 | unix_timestamp> End timestamp, inclusive. Optional. (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "Query resolution step width in duration format or float number of seconds. Optional. (query, double)", Required: false, Format: "double"},
-			{Name: "queryList", Flag: "query-list", In: "query", GoType: "[]string", Help: "Query list. support below metrics: (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required; (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required, Pod's name; (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "start=<rfc3339 | unix_timestamp> Start timestamp, inclusive. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "start=<rfc3339 | unix_timestamp> End timestamp, inclusive. Optional. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "Query resolution step width in duration format or float number of seconds. Optional. (query, double)",
+			Format: "double",
+		}, runtime.ParamSpec{
+			Name:   "queryList",
+			Flag:   "query-list",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "Query list. support below metrics: (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "metrics",
+			DefaultColumns: []string{"errorMessage", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "metrics", DefaultColumns: []string{"errorMessage", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-server-component-summary",
 		Short:       "Get insight-server-side component status summary (cluster-agnostic)",
@@ -1583,9 +5026,12 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetServerComponentSummary",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/server/component",
-		Output:      runtime.OutputHints{ListPath: "summary", DefaultColumns: []string{"name", "phase", "creationTimestamp", "availability", "message", "version"}},
+		Output: runtime.OutputHints{
+			ListPath:       "summary",
+			DefaultColumns: []string{"name", "phase", "creationTimestamp", "availability", "message", "version"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-service",
 		Aliases:     []string{"describe-service"},
@@ -1594,14 +5040,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetService",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/services/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "workloadData", DefaultColumns: []string{"name", "workloadKind"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-statefulset",
 		Aliases:     []string{"describe-statefulset"},
@@ -1610,14 +5072,30 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetStatefulset",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/statefulsets/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "conditions", DefaultColumns: []string{"type", "lastTransitionTime", "lastUpdateTime", "message", "reason", "status"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "get-statefulset-pods",
 		Short:       "List pods belonging to a StatefulSet",
@@ -1625,17 +5103,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_GetStatefulsetPods",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/statefulsets/{name}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "pod", Flag: "pod", In: "query", GoType: "string", Help: "pod (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pod",
+			Flag:   "pod",
+			In:     "query",
+			GoType: "string",
+			Help:   "pod (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "page (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "pageSize (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-cluster-summary",
 		Short:       "List clusters with status/version/role summary",
@@ -1643,17 +5165,60 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListClusterSummary",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clustersummary",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter cluster by name (query)", Required: false},
-			{Name: "version", Flag: "version", In: "query", GoType: "string", Help: "filter cluster by k8s version (query)", Required: false},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "CLUSTER_PHASE_UNSPECIFIED | UNKNOWN | CREATING | RUNNING | UPDATING | DELETING | FAILED", Required: false, Default: "CLUSTER_PHASE_UNSPECIFIED", Enum: []string{"CLUSTER_PHASE_UNSPECIFIED", "UNKNOWN", "CREATING", "RUNNING", "UPDATING", "DELETING", "FAILED"}},
-			{Name: "showAllCluster", Flag: "show-all-cluster", In: "query", GoType: "bool", Help: "show_all_cluster default is false, will only return cluster with (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter cluster by name (query)",
+		}, runtime.ParamSpec{
+			Name:   "version",
+			Flag:   "version",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter cluster by k8s version (query)",
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "CLUSTER_PHASE_UNSPECIFIED | UNKNOWN | CREATING | RUNNING | UPDATING | DELETING | FAILED",
+			Default: "CLUSTER_PHASE_UNSPECIFIED",
+			Enum:    []string{"CLUSTER_PHASE_UNSPECIFIED", "UNKNOWN", "CREATING", "RUNNING", "UPDATING", "DELETING", "FAILED"},
+		}, runtime.ParamSpec{
+			Name:   "showAllCluster",
+			Flag:   "show-all-cluster",
+			In:     "query",
+			GoType: "bool",
+			Help:   "show_all_cluster default is false, will only return cluster with (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "phase", "accessScope", "kubeSystemId", "role"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "phase", "accessScope", "kubeSystemId", "role"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-clusters",
 		Aliases:     []string{"ls-clusters"},
@@ -1662,12 +5227,19 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListClusters",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters",
-		Params: []runtime.ParamSpec{
-			{Name: "showAllCluster", Flag: "show-all-cluster", In: "query", GoType: "bool", Help: "show_all_cluster default is false, will only return cluster with (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "showAllCluster",
+			Flag:   "show-all-cluster",
+			In:     "query",
+			GoType: "bool",
+			Help:   "show_all_cluster default is false, will only return cluster with (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "phase", "accessScope", "kubeSystemId", "role"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "phase", "accessScope", "kubeSystemId", "role"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-cronjobs",
 		Aliases:     []string{"ls-cronjobs"},
@@ -1676,17 +5248,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListCronjobs",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/cronjobs",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter jobs by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter jobs by namespace (query)", Required: false},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "JOB_STATE_UNSPECIFIED | JOB_STATE_WAITING | JOB_STATE_RUNNING | JOB_STATE_COMPLETED | JOB_STATE_DELETING | JOB_STATE_FAILED", Required: false, Default: "JOB_STATE_UNSPECIFIED", Enum: []string{"JOB_STATE_UNSPECIFIED", "JOB_STATE_WAITING", "JOB_STATE_RUNNING", "JOB_STATE_COMPLETED", "JOB_STATE_DELETING", "JOB_STATE_FAILED"}},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter jobs by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter jobs by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter jobs by namespace (query)",
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "JOB_STATE_UNSPECIFIED | JOB_STATE_WAITING | JOB_STATE_RUNNING | JOB_STATE_COMPLETED | JOB_STATE_DELETING | JOB_STATE_FAILED",
+			Default: "JOB_STATE_UNSPECIFIED",
+			Enum:    []string{"JOB_STATE_UNSPECIFIED", "JOB_STATE_WAITING", "JOB_STATE_RUNNING", "JOB_STATE_COMPLETED", "JOB_STATE_DELETING", "JOB_STATE_FAILED"},
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter jobs by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-daemonsets",
 		Aliases:     []string{"ls-daemonsets"},
@@ -1695,17 +5311,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListDaemonsets",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/daemonsets",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter workloads by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter workloads by namespace (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter workloads by name (query)", Required: false},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING", Required: false, Default: "WORKLOAD_STATE_UNKNOWN", Enum: []string{"WORKLOAD_STATE_UNKNOWN", "WORKLOAD_STATE_RUNNING", "WORKLOAD_STATE_DELETING", "WORKLOAD_STATE_NOT_READY", "WORKLOAD_STATE_STOPPED", "WORKLOAD_STATE_WAITING"}},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter workloads by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter workloads by namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter workloads by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING",
+			Default: "WORKLOAD_STATE_UNKNOWN",
+			Enum:    []string{"WORKLOAD_STATE_UNKNOWN", "WORKLOAD_STATE_RUNNING", "WORKLOAD_STATE_DELETING", "WORKLOAD_STATE_NOT_READY", "WORKLOAD_STATE_STOPPED", "WORKLOAD_STATE_WAITING"},
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-deployments",
 		Aliases:     []string{"ls-deployments"},
@@ -1714,17 +5374,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListDeployments",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/deployments",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter workloads by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter workloads by namespace (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter workloads by name (query)", Required: false},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING", Required: false, Default: "WORKLOAD_STATE_UNKNOWN", Enum: []string{"WORKLOAD_STATE_UNKNOWN", "WORKLOAD_STATE_RUNNING", "WORKLOAD_STATE_DELETING", "WORKLOAD_STATE_NOT_READY", "WORKLOAD_STATE_STOPPED", "WORKLOAD_STATE_WAITING"}},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter workloads by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter workloads by namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter workloads by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING",
+			Default: "WORKLOAD_STATE_UNKNOWN",
+			Enum:    []string{"WORKLOAD_STATE_UNKNOWN", "WORKLOAD_STATE_RUNNING", "WORKLOAD_STATE_DELETING", "WORKLOAD_STATE_NOT_READY", "WORKLOAD_STATE_STOPPED", "WORKLOAD_STATE_WAITING"},
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-jobs",
 		Aliases:     []string{"ls-jobs"},
@@ -1733,17 +5437,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListJobs",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/jobs",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter jobs by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter jobs by namespace (query)", Required: false},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "JOB_STATE_UNSPECIFIED | JOB_STATE_WAITING | JOB_STATE_RUNNING | JOB_STATE_COMPLETED | JOB_STATE_DELETING | JOB_STATE_FAILED", Required: false, Default: "JOB_STATE_UNSPECIFIED", Enum: []string{"JOB_STATE_UNSPECIFIED", "JOB_STATE_WAITING", "JOB_STATE_RUNNING", "JOB_STATE_COMPLETED", "JOB_STATE_DELETING", "JOB_STATE_FAILED"}},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter jobs by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter jobs by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter jobs by namespace (query)",
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "JOB_STATE_UNSPECIFIED | JOB_STATE_WAITING | JOB_STATE_RUNNING | JOB_STATE_COMPLETED | JOB_STATE_DELETING | JOB_STATE_FAILED",
+			Default: "JOB_STATE_UNSPECIFIED",
+			Enum:    []string{"JOB_STATE_UNSPECIFIED", "JOB_STATE_WAITING", "JOB_STATE_RUNNING", "JOB_STATE_COMPLETED", "JOB_STATE_DELETING", "JOB_STATE_FAILED"},
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter jobs by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "status.phase"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "status.phase"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-namespaces",
 		Aliases:     []string{"ls-namespaces"},
@@ -1752,12 +5500,20 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListNamespaces",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "namespaces",
+			DefaultColumns: []string{"name", "role"},
 		},
-		Output: runtime.OutputHints{ListPath: "namespaces", DefaultColumns: []string{"name", "role"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-nodes",
 		Aliases:     []string{"ls-nodes"},
@@ -1766,16 +5522,55 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListNodes",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/nodes",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter nodes by cluster (path, required)", Required: true},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "NODE_PHASE_UNSPECIFIED | NODE_PHASE_READY | NODE_PHASE_NOT_READY | NODE_PHASE_UNKNOWN", Required: false, Default: "NODE_PHASE_UNSPECIFIED", Enum: []string{"NODE_PHASE_UNSPECIFIED", "NODE_PHASE_READY", "NODE_PHASE_NOT_READY", "NODE_PHASE_UNKNOWN"}},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter nodes by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter nodes by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "NODE_PHASE_UNSPECIFIED | NODE_PHASE_READY | NODE_PHASE_NOT_READY | NODE_PHASE_UNKNOWN",
+			Default: "NODE_PHASE_UNSPECIFIED",
+			Enum:    []string{"NODE_PHASE_UNSPECIFIED", "NODE_PHASE_READY", "NODE_PHASE_NOT_READY", "NODE_PHASE_UNKNOWN"},
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter nodes by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "phase"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "phase"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-pod-containers",
 		Aliases:     []string{"ls-pod-containers"},
@@ -1784,16 +5579,55 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListPodContainers",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/pods/{name}/containers",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter nodes by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "filter nodes by namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "filter containers by name (path, required)", Required: true},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter nodes by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter nodes by namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter containers by name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "phase"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "phase"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-pods",
 		Aliases:     []string{"ls-pods"},
@@ -1802,17 +5636,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListPods",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter nodes by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter nodes by namespaces (query)", Required: false},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "POD_PHASE_UNSPECIFIED | POD_PHASE_UNKNOWN | POD_PHASE_PENDING | POD_PHASE_RUNNING | POD_PHASE_SUCCEED | POD_PHASE_FAILED", Required: false, Default: "POD_PHASE_UNSPECIFIED", Enum: []string{"POD_PHASE_UNSPECIFIED", "POD_PHASE_UNKNOWN", "POD_PHASE_PENDING", "POD_PHASE_RUNNING", "POD_PHASE_SUCCEED", "POD_PHASE_FAILED"}},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter pods by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter nodes by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter nodes by namespaces (query)",
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "POD_PHASE_UNSPECIFIED | POD_PHASE_UNKNOWN | POD_PHASE_PENDING | POD_PHASE_RUNNING | POD_PHASE_SUCCEED | POD_PHASE_FAILED",
+			Default: "POD_PHASE_UNSPECIFIED",
+			Enum:    []string{"POD_PHASE_UNSPECIFIED", "POD_PHASE_UNKNOWN", "POD_PHASE_PENDING", "POD_PHASE_RUNNING", "POD_PHASE_SUCCEED", "POD_PHASE_FAILED"},
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter pods by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase", "cpuUsage", "memoryUsage", "nodeName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-services",
 		Aliases:     []string{"ls-services"},
@@ -1821,16 +5699,53 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListServices",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/services",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter services by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter services by namespaces (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter services by name (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter services by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter services by namespaces (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter services by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "tracingEnabled"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "tracingEnabled"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Resource",
 		Use:         "list-statefulsets",
 		Aliases:     []string{"ls-statefulsets"},
@@ -1839,17 +5754,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Resource_ListStatefulsets",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/clusters/{cluster}/statefulsets",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "filter workloads by cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "filter workloads by namespace (query)", Required: false},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "filter workloads by name (query)", Required: false},
-			{Name: "phase", Flag: "phase", In: "query", GoType: "string", Help: "WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING", Required: false, Default: "WORKLOAD_STATE_UNKNOWN", Enum: []string{"WORKLOAD_STATE_UNKNOWN", "WORKLOAD_STATE_RUNNING", "WORKLOAD_STATE_DELETING", "WORKLOAD_STATE_NOT_READY", "WORKLOAD_STATE_STOPPED", "WORKLOAD_STATE_WAITING"}},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "filter workloads by cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter workloads by namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "filter workloads by name (query)",
+		}, runtime.ParamSpec{
+			Name:    "phase",
+			Flag:    "phase",
+			In:      "query",
+			GoType:  "string",
+			Help:    "WORKLOAD_STATE_UNKNOWN | WORKLOAD_STATE_RUNNING | WORKLOAD_STATE_DELETING | WORKLOAD_STATE_NOT_READY | WORKLOAD_STATE_STOPPED | WORKLOAD_STATE_WAITING",
+			Default: "WORKLOAD_STATE_UNKNOWN",
+			Enum:    []string{"WORKLOAD_STATE_UNKNOWN", "WORKLOAD_STATE_RUNNING", "WORKLOAD_STATE_DELETING", "WORKLOAD_STATE_NOT_READY", "WORKLOAD_STATE_STOPPED", "WORKLOAD_STATE_WAITING"},
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "phase"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "phase"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ServiceGraph",
 		Use:         "get-graph",
 		Short:       "Get service / workload / namespace topology graph",
@@ -1859,11 +5818,87 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/service-graph/graph",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clusterNames": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "clusters": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "end": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "extensionLabels": &runtime.SchemaSpec{Type: "string"}, "filters": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aggType": &runtime.SchemaSpec{Type: "string", Enum: []string{"INTERSECTION", "UNION"}}, "clauses": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dataType": &runtime.SchemaSpec{Type: "string", Enum: []string{"NODE_DATA", "EDGE_DATA"}}, "field": &runtime.SchemaSpec{Type: "string", Enum: []string{"SERVICE_NAME", "STATUS_ERROR_RATE", "STATUS_LATENCY", "CUSTOM_LABEL"}}, "floatValue": &runtime.SchemaSpec{Type: "number", Format: "float"}, "operation": &runtime.SchemaSpec{Type: "string", Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"}}, "stringValue": &runtime.SchemaSpec{Type: "string"}}}}, "dependencyMaxDepth": &runtime.SchemaSpec{Type: "integer", Format: "int32"}}}, "graphType": &runtime.SchemaSpec{Type: "string", Description: "- CLUSTER_SCOPE: 用于展现集群之间的拓扑关系\n - NAMESPACE_SCOPE: 用于展示命名空间之间的拓扑关系", Enum: []string{"GRAPH_UNSPECIFIED", "CLUSTER_SCOPE", "NAMESPACE_SCOPE", "SERVICE_SCOPE", "WORKLOAD_SCOPE", "INSTANCE_SCOPE", "MIXED"}}, "layer": &runtime.SchemaSpec{Type: "string", Description: "- KUBERNETES: 直接部署在 Kubernetes 上\n - MESH: 服务网格层级\n - OS_LINUX: 虚拟机或操作系统层级\n - INFRA: 基础设施层级，\n - GENERAL: 通用层级，可能是传统应用上报的数据", Enum: []string{"LAYER_UNSPECIFIED", "KUBERNETES", "MESH", "OS_LINUX", "VM", "INFRA", "GENERAL"}}, "namespaces": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "services": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "showUpDownRelatedNode": &runtime.SchemaSpec{Type: "boolean"}, "showVirtualNode": &runtime.SchemaSpec{Type: "boolean"}, "start": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "workloads": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clusterNames": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "clusters": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "end": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "extensionLabels": &runtime.SchemaSpec{
+					Type: "string",
+				}, "filters": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"aggType": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"INTERSECTION", "UNION"},
+					}, "clauses": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"dataType": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"NODE_DATA", "EDGE_DATA"},
+							}, "field": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"SERVICE_NAME", "STATUS_ERROR_RATE", "STATUS_LATENCY", "CUSTOM_LABEL"},
+							}, "floatValue": &runtime.SchemaSpec{
+								Type:   "number",
+								Format: "float",
+							}, "operation": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"},
+							}, "stringValue": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "dependencyMaxDepth": &runtime.SchemaSpec{
+						Type:   "integer",
+						Format: "int32",
+					}},
+				}, "graphType": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "- CLUSTER_SCOPE: 用于展现集群之间的拓扑关系\n - NAMESPACE_SCOPE: 用于展示命名空间之间的拓扑关系",
+					Enum:        []string{"GRAPH_UNSPECIFIED", "CLUSTER_SCOPE", "NAMESPACE_SCOPE", "SERVICE_SCOPE", "WORKLOAD_SCOPE", "INSTANCE_SCOPE", "MIXED"},
+				}, "layer": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "- KUBERNETES: 直接部署在 Kubernetes 上\n - MESH: 服务网格层级\n - OS_LINUX: 虚拟机或操作系统层级\n - INFRA: 基础设施层级，\n - GENERAL: 通用层级，可能是传统应用上报的数据",
+					Enum:        []string{"LAYER_UNSPECIFIED", "KUBERNETES", "MESH", "OS_LINUX", "VM", "INFRA", "GENERAL"},
+				}, "namespaces": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "services": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "showUpDownRelatedNode": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "showVirtualNode": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "start": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "workloads": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "edges", DefaultColumns: []string{"id", "source", "target"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "ServiceGraph",
 		Use:         "get-node-metrics",
 		Short:       "Get aggregated metrics for a node (service/workload) on the topology graph",
@@ -1871,21 +5906,73 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "ServiceGraph_GetNodeMetrics",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/service-graph/node-metrics",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "集群 UUID（与 --cluster-name 二选一，至少传一个）", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "service", Flag: "service", In: "query", GoType: "string", Help: "service (query)", Required: false},
-			{Name: "extensionFilters", Flag: "extension-filters", In: "query", GoType: "string", Help: "extension_filters eg. skoala_registry=ire-111,instance=xxx (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "end_time 结束时间 unix timestamp，单位 ms (query, int64)", Required: false, Format: "int64"},
-			{Name: "lookback", Flag: "lookback", In: "query", GoType: "string", Help: "回退时长 ms（必填）", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "采样步长 ms（必填）", Required: false, Format: "int64"},
-			{Name: "ratePer", Flag: "rate-per", In: "query", GoType: "string", Help: "ratePer 变化率计算步长 unix timestamp，单位 ms (query, int64)", Required: false, Format: "int64"},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "Required. e.g. clusterName=kpanda-global-cluster must give one of (query)", Required: false},
-			{Name: "spanKinds", Flag: "span-kinds", In: "query", GoType: "[]string", Help: "spanKinds is the list of span kinds to include (logical OR) in the (query)", Required: false},
-		},
-		Output: runtime.OutputHints{ListPath: "errorsRateMetrics"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "集群 UUID（与 --cluster-name 二选一，至少传一个）",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "service",
+			Flag:   "service",
+			In:     "query",
+			GoType: "string",
+			Help:   "service (query)",
+		}, runtime.ParamSpec{
+			Name:   "extensionFilters",
+			Flag:   "extension-filters",
+			In:     "query",
+			GoType: "string",
+			Help:   "extension_filters eg. skoala_registry=ire-111,instance=xxx (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "结束时间 unix ms（必填）",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "lookback",
+			Flag:   "lookback",
+			In:     "query",
+			GoType: "string",
+			Help:   "回退时长 ms（必填）",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "采样步长 ms（必填）",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "ratePer",
+			Flag:   "rate-per",
+			In:     "query",
+			GoType: "string",
+			Help:   "变化率计算窗口 ms（必填）",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "集群名（与 --cluster 二选一）",
+		}, runtime.ParamSpec{
+			Name:   "spanKinds",
+			Flag:   "span-kinds",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "可重复，逻辑 OR。默认 [SPAN_KIND_SERVER]。可选：\n  SPAN_KIND_SERVER | SPAN_KIND_CLIENT |\n  SPAN_KIND_PRODUCER | SPAN_KIND_CONSUMER | SPAN_KIND_INTERNAL\n",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "find-jaeger-trace",
 		Aliases:     []string{"describe-trace"},
@@ -1894,15 +5981,38 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_FindJaegerTrace",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/jaeger/v2/traces/{traceId}",
-		Params: []runtime.ParamSpec{
-			{Name: "traceId", Flag: "trace-id", In: "path", GoType: "string", Help: "traceId (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "only for auth (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "traceId",
+			Flag:     "trace-id",
+			In:       "path",
+			GoType:   "string",
+			Help:     "traceId (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "only for auth (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "traces",
+			DefaultColumns: []string{"duration", "method", "operationName", "protocol", "spanCount", "startTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "traces", DefaultColumns: []string{"duration", "method", "operationName", "protocol", "spanCount", "startTime"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "find-jaeger-traces",
 		Aliases:     []string{"ls-traces"},
@@ -1911,21 +6021,74 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_FindJaegerTraces",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/jaeger/v2/traces",
-		Params: []runtime.ParamSpec{
-			{Name: "serviceName", Flag: "service-name", In: "query", GoType: "string", Help: "serviceName (query)", Required: false},
-			{Name: "operationName", Flag: "operation-name", In: "query", GoType: "string", Help: "operationName (query)", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
-			{Name: "durationMin", Flag: "duration-min", In: "query", GoType: "string", Help: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\". (query)", Required: false},
-			{Name: "durationMax", Flag: "duration-max", In: "query", GoType: "string", Help: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\". (query)", Required: false},
-			{Name: "limit", Flag: "limit", In: "query", GoType: "int64", Help: "limit (query, int32)", Required: false, Format: "int32"},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "only for auth (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "serviceName",
+			Flag:   "service-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "serviceName (query)",
+		}, runtime.ParamSpec{
+			Name:   "operationName",
+			Flag:   "operation-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "operationName (query)",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}, runtime.ParamSpec{
+			Name:   "durationMin",
+			Flag:   "duration-min",
+			In:     "query",
+			GoType: "string",
+			Help:   "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\". (query)",
+		}, runtime.ParamSpec{
+			Name:   "durationMax",
+			Flag:   "duration-max",
+			In:     "query",
+			GoType: "string",
+			Help:   "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\". (query)",
+		}, runtime.ParamSpec{
+			Name:   "limit",
+			Flag:   "limit",
+			In:     "query",
+			GoType: "int64",
+			Help:   "limit (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "only for auth (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "traces",
+			DefaultColumns: []string{"duration", "method", "operationName", "protocol", "spanCount", "startTime"},
 		},
-		Output: runtime.OutputHints{ListPath: "traces", DefaultColumns: []string{"duration", "method", "operationName", "protocol", "spanCount", "startTime"}, Pagination: &runtime.PaginationHint{Strategy: "cursor", LimitParam: "limit"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "get-operation-detail",
 		Short:       "Get per-operation APM metrics for a service",
@@ -1933,23 +6096,98 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_GetOperationDetail",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/operation-detail",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "Required. (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Required. namespace (query)", Required: false},
-			{Name: "serviceName", Flag: "service-name", In: "query", GoType: "string", Help: "Required. At least one service name must be provided. (query)", Required: false},
-			{Name: "sort", Flag: "sort", In: "query", GoType: "string", Help: "Optional. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Optional. page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Optional. size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "extensionFilters", Flag: "extension-filters", In: "query", GoType: "string", Help: "Optional. support extension labels search (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "end_time is the ending time of the time series query range. (query, int64)", Required: false, Format: "int64"},
-			{Name: "lookback", Flag: "lookback", In: "query", GoType: "string", Help: "lookback is the duration from the end_time to look back on for metrics data points. (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "step size is the duration between data points of the query results. (query, int64)", Required: false, Format: "int64"},
-			{Name: "ratePer", Flag: "rate-per", In: "query", GoType: "string", Help: "ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric. (query, int64)", Required: false, Format: "int64"},
-			{Name: "spanKinds", Flag: "span-kinds", In: "query", GoType: "[]string", Help: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "serviceName",
+			Flag:   "service-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. At least one service name must be provided. (query)",
+		}, runtime.ParamSpec{
+			Name:   "sort",
+			Flag:   "sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Optional. page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Optional. size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "extensionFilters",
+			Flag:   "extension-filters",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. support extension labels search (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "end_time is the ending time of the time series query range. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "lookback",
+			Flag:   "lookback",
+			In:     "query",
+			GoType: "string",
+			Help:   "lookback is the duration from the end_time to look back on for metrics data points. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "step size is the duration between data points of the query results. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "ratePer",
+			Flag:   "rate-per",
+			In:     "query",
+			GoType: "string",
+			Help:   "ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "spanKinds",
+			Flag:   "span-kinds",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "metrics",
+			DefaultColumns: []string{"operationName", "spanKind"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "metrics", DefaultColumns: []string{"operationName", "spanKind"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "get-service-detail",
 		Short:       "Get per-service APM metrics (latency / errors / requests, optionally grouped by operation)",
@@ -1957,23 +6195,85 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_GetServiceDetail",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/service-detail",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Required. (query)", Required: false},
-			{Name: "instanceName", Flag: "instance-name", In: "query", GoType: "string", Help: "Optional. not default (query)", Required: false},
-			{Name: "extensionFilters", Flag: "extension-filters", In: "query", GoType: "string", Help: "Support extension search (query)", Required: false},
-			{Name: "serviceNames", Flag: "service-names", In: "query", GoType: "[]string", Help: "service_names are the service names to fetch metrics from. (query)", Required: false},
-			{Name: "groupByOperation", Flag: "group-by-operation", In: "query", GoType: "bool", Help: "groupByOperation determines if the metrics returned should be grouped by operation. (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "end_time is the ending time of the time series query range. (query, int64)", Required: false, Format: "int64"},
-			{Name: "lookback", Flag: "lookback", In: "query", GoType: "string", Help: "lookback is the duration from the end_time to look back on for metrics data points. (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "step size is the duration between data points of the query results. (query, int64)", Required: false, Format: "int64"},
-			{Name: "ratePer", Flag: "rate-per", In: "query", GoType: "string", Help: "ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric. (query, int64)", Required: false, Format: "int64"},
-			{Name: "spanKinds", Flag: "span-kinds", In: "query", GoType: "[]string", Help: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)", Required: false},
-		},
-		Output: runtime.OutputHints{ListPath: "errorsRateMetrics"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. (query)",
+		}, runtime.ParamSpec{
+			Name:   "instanceName",
+			Flag:   "instance-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "extensionFilters",
+			Flag:   "extension-filters",
+			In:     "query",
+			GoType: "string",
+			Help:   "Support extension search (query)",
+		}, runtime.ParamSpec{
+			Name:   "serviceNames",
+			Flag:   "service-names",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "service_names are the service names to fetch metrics from. (query)",
+		}, runtime.ParamSpec{
+			Name:   "groupByOperation",
+			Flag:   "group-by-operation",
+			In:     "query",
+			GoType: "bool",
+			Help:   "groupByOperation determines if the metrics returned should be grouped by operation. (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "end_time is the ending time of the time series query range. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "lookback",
+			Flag:   "lookback",
+			In:     "query",
+			GoType: "string",
+			Help:   "lookback is the duration from the end_time to look back on for metrics data points. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "step size is the duration between data points of the query results. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "ratePer",
+			Flag:   "rate-per",
+			In:     "query",
+			GoType: "string",
+			Help:   "ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "spanKinds",
+			Flag:   "span-kinds",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)",
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "get-service-pods",
 		Short:       "List the pods backing a tracing service with per-pod request share",
@@ -1981,23 +6281,99 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_GetServicePods",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/services/{name}/pods",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "Required. (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Required. (query)", Required: false},
-			{Name: "sort", Flag: "sort", In: "query", GoType: "string", Help: "sorts determines the data list order. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "extensionFilters", Flag: "extension-filters", In: "query", GoType: "string", Help: "Support extension search (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "end_time is the ending time of the time series query range. (query, int64)", Required: false, Format: "int64"},
-			{Name: "lookback", Flag: "lookback", In: "query", GoType: "string", Help: "lookback is the duration from the end_time to look back on for metrics data points. (query, int64)", Required: false, Format: "int64"},
-			{Name: "step", Flag: "step", In: "query", GoType: "string", Help: "step size is the duration between data points of the query results. (query, int64)", Required: false, Format: "int64"},
-			{Name: "ratePer", Flag: "rate-per", In: "query", GoType: "string", Help: "ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric. (query, int64)", Required: false, Format: "int64"},
-			{Name: "spanKinds", Flag: "span-kinds", In: "query", GoType: "[]string", Help: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. (query)",
+		}, runtime.ParamSpec{
+			Name:   "sort",
+			Flag:   "sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "sorts determines the data list order. (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "extensionFilters",
+			Flag:   "extension-filters",
+			In:     "query",
+			GoType: "string",
+			Help:   "Support extension search (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "end_time is the ending time of the time series query range. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "lookback",
+			Flag:   "lookback",
+			In:     "query",
+			GoType: "string",
+			Help:   "lookback is the duration from the end_time to look back on for metrics data points. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "step",
+			Flag:   "step",
+			In:     "query",
+			GoType: "string",
+			Help:   "step size is the duration between data points of the query results. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "ratePer",
+			Flag:   "rate-per",
+			In:     "query",
+			GoType: "string",
+			Help:   "ratePer is the duration in which the per-second rate of change is calculated for a cumulative counter metric. (query, int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "spanKinds",
+			Flag:   "span-kinds",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "clusterName", "podName", "reqPercentage"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "clusterName", "podName", "reqPercentage"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "get-services",
 		Aliases:     []string{"ls-services-apm"},
@@ -2006,21 +6382,84 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_GetServices",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/services",
-		Params: []runtime.ParamSpec{
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Optional. (query)", Required: false},
-			{Name: "extensionFilters", Flag: "extension-filters", In: "query", GoType: "string", Help: "Support extension search (query)", Required: false},
-			{Name: "endTime", Flag: "end-time", In: "query", GoType: "string", Help: "end_time is the ending time of the time series query range. (query, int64)", Required: false, Format: "int64"},
-			{Name: "lookback", Flag: "lookback", In: "query", GoType: "string", Help: "回退时长 ms (int64)", Required: false, Format: "int64"},
-			{Name: "spanKinds", Flag: "span-kinds", In: "query", GoType: "[]string", Help: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page is current page. (query, int32)", Required: false, Default: "1", Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size is the data number shown per page. (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "sort", Flag: "sort", In: "query", GoType: "string", Help: "sorts determines the data list order. (query)", Required: false},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. (query)",
+		}, runtime.ParamSpec{
+			Name:   "extensionFilters",
+			Flag:   "extension-filters",
+			In:     "query",
+			GoType: "string",
+			Help:   "Support extension search (query)",
+		}, runtime.ParamSpec{
+			Name:   "endTime",
+			Flag:   "end-time",
+			In:     "query",
+			GoType: "string",
+			Help:   "结束时间 unix ms (int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "lookback",
+			Flag:   "lookback",
+			In:     "query",
+			GoType: "string",
+			Help:   "回退时长 ms (int64)",
+			Format: "int64",
+		}, runtime.ParamSpec{
+			Name:   "spanKinds",
+			Flag:   "span-kinds",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation. (query)",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Page is current page. (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "Size is the data number shown per page. (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:   "sort",
+			Flag:   "sort",
+			In:     "query",
+			GoType: "string",
+			Help:   "sorts determines the data list order. (query)",
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"namespace", "errorRate", "repLatency", "reqRate", "serviceName"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"namespace", "errorRate", "repLatency", "reqRate", "serviceName"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "get-slow-sql-spans",
 		Short:       "List individual slow-SQL spans (drill-down from statement-top-k)",
@@ -2028,16 +6467,63 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_GetSlowSQLSpans",
 		Method:      "POST",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/slow-sql/clusters/{clusterName}/spans",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{Type: "boolean"}, "field": &runtime.SchemaSpec{Type: "string", Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"}}, "floatValue": &runtime.SchemaSpec{Type: "number", Format: "float"}, "operation": &runtime.SchemaSpec{Type: "string", Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"}}, "stringValue": &runtime.SchemaSpec{Type: "string"}}}}, "endTime": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "page": &runtime.SchemaSpec{Type: "integer", Description: "Page is current page.", Format: "int32"}, "pageSize": &runtime.SchemaSpec{Type: "integer", Description: "Size is the data number shown per page.", Format: "int32"}, "sort": &runtime.SchemaSpec{Type: "string", Description: "Optional.\nDefault = startTimeMillis,desc"}, "startTime": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "field": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"},
+						}, "floatValue": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "float",
+						}, "operation": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"},
+						}, "stringValue": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "endTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "page": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Page is current page.",
+					Format:      "int32",
+				}, "pageSize": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Size is the data number shown per page.",
+					Format:      "int32",
+				}, "sort": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Optional.\nDefault = startTimeMillis,desc",
+				}, "startTime": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"duration", "sourcePod", "spanId", "startTime", "status", "traceId"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"duration", "sourcePod", "spanId", "startTime", "status", "traceId"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "get-tag-values",
 		Short:       "List values seen for a given tag key",
@@ -2045,19 +6531,62 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_GetTagValues",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/tags/{name}/values",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "Required. not default (path, required)", Required: true},
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "Required. not default (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Required. not default (query)", Required: false},
-			{Name: "serviceNames", Flag: "service-names", In: "query", GoType: "[]string", Help: "Optional. not default (query)", Required: false},
-			{Name: "limit", Flag: "limit", In: "query", GoType: "int64", Help: "Optional. Default = 1000. (query, int32)", Required: false, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "Optional not default (query)", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. not default (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "serviceNames",
+			Flag:   "service-names",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "Optional. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "limit",
+			Flag:   "limit",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Optional. Default = 1000. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "values",
 		},
-		Output: runtime.OutputHints{ListPath: "values", Pagination: &runtime.PaginationHint{Strategy: "cursor", LimitParam: "limit"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "get-tags",
 		Short:       "List span tag keys discovered for a service / namespace",
@@ -2065,18 +6594,55 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_GetTags",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/tags",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "Required. not default (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Required. not default (query)", Required: false},
-			{Name: "serviceNames", Flag: "service-names", In: "query", GoType: "[]string", Help: "Optional. not default (query)", Required: false},
-			{Name: "limit", Flag: "limit", In: "query", GoType: "int64", Help: "Optional. Default = 1000. (query, int32)", Required: false, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "Optional. not default (query)", Required: false},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "serviceNames",
+			Flag:   "service-names",
+			In:     "query",
+			GoType: "[]string",
+			Help:   "Optional. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "limit",
+			Flag:   "limit",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Optional. Default = 1000. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "Optional. not default (query)",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "tags",
 		},
-		Output: runtime.OutputHints{ListPath: "tags", Pagination: &runtime.PaginationHint{Strategy: "cursor", LimitParam: "limit"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "list-service-names",
 		Aliases:     []string{"ls-service-names"},
@@ -2085,17 +6651,49 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_ListServiceNames",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/service-names",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "cluster (query)", Required: false},
-			{Name: "clusterName", Flag: "cluster-name", In: "query", GoType: "string", Help: "clusterName (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "maxSize", Flag: "max-size", In: "query", GoType: "int64", Help: "Optional. Default = 1000. (query, int32)", Required: false, Format: "int32"},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "cluster (query)",
+		}, runtime.ParamSpec{
+			Name:   "clusterName",
+			Flag:   "cluster-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "clusterName (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "maxSize",
+			Flag:   "max-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Optional. Default = 1000. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "services",
 		},
-		Output: runtime.OutputHints{ListPath: "services"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "query-metadata",
 		Short:       "List slow-SQL metadata (DB address / system / statement) for a cluster",
@@ -2103,17 +6701,63 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_QueryMetadata",
 		Method:      "POST",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/slow-sql/clusters/{clusterName}/type/{type}/metadata",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "type", Flag: "type", In: "path", GoType: "string", Help: "type (path, required, one of: DATABASE_ADDRESS|DATABASE_SYSTEM|SQL_STATEMENT)", Required: true, Enum: []string{"DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT"}},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "type",
+			Flag:     "type",
+			In:       "path",
+			GoType:   "string",
+			Help:     "type (path, required, one of: DATABASE_ADDRESS|DATABASE_SYSTEM|SQL_STATEMENT)",
+			Required: true,
+			Enum:     []string{"DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT"},
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{Type: "boolean"}, "field": &runtime.SchemaSpec{Type: "string", Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"}}, "floatValue": &runtime.SchemaSpec{Type: "number", Format: "float"}, "operation": &runtime.SchemaSpec{Type: "string", Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"}}, "stringValue": &runtime.SchemaSpec{Type: "string"}}}}, "endTime": &runtime.SchemaSpec{Type: "string"}, "limit": &runtime.SchemaSpec{Type: "integer", Description: "Optional. Default = 1000.", Format: "int32"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "startTime": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "field": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"},
+						}, "floatValue": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "float",
+						}, "operation": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"},
+						}, "stringValue": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "endTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "limit": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Optional. Default = 1000.",
+					Format:      "int32",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "startTime": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items"},
+		Output: runtime.OutputHints{
+			ListPath: "items",
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "query-operations",
 		Short:       "List operations (endpoints) for a service in a cluster",
@@ -2121,17 +6765,50 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_QueryOperations",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/clusters/{clusterName}/operations",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Required. (query)", Required: false},
-			{Name: "serviceName", Flag: "service-name", In: "query", GoType: "string", Help: "Required. (query)", Required: false},
-			{Name: "maxSize", Flag: "max-size", In: "query", GoType: "int64", Help: "Optional. Default = 1000. (query, int32)", Required: false, Format: "int32"},
-			{Name: "start", Flag: "start", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
-			{Name: "end", Flag: "end", In: "query", GoType: "string", Help: "e.g. 2022-06-24T08:00:47.850Z (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. (query)",
+		}, runtime.ParamSpec{
+			Name:   "serviceName",
+			Flag:   "service-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "Required. (query)",
+		}, runtime.ParamSpec{
+			Name:   "maxSize",
+			Flag:   "max-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Optional. Default = 1000. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "start",
+			Flag:   "start",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}, runtime.ParamSpec{
+			Name:   "end",
+			Flag:   "end",
+			In:     "query",
+			GoType: "string",
+			Help:   "e.g. 2022-06-24T08:00:47.850Z (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "operations",
 		},
-		Output: runtime.OutputHints{ListPath: "operations"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "query-span-histogram",
 		Short:       "Bucket span counts over time (normal / error / total)",
@@ -2141,11 +6818,80 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/jaeger/v2/spans/histogram",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "clusterName": &runtime.SchemaSpec{Type: "string"}, "durationMax": &runtime.SchemaSpec{Type: "string", Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\"."}, "durationMin": &runtime.SchemaSpec{Type: "string", Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\"."}, "end": &runtime.SchemaSpec{Type: "string"}, "interval": &runtime.SchemaSpec{Type: "string", Description: "interval e.g 1440s\nRequired for query span histogram."}, "namespace": &runtime.SchemaSpec{Type: "string"}, "onlyErrorSpans": &runtime.SchemaSpec{Type: "boolean"}, "operationName": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "page": &runtime.SchemaSpec{Type: "integer", Description: "Page is current page.", Format: "int32"}, "pageSize": &runtime.SchemaSpec{Type: "integer", Description: "Size is the data number shown per page.", Format: "int32"}, "serviceName": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "sort": &runtime.SchemaSpec{Type: "string", Description: "Optional.\nDefault = timestamp,desc"}, "spanId": &runtime.SchemaSpec{Type: "string"}, "spanKinds": &runtime.SchemaSpec{Type: "array", Description: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.\nOptional. Default = [SPAN_KIND_SERVER, SPAN_KIND_CLIENT].", Items: &runtime.SchemaSpec{Type: "string", Description: "SpanKind is the type of span. Can be used to specify additional relationships between spans\nin addition to a parent/child relationship.\n\n - SPAN_KIND_UNSPECIFIED: Unspecified. Do NOT use as default.\nImplementations MAY assume SpanKind to be INTERNAL when receiving UNSPECIFIED.\n - SPAN_KIND_INTERNAL: Indicates that the span represents an internal operation within an application,\nas opposed to an operation happening at the boundaries. Default value.\n - SPAN_KIND_SERVER: Indicates that the span covers server-side handling of an RPC or other\nremote network request.\n - SPAN_KIND_CLIENT: Indicates that the span describes a request to some remote service.\n - SPAN_KIND_PRODUCER: Indicates that the span describes a producer sending a message to a broker.\nUnlike CLIENT and SERVER, there is often no direct critical path latency relationship\nbetween producer and consumer spans. A PRODUCER span ends when the message was accepted\nby the broker while the logical processing of the message might span a much longer time.\n - SPAN_KIND_CONSUMER: Indicates that the span describes consumer receiving a message from a broker.\nLike the PRODUCER kind, there is often no direct critical path latency relationship\nbetween producer and consumer spans.", Enum: []string{"SPAN_KIND_UNSPECIFIED", "SPAN_KIND_INTERNAL", "SPAN_KIND_SERVER", "SPAN_KIND_CLIENT", "SPAN_KIND_PRODUCER", "SPAN_KIND_CONSUMER"}}}, "start": &runtime.SchemaSpec{Type: "string"}, "tags": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operation": &runtime.SchemaSpec{Type: "string", Enum: []string{"EQUAL", "NOT_EQUAL"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "traceId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "durationMax": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\".",
+				}, "durationMin": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\".",
+				}, "end": &runtime.SchemaSpec{
+					Type: "string",
+				}, "interval": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "interval e.g 1440s\nRequired for query span histogram.",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "onlyErrorSpans": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "operationName": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "page": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Page is current page.",
+					Format:      "int32",
+				}, "pageSize": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Size is the data number shown per page.",
+					Format:      "int32",
+				}, "serviceName": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "sort": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Optional.\nDefault = timestamp,desc",
+				}, "spanId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "spanKinds": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.\nOptional. Default = [SPAN_KIND_SERVER, SPAN_KIND_CLIENT].",
+					Items: &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "SpanKind is the type of span. Can be used to specify additional relationships between spans\nin addition to a parent/child relationship.\n\n - SPAN_KIND_UNSPECIFIED: Unspecified. Do NOT use as default.\nImplementations MAY assume SpanKind to be INTERNAL when receiving UNSPECIFIED.\n - SPAN_KIND_INTERNAL: Indicates that the span represents an internal operation within an application,\nas opposed to an operation happening at the boundaries. Default value.\n - SPAN_KIND_SERVER: Indicates that the span covers server-side handling of an RPC or other\nremote network request.\n - SPAN_KIND_CLIENT: Indicates that the span describes a request to some remote service.\n - SPAN_KIND_PRODUCER: Indicates that the span describes a producer sending a message to a broker.\nUnlike CLIENT and SERVER, there is often no direct critical path latency relationship\nbetween producer and consumer spans. A PRODUCER span ends when the message was accepted\nby the broker while the logical processing of the message might span a much longer time.\n - SPAN_KIND_CONSUMER: Indicates that the span describes consumer receiving a message from a broker.\nLike the PRODUCER kind, there is often no direct critical path latency relationship\nbetween producer and consumer spans.",
+						Enum:        []string{"SPAN_KIND_UNSPECIFIED", "SPAN_KIND_INTERNAL", "SPAN_KIND_SERVER", "SPAN_KIND_CLIENT", "SPAN_KIND_PRODUCER", "SPAN_KIND_CONSUMER"},
+					},
+				}, "start": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tags": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "operation": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"EQUAL", "NOT_EQUAL"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "traceId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "countItems", DefaultColumns: []string{"error", "normal", "timestamp", "total"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "query-spans",
 		Short:       "Query spans with rich filters (tags, error-only, sort, pagination)",
@@ -2155,11 +6901,84 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/insight.io/v1alpha1/jaeger/v2/spans",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "clusterName": &runtime.SchemaSpec{Type: "string"}, "durationMax": &runtime.SchemaSpec{Type: "string", Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\"."}, "durationMin": &runtime.SchemaSpec{Type: "string", Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\"."}, "end": &runtime.SchemaSpec{Type: "string"}, "interval": &runtime.SchemaSpec{Type: "string", Description: "interval e.g 1440s\nRequired for query span histogram."}, "namespace": &runtime.SchemaSpec{Type: "string"}, "onlyErrorSpans": &runtime.SchemaSpec{Type: "boolean"}, "operationName": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "page": &runtime.SchemaSpec{Type: "integer", Description: "Page is current page.", Format: "int32"}, "pageSize": &runtime.SchemaSpec{Type: "integer", Description: "Size is the data number shown per page.", Format: "int32"}, "serviceName": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "sort": &runtime.SchemaSpec{Type: "string", Description: "Optional.\nDefault = timestamp,desc"}, "spanId": &runtime.SchemaSpec{Type: "string"}, "spanKinds": &runtime.SchemaSpec{Type: "array", Description: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.\nOptional. Default = [SPAN_KIND_SERVER, SPAN_KIND_CLIENT].", Items: &runtime.SchemaSpec{Type: "string", Description: "SpanKind is the type of span. Can be used to specify additional relationships between spans\nin addition to a parent/child relationship.\n\n - SPAN_KIND_UNSPECIFIED: Unspecified. Do NOT use as default.\nImplementations MAY assume SpanKind to be INTERNAL when receiving UNSPECIFIED.\n - SPAN_KIND_INTERNAL: Indicates that the span represents an internal operation within an application,\nas opposed to an operation happening at the boundaries. Default value.\n - SPAN_KIND_SERVER: Indicates that the span covers server-side handling of an RPC or other\nremote network request.\n - SPAN_KIND_CLIENT: Indicates that the span describes a request to some remote service.\n - SPAN_KIND_PRODUCER: Indicates that the span describes a producer sending a message to a broker.\nUnlike CLIENT and SERVER, there is often no direct critical path latency relationship\nbetween producer and consumer spans. A PRODUCER span ends when the message was accepted\nby the broker while the logical processing of the message might span a much longer time.\n - SPAN_KIND_CONSUMER: Indicates that the span describes consumer receiving a message from a broker.\nLike the PRODUCER kind, there is often no direct critical path latency relationship\nbetween producer and consumer spans.", Enum: []string{"SPAN_KIND_UNSPECIFIED", "SPAN_KIND_INTERNAL", "SPAN_KIND_SERVER", "SPAN_KIND_CLIENT", "SPAN_KIND_PRODUCER", "SPAN_KIND_CONSUMER"}}}, "start": &runtime.SchemaSpec{Type: "string"}, "tags": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{Type: "string"}, "operation": &runtime.SchemaSpec{Type: "string", Enum: []string{"EQUAL", "NOT_EQUAL"}}, "value": &runtime.SchemaSpec{Type: "string"}}}}, "traceId": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "clusterName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "durationMax": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\".",
+				}, "durationMin": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Span min duration. such as \"300ms\", \"-1.5h\" or \"2h45m\". Valid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\".",
+				}, "end": &runtime.SchemaSpec{
+					Type: "string",
+				}, "interval": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "interval e.g 1440s\nRequired for query span histogram.",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "onlyErrorSpans": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "operationName": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "page": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Page is current page.",
+					Format:      "int32",
+				}, "pageSize": &runtime.SchemaSpec{
+					Type:        "integer",
+					Description: "Size is the data number shown per page.",
+					Format:      "int32",
+				}, "serviceName": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "sort": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Optional.\nDefault = timestamp,desc",
+				}, "spanId": &runtime.SchemaSpec{
+					Type: "string",
+				}, "spanKinds": &runtime.SchemaSpec{
+					Type:        "array",
+					Description: "spanKinds is the list of span kinds to include (logical OR) in the resulting metrics aggregation.\nOptional. Default = [SPAN_KIND_SERVER, SPAN_KIND_CLIENT].",
+					Items: &runtime.SchemaSpec{
+						Type:        "string",
+						Description: "SpanKind is the type of span. Can be used to specify additional relationships between spans\nin addition to a parent/child relationship.\n\n - SPAN_KIND_UNSPECIFIED: Unspecified. Do NOT use as default.\nImplementations MAY assume SpanKind to be INTERNAL when receiving UNSPECIFIED.\n - SPAN_KIND_INTERNAL: Indicates that the span represents an internal operation within an application,\nas opposed to an operation happening at the boundaries. Default value.\n - SPAN_KIND_SERVER: Indicates that the span covers server-side handling of an RPC or other\nremote network request.\n - SPAN_KIND_CLIENT: Indicates that the span describes a request to some remote service.\n - SPAN_KIND_PRODUCER: Indicates that the span describes a producer sending a message to a broker.\nUnlike CLIENT and SERVER, there is often no direct critical path latency relationship\nbetween producer and consumer spans. A PRODUCER span ends when the message was accepted\nby the broker while the logical processing of the message might span a much longer time.\n - SPAN_KIND_CONSUMER: Indicates that the span describes consumer receiving a message from a broker.\nLike the PRODUCER kind, there is often no direct critical path latency relationship\nbetween producer and consumer spans.",
+						Enum:        []string{"SPAN_KIND_UNSPECIFIED", "SPAN_KIND_INTERNAL", "SPAN_KIND_SERVER", "SPAN_KIND_CLIENT", "SPAN_KIND_PRODUCER", "SPAN_KIND_CONSUMER"},
+					},
+				}, "start": &runtime.SchemaSpec{
+					Type: "string",
+				}, "tags": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"key": &runtime.SchemaSpec{
+							Type: "string",
+						}, "operation": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"EQUAL", "NOT_EQUAL"},
+						}, "value": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "traceId": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"duration", "method", "operationName", "protocol", "serviceName", "spanId"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"duration", "method", "operationName", "protocol", "serviceName", "spanId"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "statement-histogram",
 		Short:       "Histogram of SQL statement durations (cluster scoped, slow-SQL)",
@@ -2167,16 +6986,57 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_StatementHistogram",
 		Method:      "POST",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/slow-sql/clusters/{clusterName}/statement/histogram",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{Type: "boolean"}, "field": &runtime.SchemaSpec{Type: "string", Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"}}, "floatValue": &runtime.SchemaSpec{Type: "number", Format: "float"}, "operation": &runtime.SchemaSpec{Type: "string", Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"}}, "stringValue": &runtime.SchemaSpec{Type: "string"}}}}, "endTime": &runtime.SchemaSpec{Type: "string"}, "interval": &runtime.SchemaSpec{Type: "string", Description: "interval e.g 1440s\nRequired for query span histogram."}, "namespace": &runtime.SchemaSpec{Type: "string"}, "sort": &runtime.SchemaSpec{Type: "string", Description: "Optional.\nDefault = request_count,desc"}, "startTime": &runtime.SchemaSpec{Type: "string"}, "topN": &runtime.SchemaSpec{Type: "string", Format: "int64"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "field": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"},
+						}, "floatValue": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "float",
+						}, "operation": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"},
+						}, "stringValue": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "endTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "interval": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "interval e.g 1440s\nRequired for query span histogram.",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sort": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Optional.\nDefault = request_count,desc",
+				}, "startTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "topN": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "duration", DefaultColumns: []string{"timestamp", "value"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Tracing",
 		Use:         "statement-top-k",
 		Short:       "Top-K slowest SQL statements aggregated by source service",
@@ -2184,16 +7044,61 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "Tracing_StatementTopK",
 		Method:      "POST",
 		PathTpl:     "/apis/insight.io/v1alpha1/traces/slow-sql/clusters/{clusterName}/statement/topk",
-		Params: []runtime.ParamSpec{
-			{Name: "clusterName", Flag: "cluster-name", In: "path", GoType: "string", Help: "Required. (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "clusterName",
+			Flag:     "cluster-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "Required. (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{Type: "boolean"}, "field": &runtime.SchemaSpec{Type: "string", Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"}}, "floatValue": &runtime.SchemaSpec{Type: "number", Format: "float"}, "operation": &runtime.SchemaSpec{Type: "string", Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"}}, "stringValue": &runtime.SchemaSpec{Type: "string"}}}}, "endTime": &runtime.SchemaSpec{Type: "string"}, "interval": &runtime.SchemaSpec{Type: "string", Description: "interval e.g 1440s\nRequired for query span histogram."}, "namespace": &runtime.SchemaSpec{Type: "string"}, "sort": &runtime.SchemaSpec{Type: "string", Description: "Optional.\nDefault = request_count,desc"}, "startTime": &runtime.SchemaSpec{Type: "string"}, "topN": &runtime.SchemaSpec{Type: "string", Format: "int64"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"clauses": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"boolValue": &runtime.SchemaSpec{
+							Type: "boolean",
+						}, "field": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"SERVICE_NAME", "DATABASE_ADDRESS", "DATABASE_SYSTEM", "SQL_STATEMENT", "SOURCE_POD", "STATUS_ERROR", "DURATION"},
+						}, "floatValue": &runtime.SchemaSpec{
+							Type:   "number",
+							Format: "float",
+						}, "operation": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"EQ", "NE", "LT", "LE", "GT", "GE", "CONTAIN", "NOT_CONTAIN", "EQUAL", "NOT_EQUAL", "REGEX_PATTERN"},
+						}, "stringValue": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					},
+				}, "endTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "interval": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "interval e.g 1440s\nRequired for query span histogram.",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "sort": &runtime.SchemaSpec{
+					Type:        "string",
+					Description: "Optional.\nDefault = request_count,desc",
+				}, "startTime": &runtime.SchemaSpec{
+					Type: "string",
+				}, "topN": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}},
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"address", "avgDuration", "errorRate", "sourceCluster", "sourceNamespace", "sourceService"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"address", "avgDuration", "errorRate", "sourceCluster", "sourceNamespace", "sourceService"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "User",
 		Use:         "list-users",
 		Aliases:     []string{"ls-users"},
@@ -2202,11 +7107,37 @@ var Specs = []runtime.CommandSpec{
 		OperationID: "User_ListUsers",
 		Method:      "GET",
 		PathTpl:     "/apis/insight.io/v1alpha1/users",
-		Params: []runtime.ParamSpec{
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "搜索关键字 (query)", Required: false},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "每页条数 (query, int32)", Required: false, Default: "20", Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "当前页 (query, int32)", Required: false, Default: "1", Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "搜索关键字 (query)",
+		}, runtime.ParamSpec{
+			Name:    "pageSize",
+			Flag:    "page-size",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "每页条数 (query, int32)",
+			Default: "20",
+			Format:  "int32",
+		}, runtime.ParamSpec{
+			Name:    "page",
+			Flag:    "page",
+			In:      "query",
+			GoType:  "int64",
+			Help:    "当前页 (query, int32)",
+			Default: "1",
+			Format:  "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "id", "enabled"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "id", "enabled"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
 }

@@ -24,19 +24,40 @@ import (
 	seaweedfs "github.com/DaoCloud/daocloud-skills/internal/generated/seaweedfs"
 	skoala "github.com/DaoCloud/daocloud-skills/internal/generated/skoala"
 	virtnest "github.com/DaoCloud/daocloud-skills/internal/generated/virtnest"
+	latheruntime "github.com/lathe-cli/lathe/pkg/runtime"
 	"github.com/spf13/cobra"
 )
 
-// Mount mounts every generated command and capability declared by codegen.
+var latheSourceProvenance = []latheruntime.SourceProvenance{
+	{ID: "amamba", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "baize", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "crane", Backend: "swagger", Kind: "local", RepoURL: "", PinnedTag: "", ResolvedSHA: "", Reproducible: false},
+	{ID: "elasticsearch", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "ghippo", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "gmagpie", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "hydra", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "insight", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "kafka", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "kpanda", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "leopard", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "minio", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "mongodb", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "mysql", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "postgresql", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "rabbitmq", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "redis", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "rocketmq", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "seaweedfs", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "skoala", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "virtnest", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+}
+
 func Mount(root *cobra.Command) error {
 	return MountModules(root)
 }
 
-// MountModules mounts every module and generated capability under root.
-// The import list above is the single source of truth for which modules
-// are compiled into this binary. main.go wires this call after
-// app.NewApp() so the framework package never imports downstream code.
 func MountModules(root *cobra.Command) error {
+	latheruntime.AttachSourceProvenance(root, latheSourceProvenance)
 	if err := amamba.Mount(root); err != nil {
 		return err
 	}

@@ -2,15 +2,6 @@ commands:
   # ── 平台内部 API，不对外暴露 ──────────────────────────────────────────
   # FeatureGate
   list-feature-gates:    { ignore: true }
-  get-feature-gate:      { ignore: true }
-  update-feature-gate:   { ignore: true }
-
-  # SettingService
-  get-setting:           { ignore: true }
-  update-setting:        { ignore: true }
-
-  # StreamService
-  stream:                { ignore: true }
 
   # ── 集群 (Cluster) ────────────────────────────────────────────────────
   list-clusters:
@@ -181,17 +172,6 @@ commands:
     params:
       page: { default: "1" }
       pageSize: { default: "20" }
-
-  # ── 插件 (Addon) ──────────────────────────────────────────────────────
-  list-addons:
-    short: "List available cluster addons"
-    aliases: [ls-addons]
-
-  install-addon:
-    short: "Install an addon to a cluster"
-
-  uninstall-addon:
-    short: "Uninstall an addon from a cluster"
 
   # ── 分页默认值 (其余分页命令) ─────────────────────────────────────────────
   list-clusterlcm-ops:
