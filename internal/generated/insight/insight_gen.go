@@ -1122,6 +1122,7 @@ var Specs = []runtime.CommandSpec{
 				LimitParam: "pageSize",
 			},
 		},
+		SearchTerms: []string{"查看告警"},
 	},
 	runtime.CommandSpec{
 		Group:       "Alert",

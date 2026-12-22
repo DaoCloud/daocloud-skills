@@ -126,6 +126,7 @@ commands:
 
   # ── 工作空间 (Workspace) ──────────────────────────────────────────────
   list-workspaces:
+    search_terms: ["工作空间列表"]
     short: "List workspaces"
     aliases: [ls-ws, ls-workspaces]
     example: |

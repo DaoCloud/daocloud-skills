@@ -527,6 +527,7 @@ dce insight alert get-template --name crit-email -o json
   - `--sorts` (query): sorts determines the data list order, support multiple sort option.
   - `--status` (query): filter by alert's status
 - Output: list path `items`; columns `namespace`, `id`, `builtin`, `clusterName`, `description`, `groupId`; pagination `page`
+- Search terms: `查看告警`
 - Example:
 
 ```

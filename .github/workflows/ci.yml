@@ -62,6 +62,11 @@ jobs:
       - name: Run tests
         run: go test ./...
 
+      - name: Verify command search rankings
+        run: |
+          make build
+          go tool lathe verify search --cli ./bin/dce --cases tests/search.yaml
+
   npm-test:
     runs-on: ubuntu-latest
     steps:

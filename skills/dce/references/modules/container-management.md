@@ -1050,6 +1050,7 @@
   - `--fuzzy-name` (query): FuzzyName is used to fuzzy search by multiple parameters including name.
   - `--gpu-type` (query): gpu_type is filter with pods resources, when value is * search all
 - Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `metadata.creationTimestamp`, `revision`; pagination `page`
+- Search terms: `查看部署`
 - Example:
 
 ```
@@ -1928,6 +1929,7 @@ dce container-management apps list-deployments \
   - `--exclude-metrics` (query): exclude_metrics
   - `--show-shim-cluster` (query): ShowShimCluster is used to control whether returned clusters contain shim cluster, default false.
 - Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `status.phase`, `spec.provider`, `spec.region`, `metadata.creationTimestamp`; pagination `page`
+- Search terms: `查看集群`
 - Example:
 
 ```
@@ -3089,6 +3091,7 @@ dce container-management cluster list-clusters -o json | jq '.items[].name'
   - `--gpu-type` (query): gpu_type is filter with pods resources, when value is * search all
   - `--pod-ip` (query): pod_ip is used for filter.
 - Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `status.phase`, `metadata.creationTimestamp`; pagination `page`
+- Search terms: `查询 Pod`
 
 ### `dce container-management core list-pods-by-node`
 

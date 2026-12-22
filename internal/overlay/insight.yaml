@@ -14,6 +14,7 @@ commands:
   #     EQUAL | NOT_EQUAL | REGEXP | MATCH_TYPE_UNSPECIFIED（不是 "=" / "=~"）
   #   - rules[].source 必填，枚举：METRIC_TPL | PROMQL | LOG_TPL | EVENT_TPL
   list-alerts:
+    search_terms: ["查看告警"]
     short: "List alerts (active or historical)"
     aliases: [ls-alerts]
     example: |

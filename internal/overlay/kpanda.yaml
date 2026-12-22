@@ -5,6 +5,7 @@ commands:
 
   # ── 集群 (Cluster) ────────────────────────────────────────────────────
   list-clusters:
+    search_terms: ["查看集群"]
     short: "List all managed clusters"
     aliases: [ls, ls-clusters]
     example: |
@@ -65,6 +66,7 @@ commands:
 
   # ── 工作负载 (Apps) ───────────────────────────────────────────────────
   list-deployments:
+    search_terms: ["查看部署"]
     short: "List Deployments in a namespace"
     aliases: [ls-deploy]
     example: |
@@ -365,6 +367,7 @@ commands:
       pageSize: { default: "20" }
 
   list-pods:
+    search_terms: ["查询 Pod"]
     params:
       page: { default: "1" }
       pageSize: { default: "20" }

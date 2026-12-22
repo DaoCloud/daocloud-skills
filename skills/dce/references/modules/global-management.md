@@ -2367,6 +2367,7 @@ dce global-management workspace create-workspace \
   - `--page` (query, default `1`, int32): page
   - `--page-size` (query, default `20`, int32): pageSize
 - Output: list path `items`; columns `name`, `id`, `alias`; pagination `page`
+- Search terms: `工作空间列表`
 - Example:
 
 ```
