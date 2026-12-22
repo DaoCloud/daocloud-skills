@@ -9,29 +9,30 @@ A generated CLI and AI skill package for DaoCloud Enterprise (DCE). It wraps the
 
 Currently supported products:
 
-| Module                 | Description |
-|------------------------|---|
-| `global-management`    | Global Management — users, groups, workspaces, roles, audit |
-| `container-management` | Container Management — clusters, namespaces, workloads, storage |
-| `insight`              | Insight — observability, metrics, alerting, and related operations |
-| `operations-management` | Operations Management — cost allocation, operational reports, and alarm reports |
-| `ai-lab`               | AI Lab — notebooks, jobs, datasets, models, inference, queues, and GPU resources |
-| `llm-studio`           | LLM Studio — model catalog, inference serving, API keys, token usage, and workspace AI dashboards |
-| `workbench`            | Application Workbench — applications, pipelines, GitOps, and deployment |
-| `billing-center`       | Billing Center — products, pricing, orders, bills, and transactions |
-| `business-cockpit`     | Business Cockpit — business operations KPIs, revenue metrics, and cost analytics |
-| `elasticsearch`        | Elasticsearch — search cluster lifecycle and instance management |
-| `kafka`                | Kafka — event-streaming cluster lifecycle and instance management |
-| `minio`                | MinIO — object-storage cluster lifecycle and instance management |
-| `mongodb`              | MongoDB — document-database cluster lifecycle and instance management |
-| `mysql`                | MySQL — relational-database cluster lifecycle and instance management |
-| `postgresql`           | PostgreSQL — relational-database cluster lifecycle and instance management |
-| `rabbitmq`             | RabbitMQ — message-broker cluster lifecycle and instance management |
-| `redis`                | Redis — in-memory data-store cluster lifecycle and instance management |
-| `rocketmq`             | RocketMQ — messaging cluster lifecycle and instance management |
-| `seaweedfs`            | SeaweedFS — distributed-storage cluster lifecycle and instance management |
-| `virtual-machines`     | Virtual Machines — VM lifecycle, disks, snapshots, templates, and migration |
-| `microservice-engine`  | Microservice Engine — gateways, registries, Nacos, Sentinel, and mesh operations |
+| Source key | CLI module | Description |
+|---|---|---|
+| `ghippo` | `global-management` | Global Management — users, groups, workspaces, roles, audit |
+| `kpanda` | `container-management` | Container Management — clusters, namespaces, workloads, storage |
+| `insight` | `insight` | Insight — observability, metrics, alerting, and related operations |
+| `gmagpie` | `operations-management` | Operations Management — cost allocation, operational reports, and alarm reports |
+| `baize` | `ai-lab` | AI Lab — notebooks, jobs, datasets, models, inference, queues, and GPU resources |
+| `hydra` | `llm-studio` | LLM Studio — model catalog, inference serving, API keys, token usage, and workspace AI dashboards |
+| `amamba` | `workbench` | Application Workbench — applications, pipelines, GitOps, and deployment |
+| `leopard` | `billing-center` | Billing Center — products, pricing, orders, bills, and transactions |
+| `crane` | `business-cockpit` | Business Cockpit — business operations KPIs, revenue metrics, and cost analytics |
+| `elasticsearch` | `elasticsearch` | Elasticsearch — search cluster lifecycle and instance management |
+| `kafka` | `kafka` | Kafka — event-streaming cluster lifecycle and instance management |
+| `kant` | `kant-management` | Kant — cloud-edge units, nodes, devices, applications, and workloads |
+| `minio` | `minio` | MinIO — object-storage cluster lifecycle and instance management |
+| `mongodb` | `mongodb` | MongoDB — document-database cluster lifecycle and instance management |
+| `mysql` | `mysql` | MySQL — relational-database cluster lifecycle and instance management |
+| `postgresql` | `postgresql` | PostgreSQL — relational-database cluster lifecycle and instance management |
+| `rabbitmq` | `rabbitmq` | RabbitMQ — message-broker cluster lifecycle and instance management |
+| `redis` | `redis` | Redis — in-memory data-store cluster lifecycle and instance management |
+| `rocketmq` | `rocketmq` | RocketMQ — messaging cluster lifecycle and instance management |
+| `seaweedfs` | `seaweedfs` | SeaweedFS — distributed-storage cluster lifecycle and instance management |
+| `virtnest` | `virtual-machines` | Virtual Machines — VM lifecycle, disks, snapshots, templates, and migration |
+| `skoala` | `microservice-engine` | Microservice Engine — gateways, registries, Nacos, Sentinel, and mesh operations |
 
 ## Prerequisites
 
@@ -115,16 +116,30 @@ This installs from the repository's default branch. To inspect the available ski
 npx skills add daocloud/daocloud-skills --list
 ```
 
-To uninstall a skill, use `remove` with its name and the same agent target:
-
-```bash
-npx skills remove -g dce --agent codex
-```
-
 After installation, open a new agent session and ask it to use the `dce` skill for DCE operations, for example:
 
 ```text
 Use the dce skill to list DCE clusters.
+```
+
+### Update the Skill
+
+Update the installed skill globally or for the current project. To update all skills from this repository, use the source-filtered command:
+
+```bash
+npx skills update dce -g -y # global dce skill
+npx skills update dce -p -y # project dce skill
+npx skills update --source daocloud/daocloud-skills -g -y # all global skills from this repo
+```
+
+Restart the agent session to load the updated skill.
+
+### Uninstall a Skill
+
+Use `remove` with the skill name and agent target:
+
+```bash
+npx skills remove -g dce --agent codex
 ```
 
 ## Install the CLI
@@ -145,8 +160,10 @@ The npm package downloads the matching prebuilt binary from GitHub Releases on i
 
 Alternatively, download a prebuilt archive from GitHub Releases directly:
 
+Choose the tag from [GitHub Releases](https://github.com/DaoCloud/daocloud-skills/releases) (the current example is `v0.2.0-rc.16`).
+
 ```bash
-VERSION=v0.2.0-rc.4
+VERSION=v0.2.0-rc.16
 OS=darwin
 ARCH=amd64
 PKG="dce-${VERSION}-${OS}-${ARCH}"
@@ -161,7 +178,7 @@ Use `OS=darwin` for macOS and `OS=linux` for Linux. Use `ARCH=arm64` for Apple S
 On Windows, use PowerShell to download and extract the ZIP archive:
 
 ```powershell
-$VERSION = "v0.2.0-rc.4"
+$VERSION = "v0.2.0-rc.16"
 $PKG = "dce-${VERSION}-windows-amd64"
 Invoke-WebRequest "https://github.com/DaoCloud/daocloud-skills/releases/download/${VERSION}/${PKG}.zip" -OutFile dce.zip
 Expand-Archive dce.zip -DestinationPath . -Force
@@ -194,11 +211,24 @@ For local development, use `make dev` to build the CLI, copy it to `/usr/local/b
 make dev
 ```
 
+### Update the CLI
+
+For an npm installation, update to the latest published version:
+
+```bash
+npm install -g @daocloud-cli/dce@latest
+```
+
+For a release-archive installation, download the latest archive and replace the binary using the steps above.
+
 ## Usage
 
 ```bash
 # Log in to a DCE instance
 dce auth login --hostname https://<dce-host>
+
+# For a self-signed or untrusted certificate
+dce --insecure auth login --hostname https://<dce-host>
 
 # Browse available commands
 dce commands --json
@@ -212,6 +242,8 @@ dce commands show container-management cluster list-clusters --json
 # Execute a command
 dce container-management cluster list-clusters -o json
 ```
+
+`--insecure` skips TLS certificate verification and saves that setting for the host. Use it only when needed; it is incompatible with Cloudflare Access and OAuth PKCE.
 
 ## Container Image
 
@@ -257,8 +289,8 @@ After the init container completes, the shared volume contains:
 
 | Target | Description |
 |---|---|
-| `make bootstrap` | Sync specs + regenerate all code |
-| `make specsync` | Pull latest OpenAPI specs from upstream |
+| `make bootstrap` | Sync every configured OpenAPI source + regenerate all CLI code and skill references |
+| `make specsync` | Fetch OpenAPI files at the pins in `specs/sources.yaml` |
 | `make codegen` | Regenerate Go code and skill references from specs |
 | `make sync-one SOURCE=<name>` | Sync and regenerate a single source (e.g. `ghippo`) |
 | `make build` | Build `bin/dce` |
@@ -267,6 +299,17 @@ After the init container completes, the shared volume contains:
 | `make dev` | Build, install, and symlink skill for local debugging |
 | `make dev-clean` | Remove installed binary and skill symlink |
 | `make clean` | Remove `.cache` and `bin` |
+
+### Regenerate All Configured Modules
+
+`make bootstrap` runs `make specsync` and `make codegen` for all sources pinned in [`specs/sources.yaml`](specs/sources.yaml). To use newer API documents, update the pins and file paths there first. Bootstrap does not build or install the CLI; run:
+
+```bash
+make bootstrap
+make build
+```
+
+Use `make dev` to build and install the CLI and link the local skill for development.
 
 ## Project Structure
 
