@@ -42,7 +42,7 @@ Currently supported products:
 
 ## Quick Start
 
-Quick Start is for contributors building from source. If you only want to use the CLI, skip to [Install the CLI](#install-the-cli).
+Quick Start is for contributors building from source. If you only want to use the CLI, skip to [Install/Update the CLI](#installupdate-the-cli).
 
 ```bash
 # Sync OpenAPI specs and regenerate code
@@ -132,6 +132,14 @@ npx skills update dce -p -y # project dce skill
 npx skills update --source daocloud/daocloud-skills -g -y # all global skills from this repo
 ```
 
+To install or switch the `dce` skill to a specific release, replace `<tag>` with the repository tag:
+
+```bash
+npx skills add daocloud/daocloud-skills@<tag> --skill dce -g -y
+```
+
+Omit `-g` for a project install. Without a tag, the skill tracks the repository's default branch. A pinned skill stays on its tag when you run `skills update`; use `skills add` with a newer tag to upgrade it.
+
 Restart the agent session to load the updated skill.
 
 ### Uninstall a Skill
@@ -142,12 +150,18 @@ Use `remove` with the skill name and agent target:
 npx skills remove -g dce --agent codex
 ```
 
-## Install the CLI
+## Install/Update the CLI
 
 The recommended way is via npm:
 
 ```bash
-npm install -g @daocloud-cli/dce
+npm install -g @daocloud-cli/dce@latest
+```
+
+To install or update to a specific release, use its npm version without the leading `v` from the GitHub tag:
+
+```bash
+npm install -g @daocloud-cli/dce@0.2.0-rc.16
 ```
 
 Or run on demand without a global install:
@@ -158,7 +172,7 @@ npx @daocloud-cli/dce --help
 
 The npm package downloads the matching prebuilt binary from GitHub Releases on install and verifies it against `checksums.txt`. Supported platforms: `darwin`/`linux`/`windows` on `amd64`/`arm64`, Node.js >= 16.
 
-Alternatively, download a prebuilt archive from GitHub Releases directly:
+Alternatively, install or update from a prebuilt GitHub Release archive:
 
 Choose the tag from [GitHub Releases](https://github.com/DaoCloud/daocloud-skills/releases) (the current example is `v0.2.0-rc.16`).
 
@@ -188,7 +202,7 @@ Expand-Archive dce.zip -DestinationPath . -Force
 The npm installation works in Windows PowerShell as well:
 
 ```powershell
-npm install -g @daocloud-cli/dce
+npm install -g @daocloud-cli/dce@latest
 dce --help
 ```
 
@@ -210,16 +224,6 @@ For local development, use `make dev` to build the CLI, copy it to `/usr/local/b
 ```bash
 make dev
 ```
-
-### Update the CLI
-
-For an npm installation, update to the latest published version:
-
-```bash
-npm install -g @daocloud-cli/dce@latest
-```
-
-For a release-archive installation, download the latest archive and replace the binary using the steps above.
 
 ## Usage
 
@@ -244,6 +248,18 @@ dce container-management cluster list-clusters -o json
 ```
 
 `--insecure` skips TLS certificate verification and saves that setting for the host. Use it only when needed; it is incompatible with Cloudflare Access and OAuth PKCE.
+
+### Store credentials in `hosts.yml`
+
+CLI versions without keyring support save credentials to `hosts.yml` automatically. Otherwise, force file storage when logging in:
+
+```bash
+LATHE_CREDENTIAL_STORAGE=file dce auth login --hostname https://<dce-host>
+```
+
+Enter the token when prompted. To move an existing keyring credential, log in again with the same setting. The default path is `~/.config/dce/hosts.yml`; set `DCE_CONFIG_DIR` to use another directory, or `XDG_CONFIG_HOME` to change the base path.
+
+The file contains the token in plaintext and has `0600` permissions; keep it private. On supported builds, `dce auth status -o json` shows the storage in `hosts[].credential_storage`.
 
 ## Container Image
 
@@ -287,31 +303,7 @@ After the init container completes, the shared volume contains:
 
 ## Development
 
-| Target | Description |
-|---|---|
-| `make bootstrap` | Sync every configured OpenAPI source + regenerate all CLI code and skill references |
-| `make specsync` | Fetch OpenAPI files at the pins in `specs/sources.yaml` |
-| `make codegen` | Regenerate Go code and skill references from specs |
-| `make sync-one SOURCE=<name>` | Sync and regenerate a single source (e.g. `ghippo`) |
-| `make build` | Build `bin/dce` |
-| `make image` | Build multi-arch image locally (`linux/amd64`, `linux/arm64`) |
-| `make image-push` | Build and push multi-arch image to registry |
-| `make dev` | Build, install, and symlink skill for local debugging |
-| `make dev-clean` | Remove installed binary and skill symlink |
-| `make clean` | Remove `.cache` and `bin` |
-
-### Regenerate All Configured Modules
-
-`make bootstrap` runs `make specsync` and `make codegen` for all sources pinned in [`specs/sources.yaml`](specs/sources.yaml). To use newer API documents, update the pins and file paths there first. Bootstrap does not build or install the CLI; run:
-
-```bash
-make bootstrap
-make build
-```
-
-Use `make dev` to build and install the CLI and link the local skill for development.
-
-## Project Structure
+### Project Structure
 
 ```
 .
@@ -326,11 +318,24 @@ Use `make dev` to build and install the CLI and link the local skill for develop
 └── doc.go                    # Embeds cli.yaml for use by main
 ```
 
-## Guides
+### Make Targets
 
-- [Adding a new product](docs/add-new-product.md) — step-by-step guide for onboarding a new DCE product (spec source, overlay, codegen, verification)
+| Target | Description |
+|---|---|
+| `make bootstrap` | Sync every configured OpenAPI source + regenerate all CLI code and skill references |
+| `make specsync` | Fetch OpenAPI files at the pins in `specs/sources.yaml` |
+| `make codegen` | Regenerate Go code and skill references from specs |
+| `make sync-one SOURCE=<name>` | Sync and regenerate a single source (e.g. `ghippo`) |
+| `make build` | Build `bin/dce` |
+| `make image` | Build multi-arch image locally (`linux/amd64`, `linux/arm64`) |
+| `make image-push` | Build and push multi-arch image to registry |
+| `make dev` | Build, install, and symlink skill for local debugging |
+| `make dev-clean` | Remove installed binary and skill symlink |
+| `make clean` | Remove `.cache` and `bin` |
 
-## How It Works
+### Code Generation Workflow
+
+The build pipeline takes these steps:
 
 1. **`specsync`** clones the pinned commit of `daocloud-api-docs` and extracts the OpenAPI JSON files into `.cache/specs-sync/`.
 2. **`codegen`** reads each spec, applies the overlay from `internal/overlay/<source>.yaml`, and emits:
@@ -341,10 +346,27 @@ Use `make dev` to build and install the CLI and link the local skill for develop
 
 Overlay files are the only place where human-maintained configuration lives — everything else is generated and should not be edited by hand.
 
-## Updating a Pinned Spec
+### Regenerate All Configured Modules
 
-Update the `pinned_tag` for the relevant source in `specs/sources.yaml`, then run:
+Run `make bootstrap` to sync every OpenAPI source pinned in [`specs/sources.yaml`](specs/sources.yaml) and regenerate CLI code and skill references. It does not build or install the CLI; run:
+
+```bash
+make bootstrap
+make build
+```
+
+Use `make dev` to build and install the CLI and link the local skill for development.
+
+### Add a New Product
+
+Follow the [Adding a new product guide](docs/add-new-product.md) to onboard a new DCE product.
+
+### Update One Pinned Spec
+
+Update the source's `pinned_tag` (and file paths, if needed) in `specs/sources.yaml`, then run:
 
 ```bash
 make sync-one SOURCE=<name>
 ```
+
+This syncs and regenerates only the selected source.
