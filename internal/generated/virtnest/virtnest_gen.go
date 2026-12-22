@@ -3,12 +3,11 @@
 package virtnest
 
 import (
-	"github.com/spf13/cobra"
-
 	"github.com/lathe-cli/lathe/pkg/runtime"
+	"github.com/spf13/cobra"
 )
 
-const generatedSchemaVersion = 17
+const generatedSchemaVersion = 27
 
 func Mount(root *cobra.Command) error {
 	if err := runtime.AssertSchema(generatedSchemaVersion); err != nil {
@@ -25,692 +24,2144 @@ func MountFlat(root *cobra.Command) error {
 }
 
 var Specs = []runtime.CommandSpec{
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "is-vm-monitor-ready",
 		Short:       "Cluster_IsVMMonitorReady",
 		OperationID: "Cluster_IsVMMonitorReady",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/vm-monitor/ready",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "list-cluster-namespaces",
 		Short:       "Cluster_ListClusterNamespaces",
 		OperationID: "Cluster_ListClusterNamespaces",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "items",
 		},
-		Output: runtime.OutputHints{ListPath: "items"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Cluster",
 		Use:         "list-clusters",
 		Short:       "Cluster_ListClusters",
 		OperationID: "Cluster_ListClusters",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters",
-		Params: []runtime.ParamSpec{
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "isInsightAgentReady", "isKubevirtInstalled", "status"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "isInsightAgentReady", "isKubevirtInstalled", "status"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "FeatureGate",
 		Use:         "list-feature-gates",
 		Short:       "FeatureGate_ListFeatureGates",
 		OperationID: "FeatureGate_ListFeatureGates",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/feature-gate",
-		Output:      runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"id", "description", "enabled"}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"id", "description", "enabled"},
+		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "check-secret",
 		Short:       "Image_CheckSecret",
 		OperationID: "Image_CheckSecret",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/secrets/{name}/check",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-projects",
 		Short:       "Image_ListProjects",
 		OperationID: "Image_ListProjects",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/projects",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "Cluster is the current cluster. (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Namespace is the current namespace. (query)", Required: false},
-			{Name: "registry", Flag: "registry", In: "query", GoType: "string", Help: "Registry is registry name. (query)", Required: false},
-			{Name: "public", Flag: "public", In: "query", GoType: "bool", Help: "Public is distinguish public projects and private projects. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page requested. (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size per page. (query, int32)", Required: false, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "Cluster is the current cluster. (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Namespace is the current namespace. (query)",
+		}, runtime.ParamSpec{
+			Name:   "registry",
+			Flag:   "registry",
+			In:     "query",
+			GoType: "string",
+			Help:   "Registry is registry name. (query)",
+		}, runtime.ParamSpec{
+			Name:   "public",
+			Flag:   "public",
+			In:     "query",
+			GoType: "bool",
+			Help:   "Public is distinguish public projects and private projects. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Page requested. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Size per page. (query, int32)",
+			Format: "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath: "items",
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-registries",
 		Short:       "Image_ListRegistries",
 		OperationID: "Image_ListRegistries",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/registries",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "Cluster is the current cluster. (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Namespace is the current namespace. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page requested. (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size per page. (query, int32)", Required: false, Format: "int32"},
-			{Name: "public", Flag: "public", In: "query", GoType: "bool", Help: "Public is distinguish public images and private images. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "Cluster is the current cluster. (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Namespace is the current namespace. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Page requested. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Size per page. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "public",
+			Flag:   "public",
+			In:     "query",
+			GoType: "bool",
+			Help:   "Public is distinguish public images and private images. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "alias", "host"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "alias", "host"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-repositories",
 		Short:       "Image_ListRepositories",
 		OperationID: "Image_ListRepositories",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/repositories",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "query", GoType: "string", Help: "Cluster is the current cluster. (query)", Required: false},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "Namespace is the current namespace. (query)", Required: false},
-			{Name: "registry", Flag: "registry", In: "query", GoType: "string", Help: "Registry is registry name. (query)", Required: false},
-			{Name: "project", Flag: "project", In: "query", GoType: "string", Help: "Project is the project to request, \"/\" is a possible value. (query)", Required: false},
-			{Name: "fuzzyName", Flag: "fuzzy-name", In: "query", GoType: "string", Help: "FuzzyName is used to fuzzy search by multiple parameters including name. (query)", Required: false},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "Page requested. (query, int32)", Required: false, Format: "int32"},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "Size per page. (query, int32)", Required: false, Format: "int32"},
-			{Name: "public", Flag: "public", In: "query", GoType: "bool", Help: "Public is distinguish public images and private images. (query)", Required: false},
-			{Name: "showArtifacts", Flag: "show-artifacts", In: "query", GoType: "bool", Help: "ShowArtifacts is to list artifacts of per image, default false. (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "cluster",
+			Flag:   "cluster",
+			In:     "query",
+			GoType: "string",
+			Help:   "Cluster is the current cluster. (query)",
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "Namespace is the current namespace. (query)",
+		}, runtime.ParamSpec{
+			Name:   "registry",
+			Flag:   "registry",
+			In:     "query",
+			GoType: "string",
+			Help:   "Registry is registry name. (query)",
+		}, runtime.ParamSpec{
+			Name:   "project",
+			Flag:   "project",
+			In:     "query",
+			GoType: "string",
+			Help:   "Project is the project to request, \"/\" is a possible value. (query)",
+		}, runtime.ParamSpec{
+			Name:   "fuzzyName",
+			Flag:   "fuzzy-name",
+			In:     "query",
+			GoType: "string",
+			Help:   "FuzzyName is used to fuzzy search by multiple parameters including name. (query)",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Page requested. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "Size per page. (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "public",
+			Flag:   "public",
+			In:     "query",
+			GoType: "bool",
+			Help:   "Public is distinguish public images and private images. (query)",
+		}, runtime.ParamSpec{
+			Name:   "showArtifacts",
+			Flag:   "show-artifacts",
+			In:     "query",
+			GoType: "bool",
+			Help:   "ShowArtifacts is to list artifacts of per image, default false. (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Image",
 		Use:         "list-secrets",
 		Short:       "Image_ListSecrets",
 		OperationID: "Image_ListSecrets",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/secrets",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "type", "uid", "cluster"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "type", "uid", "cluster"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "Role",
 		Use:         "get-user-roles",
 		Short:       "Role_GetUserRoles",
 		OperationID: "Role_GetUserRoles",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/roles",
-		Output:      runtime.OutputHints{ListPath: "platformRoles"},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "add-disk-volume-to-vm",
 		Short:       "VM_AddDiskVolumeToVM",
 		OperationID: "VM_AddDiskVolumeToVM",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/disk-volume",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"diskVolumes": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}, "hotplug": &runtime.SchemaSpec{Type: "boolean"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"diskVolumes": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+						Type:   "string",
+						Format: "int64",
+					}, "name": &runtime.SchemaSpec{
+						Type: "string",
+					}, "pvAccessMode": &runtime.SchemaSpec{
+						Type: "string",
+						Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+					}, "storageClass": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "hotplug": &runtime.SchemaSpec{
+					Type: "boolean",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "clone-vm",
 		Short:       "VM_CloneVM",
 		OperationID: "VM_CloneVM",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/clone",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{Type: "string"}, "cloneName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "cloneName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "cold-migration",
 		Short:       "VM_ColdMigration",
 		OperationID: "VM_ColdMigration",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/cold-migration",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"disks": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}, "systemVolume": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}}, "powerOn": &runtime.SchemaSpec{Type: "boolean"}, "targetNode": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"disks": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "pvAccessMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+							}, "storageClass": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "systemVolume": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "pvAccessMode": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+						}, "storageClass": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "powerOn": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "targetNode": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "create-custom-resource",
 		Short:       "VM_CreateCustomResource",
 		OperationID: "VM_CreateCustomResource",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/custom-resource",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "create-vm",
 		Short:       "VM_CreateVM",
 		OperationID: "VM_CreateVM",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vm",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{Type: "string"}, "annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "cpu": &runtime.SchemaSpec{Type: "integer", Format: "int64"}, "createPowerOn": &runtime.SchemaSpec{Type: "boolean"}, "disks": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}, "systemVolume": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}}, "gpus": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"count": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "deviceName": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"Nvidia_GPU", "Nvidia_vGPU", "Metax_GPU", "Unknown_GPU", "Unknown_vGPU"}}}}}, "imagePullMethod": &runtime.SchemaSpec{Type: "string"}, "imageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"docker", "http", "s3"}}, "imageUrl": &runtime.SchemaSpec{Type: "string"}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "memory": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "nameservers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "network": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"interface": &runtime.SchemaSpec{Type: "string"}, "ipPoolNames": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "ipPoolNamesV6": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "multusConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cniType": &runtime.SchemaSpec{Type: "string"}, "defaultIp4Pools": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "defaultIp6Pools": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "hasDefaultIppool": &runtime.SchemaSpec{Type: "boolean"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}}}}}}, "networkMode": &runtime.SchemaSpec{Type: "string"}}}, "osFamily": &runtime.SchemaSpec{Type: "string"}, "osVersion": &runtime.SchemaSpec{Type: "string"}, "secret": &runtime.SchemaSpec{Type: "string"}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "sshKey": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "annotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "cpu": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int64",
+				}, "createPowerOn": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "disks": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "pvAccessMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+							}, "storageClass": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "systemVolume": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "pvAccessMode": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+						}, "storageClass": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "gpus": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"count": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "deviceName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"Nvidia_GPU", "Nvidia_vGPU", "Metax_GPU", "Unknown_GPU", "Unknown_vGPU"},
+						}},
+					},
+				}, "imagePullMethod": &runtime.SchemaSpec{
+					Type: "string",
+				}, "imageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"docker", "http", "s3"},
+				}, "imageUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "labels": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "memory": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "nameservers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "network": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"interface": &runtime.SchemaSpec{
+								Type: "string",
+							}, "ipPoolNames": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "ipPoolNamesV6": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "multusConfig": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"cniType": &runtime.SchemaSpec{
+									Type: "string",
+								}, "defaultIp4Pools": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "defaultIp6Pools": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "hasDefaultIppool": &runtime.SchemaSpec{
+									Type: "boolean",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "namespace": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							}},
+						},
+					}, "networkMode": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "osFamily": &runtime.SchemaSpec{
+					Type: "string",
+				}, "osVersion": &runtime.SchemaSpec{
+					Type: "string",
+				}, "secret": &runtime.SchemaSpec{
+					Type: "string",
+				}, "ssh": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+						Type: "string",
+					}, "sshKey": &runtime.SchemaSpec{
+						Type: "string",
+					}, "username": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "create-vm-snapshot",
 		Short:       "VM_CreateVMSnapshot",
 		OperationID: "VM_CreateVMSnapshot",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/snapshot",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"snapshotDescription": &runtime.SchemaSpec{Type: "string"}, "snapshotName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"snapshotDescription": &runtime.SchemaSpec{
+					Type: "string",
+				}, "snapshotName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "create-vm-with-vm-template",
 		Short:       "VM_CreateVMWithVMTemplate",
 		OperationID: "VM_CreateVMWithVMTemplate",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vm-with-vmtemplate/{vmtemplateName}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "vmtemplateName", Flag: "vmtemplate-name", In: "path", GoType: "string", Help: "vmtemplateName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "vmtemplateName",
+			Flag:     "vmtemplate-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "vmtemplateName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{Type: "string"}, "cpu": &runtime.SchemaSpec{Type: "integer", Format: "int64"}, "createPowerOn": &runtime.SchemaSpec{Type: "boolean"}, "disks": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}, "systemVolume": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}}, "gpus": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"count": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "deviceName": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"Nvidia_GPU", "Nvidia_vGPU", "Metax_GPU", "Unknown_GPU", "Unknown_vGPU"}}}}}, "imageSource": &runtime.SchemaSpec{Type: "string", Enum: []string{"docker", "http", "s3"}}, "imageUrl": &runtime.SchemaSpec{Type: "string"}, "memory": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "nameservers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "network": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"interface": &runtime.SchemaSpec{Type: "string"}, "ipPoolNames": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "ipPoolNamesV6": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "multusConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cniType": &runtime.SchemaSpec{Type: "string"}, "defaultIp4Pools": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "defaultIp6Pools": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "hasDefaultIppool": &runtime.SchemaSpec{Type: "boolean"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}}}}}}, "networkMode": &runtime.SchemaSpec{Type: "string"}}}, "osFamily": &runtime.SchemaSpec{Type: "string"}, "osVersion": &runtime.SchemaSpec{Type: "string"}, "secret": &runtime.SchemaSpec{Type: "string"}, "ssh": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{Type: "string"}, "sshKey": &runtime.SchemaSpec{Type: "string"}, "username": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "cpu": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int64",
+				}, "createPowerOn": &runtime.SchemaSpec{
+					Type: "boolean",
+				}, "disks": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "pvAccessMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+							}, "storageClass": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "systemVolume": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "pvAccessMode": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+						}, "storageClass": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "gpus": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"count": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "deviceName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"Nvidia_GPU", "Nvidia_vGPU", "Metax_GPU", "Unknown_GPU", "Unknown_vGPU"},
+						}},
+					},
+				}, "imageSource": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"docker", "http", "s3"},
+				}, "imageUrl": &runtime.SchemaSpec{
+					Type: "string",
+				}, "memory": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "name": &runtime.SchemaSpec{
+					Type: "string",
+				}, "nameservers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "network": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"interface": &runtime.SchemaSpec{
+								Type: "string",
+							}, "ipPoolNames": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "ipPoolNamesV6": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "multusConfig": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"cniType": &runtime.SchemaSpec{
+									Type: "string",
+								}, "defaultIp4Pools": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "defaultIp6Pools": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "hasDefaultIppool": &runtime.SchemaSpec{
+									Type: "boolean",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "namespace": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							}},
+						},
+					}, "networkMode": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}, "osFamily": &runtime.SchemaSpec{
+					Type: "string",
+				}, "osVersion": &runtime.SchemaSpec{
+					Type: "string",
+				}, "secret": &runtime.SchemaSpec{
+					Type: "string",
+				}, "ssh": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"password": &runtime.SchemaSpec{
+						Type: "string",
+					}, "sshKey": &runtime.SchemaSpec{
+						Type: "string",
+					}, "username": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "delete-vm",
 		Short:       "VM_DeleteVM",
 		OperationID: "VM_DeleteVM",
 		Method:      "DELETE",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "delete-vm-restore",
 		Short:       "VM_DeleteVMRestore",
 		OperationID: "VM_DeleteVMRestore",
 		Method:      "DELETE",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/restores/{restoreName}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "restoreName", Flag: "restore-name", In: "path", GoType: "string", Help: "restoreName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "restoreName",
+			Flag:     "restore-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "restoreName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "delete-vm-snapshot",
 		Short:       "VM_DeleteVMSnapshot",
 		OperationID: "VM_DeleteVMSnapshot",
 		Method:      "DELETE",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/snapshots/{snapshotName}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "snapshotName", Flag: "snapshot-name", In: "path", GoType: "string", Help: "snapshotName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "snapshotName",
+			Flag:     "snapshot-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "snapshotName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "expand-vm-disk-capacity",
 		Short:       "VM_ExpandVMDiskCapacity",
 		OperationID: "VM_ExpandVMDiskCapacity",
 		Method:      "PUT",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/disk-volume/{diskName}/expand-capacity",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "diskName", Flag: "disk-name", In: "path", GoType: "string", Help: "diskName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "diskName",
+			Flag:     "disk-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "diskName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "get-custom-resource",
 		Short:       "VM_GetCustomResource",
 		OperationID: "VM_GetCustomResource",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/custom-resource",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "get-vm",
 		Short:       "VM_GetVM",
 		OperationID: "VM_GetVM",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "allowedOperation"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "get-vm-disk-count",
 		Short:       "VM_GetVMDiskCount",
 		OperationID: "VM_GetVMDiskCount",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vm-disk-count",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "get-vm-network-count",
 		Short:       "VM_GetVMNetworkCount",
 		OperationID: "VM_GetVMNetworkCount",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vm-network-count",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "get-vm-status-count",
 		Short:       "VM_GetVMStatusCount",
 		OperationID: "VM_GetVMStatusCount",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vm-status-count",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-cluster-event-kinds",
 		Short:       "VM_ListClusterEventKinds",
 		OperationID: "VM_ListClusterEventKinds",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/events/kinds",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "resources",
+			DefaultColumns: []string{"kind", "group", "version"},
 		},
-		Output: runtime.OutputHints{ListPath: "resources", DefaultColumns: []string{"kind", "group", "version"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-cluster-nodes",
 		Short:       "VM_ListClusterNodes",
 		OperationID: "VM_ListClusterNodes",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/nodes",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "phase"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "phase"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-cluster-snapshots",
 		Short:       "VM_ListClusterSnapshots",
 		OperationID: "VM_ListClusterSnapshots",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/snapshots",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query, one of: created_at|field_name)", Required: false, Default: "created_at", Enum: []string{"created_at", "field_name"}},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: desc|asc)", Required: false, Default: "desc", Enum: []string{"desc", "asc"}},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}, runtime.ParamSpec{
+			Name:    "sortBy",
+			Flag:    "sort-by",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortBy (query, one of: created_at|field_name)",
+			Default: "created_at",
+			Enum:    []string{"created_at", "field_name"},
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: desc|asc)",
+			Default: "desc",
+			Enum:    []string{"desc", "asc"},
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "createdAt", "description", "restoreTime", "status"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "createdAt", "description", "restoreTime", "status"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-cluster-storage-classes",
 		Short:       "VM_ListClusterStorageClasses",
 		OperationID: "VM_ListClusterStorageClasses",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/storageclasses",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-cluster-v-ms",
 		Short:       "VM_ListClusterVMs",
 		OperationID: "VM_ListClusterVMs",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/vms",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "sortBy (query, one of: created_at|field_name)", Required: false, Default: "created_at", Enum: []string{"created_at", "field_name"}},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: desc|asc)", Required: false, Default: "desc", Enum: []string{"desc", "asc"}},
-			{Name: "namespace", Flag: "namespace", In: "query", GoType: "string", Help: "namespace (query)", Required: false},
-			{Name: "ip", Flag: "ip", In: "query", GoType: "string", Help: "支持ipv4地址，可以为空 (query)", Required: false},
-			{Name: "osFamily", Flag: "os-family", In: "query", GoType: "string", Help: "osFamily (query)", Required: false},
-			{Name: "status", Flag: "status", In: "query", GoType: "string", Help: "status (query, one of: all|running|processing|error|poweroff|migrating)", Required: false, Default: "all", Enum: []string{"all", "running", "processing", "error", "poweroff", "migrating"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}, runtime.ParamSpec{
+			Name:    "sortBy",
+			Flag:    "sort-by",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortBy (query, one of: created_at|field_name)",
+			Default: "created_at",
+			Enum:    []string{"created_at", "field_name"},
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: desc|asc)",
+			Default: "desc",
+			Enum:    []string{"desc", "asc"},
+		}, runtime.ParamSpec{
+			Name:   "namespace",
+			Flag:   "namespace",
+			In:     "query",
+			GoType: "string",
+			Help:   "namespace (query)",
+		}, runtime.ParamSpec{
+			Name:   "ip",
+			Flag:   "ip",
+			In:     "query",
+			GoType: "string",
+			Help:   "支持ipv4地址，可以为空 (query)",
+		}, runtime.ParamSpec{
+			Name:   "osFamily",
+			Flag:   "os-family",
+			In:     "query",
+			GoType: "string",
+			Help:   "osFamily (query)",
+		}, runtime.ParamSpec{
+			Name:    "status",
+			Flag:    "status",
+			In:      "query",
+			GoType:  "string",
+			Help:    "status (query, one of: all|running|processing|error|poweroff|migrating)",
+			Default: "all",
+			Enum:    []string{"all", "running", "processing", "error", "poweroff", "migrating"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "cpu", "createdAt", "memory", "migNodeSelector"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "cpu", "createdAt", "memory", "migNodeSelector"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-network-interfaces",
 		Short:       "VM_ListNetworkInterfaces",
 		OperationID: "VM_ListNetworkInterfaces",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/network-interfaces",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "interfaces", DefaultColumns: []string{"networkInterface"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-system-images",
 		Short:       "VM_ListSystemImages",
 		OperationID: "VM_ListSystemImages",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/system-images",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"osFamily"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"osFamily"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-vm-events",
 		Short:       "VM_ListVMEvents",
 		OperationID: "VM_ListVMEvents",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/events",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "name", Flag: "name", In: "query", GoType: "string", Help: "name (query)", Required: false},
-			{Name: "level", Flag: "level", In: "query", GoType: "string", Help: "- UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return. (query, one of: UNSPECIFIED|Normal|Warning)", Required: false, Default: "UNSPECIFIED", Enum: []string{"UNSPECIFIED", "Normal", "Warning"}},
-			{Name: "resource.group", Flag: "resource.group", In: "query", GoType: "string", Help: "resource.group (query)", Required: false},
-			{Name: "resource.version", Flag: "resource.version", In: "query", GoType: "string", Help: "resource.version (query)", Required: false},
-			{Name: "resource.kind", Flag: "resource.kind", In: "query", GoType: "string", Help: "resource.kind (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "name",
+			Flag:   "name",
+			In:     "query",
+			GoType: "string",
+			Help:   "name (query)",
+		}, runtime.ParamSpec{
+			Name:    "level",
+			Flag:    "level",
+			In:      "query",
+			GoType:  "string",
+			Help:    "- UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return. (query, one of: UNSPECIFIED|Normal|Warning)",
+			Default: "UNSPECIFIED",
+			Enum:    []string{"UNSPECIFIED", "Normal", "Warning"},
+		}, runtime.ParamSpec{
+			Name:   "resource.group",
+			Flag:   "resource.group",
+			In:     "query",
+			GoType: "string",
+			Help:   "resource.group (query)",
+		}, runtime.ParamSpec{
+			Name:   "resource.version",
+			Flag:   "resource.version",
+			In:     "query",
+			GoType: "string",
+			Help:   "resource.version (query)",
+		}, runtime.ParamSpec{
+			Name:   "resource.kind",
+			Flag:   "resource.kind",
+			In:     "query",
+			GoType: "string",
+			Help:   "resource.kind (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "component", "detail", "level", "time"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "component", "detail", "level", "time"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-vm-networks",
 		Short:       "VM_ListVMNetworks",
 		OperationID: "VM_ListVMNetworks",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/networks",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "ip"},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "ip"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-vm-restores",
 		Short:       "VM_ListVMRestores",
 		OperationID: "VM_ListVMRestores",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/snapshots/{snapshotName}/restores",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "snapshotName", Flag: "snapshot-name", In: "path", GoType: "string", Help: "snapshotName (path, required)", Required: true},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "snapshotName",
+			Flag:     "snapshot-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "snapshotName (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "complete", "createdAt", "description", "lastRestore", "restoreTime"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "complete", "createdAt", "description", "lastRestore", "restoreTime"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-vm-snapshots",
 		Short:       "VM_ListVMSnapshots",
 		OperationID: "VM_ListVMSnapshots",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/snapshots",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "namespace", "createdAt", "description", "restoreTime", "status"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "namespace", "createdAt", "description", "restoreTime", "status"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "list-vm-storages",
 		Short:       "VM_ListVMStorages",
 		OperationID: "VM_ListVMStorages",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/storages",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "allowExpand", "capacity", "hotpluggable", "pvAccessMode"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "allowExpand", "capacity", "hotpluggable", "pvAccessMode"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "live-migrate-status",
 		Short:       "VM_LiveMigrateStatus",
 		OperationID: "VM_LiveMigrateStatus",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/live-migration/{migrationName}/status",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "migrationName", Flag: "migration-name", In: "path", GoType: "string", Help: "migrationName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "migrationName",
+			Flag:     "migration-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "migrationName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "live-migrate-vm",
 		Short:       "VM_LiveMigrateVM",
 		OperationID: "VM_LiveMigrateVM",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/live-migration",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"targetNode": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"targetNode": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "remove-vm-disk-volume",
 		Short:       "VM_RemoveVMDiskVolume",
 		OperationID: "VM_RemoveVMDiskVolume",
 		Method:      "DELETE",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/disk-volume/{diskName}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "diskName", Flag: "disk-name", In: "path", GoType: "string", Help: "diskName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "diskName",
+			Flag:     "disk-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "diskName (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "restore-vm-snapshot",
 		Short:       "VM_RestoreVMSnapshot",
 		OperationID: "VM_RestoreVMSnapshot",
 		Method:      "POST",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/restore",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"restoreDescription": &runtime.SchemaSpec{Type: "string"}, "restoreName": &runtime.SchemaSpec{Type: "string"}, "snapshotName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"restoreDescription": &runtime.SchemaSpec{
+					Type: "string",
+				}, "restoreName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "snapshotName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "update-custom-resource",
 		Short:       "VM_UpdateCustomResource",
 		OperationID: "VM_UpdateCustomResource",
 		Method:      "PUT",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/custom-resource",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "update-vm",
 		Short:       "VM_UpdateVM",
 		OperationID: "VM_UpdateVM",
 		Method:      "PUT",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{Type: "string"}, "annotations": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "cpu": &runtime.SchemaSpec{Type: "integer", Format: "int64"}, "disks": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}, "systemVolume": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "name": &runtime.SchemaSpec{Type: "string"}, "pvAccessMode": &runtime.SchemaSpec{Type: "string", Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"}}, "storageClass": &runtime.SchemaSpec{Type: "string"}}}}}, "gpus": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"count": &runtime.SchemaSpec{Type: "integer", Format: "int32"}, "deviceName": &runtime.SchemaSpec{Type: "string"}, "type": &runtime.SchemaSpec{Type: "string", Enum: []string{"Nvidia_GPU", "Nvidia_vGPU", "Metax_GPU", "Unknown_GPU", "Unknown_vGPU"}}}}}, "labels": &runtime.SchemaSpec{Type: "object", AdditionalProperties: &runtime.AdditionalPropertiesSpec{Schema: &runtime.SchemaSpec{Type: "string"}}}, "memory": &runtime.SchemaSpec{Type: "string", Format: "int64"}, "nameservers": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "network": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"interface": &runtime.SchemaSpec{Type: "string"}, "ipPoolNames": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "ipPoolNamesV6": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "multusConfig": &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cniType": &runtime.SchemaSpec{Type: "string"}, "defaultIp4Pools": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "defaultIp6Pools": &runtime.SchemaSpec{Type: "array", Items: &runtime.SchemaSpec{Type: "string"}}, "hasDefaultIppool": &runtime.SchemaSpec{Type: "boolean"}, "name": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}}}}}}, "networkMode": &runtime.SchemaSpec{Type: "string"}}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"aliasName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "annotations": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "cpu": &runtime.SchemaSpec{
+					Type:   "integer",
+					Format: "int64",
+				}, "disks": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"dataVolumes": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+								Type:   "string",
+								Format: "int64",
+							}, "name": &runtime.SchemaSpec{
+								Type: "string",
+							}, "pvAccessMode": &runtime.SchemaSpec{
+								Type: "string",
+								Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+							}, "storageClass": &runtime.SchemaSpec{
+								Type: "string",
+							}},
+						},
+					}, "systemVolume": &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"capacity": &runtime.SchemaSpec{
+							Type:   "string",
+							Format: "int64",
+						}, "name": &runtime.SchemaSpec{
+							Type: "string",
+						}, "pvAccessMode": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"ReadWriteOnce", "ReadOnlyMany", "ReadWriteMany", "ReadWriteOncePod"},
+						}, "storageClass": &runtime.SchemaSpec{
+							Type: "string",
+						}},
+					}},
+				}, "gpus": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "object",
+						Properties: map[string]*runtime.SchemaSpec{"count": &runtime.SchemaSpec{
+							Type:   "integer",
+							Format: "int32",
+						}, "deviceName": &runtime.SchemaSpec{
+							Type: "string",
+						}, "type": &runtime.SchemaSpec{
+							Type: "string",
+							Enum: []string{"Nvidia_GPU", "Nvidia_vGPU", "Metax_GPU", "Unknown_GPU", "Unknown_vGPU"},
+						}},
+					},
+				}, "labels": &runtime.SchemaSpec{
+					Type: "object",
+					AdditionalProperties: &runtime.AdditionalPropertiesSpec{
+						Schema: &runtime.SchemaSpec{
+							Type: "string",
+						},
+					},
+				}, "memory": &runtime.SchemaSpec{
+					Type:   "string",
+					Format: "int64",
+				}, "nameservers": &runtime.SchemaSpec{
+					Type: "array",
+					Items: &runtime.SchemaSpec{
+						Type: "string",
+					},
+				}, "network": &runtime.SchemaSpec{
+					Type: "object",
+					Properties: map[string]*runtime.SchemaSpec{"items": &runtime.SchemaSpec{
+						Type: "array",
+						Items: &runtime.SchemaSpec{
+							Type: "object",
+							Properties: map[string]*runtime.SchemaSpec{"interface": &runtime.SchemaSpec{
+								Type: "string",
+							}, "ipPoolNames": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "ipPoolNamesV6": &runtime.SchemaSpec{
+								Type: "array",
+								Items: &runtime.SchemaSpec{
+									Type: "string",
+								},
+							}, "multusConfig": &runtime.SchemaSpec{
+								Type: "object",
+								Properties: map[string]*runtime.SchemaSpec{"cniType": &runtime.SchemaSpec{
+									Type: "string",
+								}, "defaultIp4Pools": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "defaultIp6Pools": &runtime.SchemaSpec{
+									Type: "array",
+									Items: &runtime.SchemaSpec{
+										Type: "string",
+									},
+								}, "hasDefaultIppool": &runtime.SchemaSpec{
+									Type: "boolean",
+								}, "name": &runtime.SchemaSpec{
+									Type: "string",
+								}, "namespace": &runtime.SchemaSpec{
+									Type: "string",
+								}},
+							}},
+						},
+					}, "networkMode": &runtime.SchemaSpec{
+						Type: "string",
+					}},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "update-vm-running-status",
 		Short:       "VM_UpdateVMRunningStatus",
 		OperationID: "VM_UpdateVMRunningStatus",
 		Method:      "PUT",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/running-status",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"vmOperation": &runtime.SchemaSpec{Type: "string", Enum: []string{"start", "stop", "restart"}}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"vmOperation": &runtime.SchemaSpec{
+					Type: "string",
+					Enum: []string{"start", "stop", "restart"},
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VM",
 		Use:         "update-vm-snapshot",
 		Short:       "VM_UpdateVMSnapshot",
 		OperationID: "VM_UpdateVMSnapshot",
 		Method:      "PUT",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/clusters/{cluster}/namespaces/{namespace}/vms/{name}/snapshots/{snapshotName}",
-		Params: []runtime.ParamSpec{
-			{Name: "cluster", Flag: "cluster", In: "path", GoType: "string", Help: "cluster (path, required)", Required: true},
-			{Name: "namespace", Flag: "namespace", In: "path", GoType: "string", Help: "namespace (path, required)", Required: true},
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-			{Name: "snapshotName", Flag: "snapshot-name", In: "path", GoType: "string", Help: "snapshotName (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "cluster",
+			Flag:     "cluster",
+			In:       "path",
+			GoType:   "string",
+			Help:     "cluster (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "namespace",
+			Flag:     "namespace",
+			In:       "path",
+			GoType:   "string",
+			Help:     "namespace (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}, runtime.ParamSpec{
+			Name:     "snapshotName",
+			Flag:     "snapshot-name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "snapshotName (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"snapshotDescription": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"snapshotDescription": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VMTemplate",
 		Use:         "create-vm-template-by-vm",
 		Short:       "rpc UpdateVMTemplate(UpdateVMTemplateRequest) returns (UpdateVMTemplateResponse) {",
@@ -719,44 +2170,71 @@ var Specs = []runtime.CommandSpec{
 		PathTpl:     "/apis/virtnest.io/v1alpha1/vmtemplate-by-vm",
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{Type: "string"}, "description": &runtime.SchemaSpec{Type: "string"}, "namespace": &runtime.SchemaSpec{Type: "string"}, "vmName": &runtime.SchemaSpec{Type: "string"}, "vmtemplateName": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"cluster": &runtime.SchemaSpec{
+					Type: "string",
+				}, "description": &runtime.SchemaSpec{
+					Type: "string",
+				}, "namespace": &runtime.SchemaSpec{
+					Type: "string",
+				}, "vmName": &runtime.SchemaSpec{
+					Type: "string",
+				}, "vmtemplateName": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VMTemplate",
 		Use:         "delete-vm-template",
 		Short:       "rpc CreateVMTemplate(CreateVMTemplateRequest) returns (CreateVMTemplateResponse) {",
 		OperationID: "VMTemplate_DeleteVMTemplate",
 		Method:      "DELETE",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/vmtemplates/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VMTemplate",
 		Use:         "get-custom-resource",
 		Short:       "VMTemplate_GetCustomResource",
 		OperationID: "VMTemplate_GetCustomResource",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/vmtemplates/{name}/custom-resource",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VMTemplate",
 		Use:         "get-vm-template",
 		Short:       "VMTemplate_GetVMTemplate",
 		OperationID: "VMTemplate_GetVMTemplate",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/vmtemplates/{name}",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
-		Output: runtime.OutputHints{ListPath: "gpus", DefaultColumns: []string{"type", "count", "deviceName"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VMTemplate",
 		Use:         "get-vm-template-count",
 		Short:       "VMTemplate_GetVMTemplateCount",
@@ -764,35 +2242,83 @@ var Specs = []runtime.CommandSpec{
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/vm-template-count",
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VMTemplate",
 		Use:         "list-vm-templates",
 		Short:       "VMTemplate_ListVMTemplates",
 		OperationID: "VMTemplate_ListVMTemplates",
 		Method:      "GET",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/vmtemplates",
-		Params: []runtime.ParamSpec{
-			{Name: "pageSize", Flag: "page-size", In: "query", GoType: "int64", Help: "pageSize (query, int32)", Required: false, Format: "int32"},
-			{Name: "page", Flag: "page", In: "query", GoType: "int64", Help: "page (query, int32)", Required: false, Format: "int32"},
-			{Name: "search", Flag: "search", In: "query", GoType: "string", Help: "search (query)", Required: false},
-			{Name: "sortBy", Flag: "sort-by", In: "query", GoType: "string", Help: "- UNSPECIFIED: Unspecified is default, no sorting. (query, one of: UNSPECIFIED|created_at|field_name)", Required: false, Default: "UNSPECIFIED", Enum: []string{"UNSPECIFIED", "created_at", "field_name"}},
-			{Name: "sortDir", Flag: "sort-dir", In: "query", GoType: "string", Help: "sortDir (query, one of: desc|asc)", Required: false, Default: "desc", Enum: []string{"desc", "asc"}},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:   "pageSize",
+			Flag:   "page-size",
+			In:     "query",
+			GoType: "int64",
+			Help:   "pageSize (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "page",
+			Flag:   "page",
+			In:     "query",
+			GoType: "int64",
+			Help:   "page (query, int32)",
+			Format: "int32",
+		}, runtime.ParamSpec{
+			Name:   "search",
+			Flag:   "search",
+			In:     "query",
+			GoType: "string",
+			Help:   "search (query)",
+		}, runtime.ParamSpec{
+			Name:    "sortBy",
+			Flag:    "sort-by",
+			In:      "query",
+			GoType:  "string",
+			Help:    "- UNSPECIFIED: Unspecified is default, no sorting. (query, one of: UNSPECIFIED|created_at|field_name)",
+			Default: "UNSPECIFIED",
+			Enum:    []string{"UNSPECIFIED", "created_at", "field_name"},
+		}, runtime.ParamSpec{
+			Name:    "sortDir",
+			Flag:    "sort-dir",
+			In:      "query",
+			GoType:  "string",
+			Help:    "sortDir (query, one of: desc|asc)",
+			Default: "desc",
+			Enum:    []string{"desc", "asc"},
+		}},
+		Output: runtime.OutputHints{
+			ListPath:       "items",
+			DefaultColumns: []string{"name", "type", "cpu", "createdAt", "memory", "osFamily"},
+			Pagination: &runtime.PaginationHint{
+				Strategy:   runtime.PaginationStrategyPage,
+				TokenParam: "page",
+				LimitParam: "pageSize",
+			},
 		},
-		Output: runtime.OutputHints{ListPath: "items", DefaultColumns: []string{"name", "type", "cpu", "createdAt", "memory", "osFamily"}, Pagination: &runtime.PaginationHint{Strategy: "offset", TokenParam: "page", LimitParam: "pageSize"}},
 	},
-	{
+	runtime.CommandSpec{
 		Group:       "VMTemplate",
 		Use:         "update-custom-resource",
 		Short:       "VMTemplate_UpdateCustomResource",
 		OperationID: "VMTemplate_UpdateCustomResource",
 		Method:      "PUT",
 		PathTpl:     "/apis/virtnest.io/v1alpha1/vmtemplates/{name}/custom-resource",
-		Params: []runtime.ParamSpec{
-			{Name: "name", Flag: "name", In: "path", GoType: "string", Help: "name (path, required)", Required: true},
-		},
+		Params: []runtime.ParamSpec{runtime.ParamSpec{
+			Name:     "name",
+			Flag:     "name",
+			In:       "path",
+			GoType:   "string",
+			Help:     "name (path, required)",
+			Required: true,
+		}},
 		RequestBody: &runtime.RequestBody{
 			Required: true,
-			Schema:   &runtime.SchemaSpec{Type: "object", Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{Type: "string"}}},
+			Schema: &runtime.SchemaSpec{
+				Type: "object",
+				Properties: map[string]*runtime.SchemaSpec{"data": &runtime.SchemaSpec{
+					Type: "string",
+				}},
+			},
 		},
 	},
 }

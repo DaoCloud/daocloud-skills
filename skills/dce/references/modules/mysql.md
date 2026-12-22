@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/mcamel/mysql/mysql-v0.31.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## CloudShellService
 
@@ -61,12 +63,12 @@
   - `--name` (path, required): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-  - `--event-type` (query, default `EVENT_TYPE_UNSPECIFIED`, one of: EVENT_TYPE_UNSPECIFIED|Normal|Warning): - EVENT_TYPE_UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return.
+  - `--event-type` (query, default `EVENT_TYPE_UNSPECIFIED`, one of: `EVENT_TYPE_UNSPECIFIED` | `Normal` | `Warning`): - EVENT_TYPE_UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return.
   - `--kind-name` (query): kindName
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `type`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `type`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 
 ### `dce mysql cluster get-all-visible-workspace-cluster-list`
 
@@ -95,7 +97,6 @@
 - Body: none
 - Flags:
   - `--workspace-id` (query, int64): workspaceId
-- Output: list path `permissions`
 
 ### `dce mysql cluster get-cluster`
 
@@ -105,7 +106,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int64): workspaceId
-  - `--name` (path, required): @inject_tag: v:"required#choose clusterName!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose clusterName!"
 
 ### `dce mysql cluster get-cluster-hostnetwork-ports`
 
@@ -115,7 +116,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--cluster` (query): @inject_tag: v:"required#Input Cluster"
+  - `--cluster` (query): @inject_tag: v:"required&#35;Input Cluster"
 - Output: list path `items`
 
 ### `dce mysql cluster get-cluster-list`
@@ -136,8 +137,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"required#请输入WSid"
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"required&#35;请输入WSid"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
 - Output: list path `items`
 
 ### `dce mysql cluster get-cluster-node-label-list`
@@ -147,7 +148,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
 - Output: list path `items`; columns `key`
 
 ### `dce mysql cluster get-cluster-node-list`
@@ -167,7 +168,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
 - Output: list path `items`
 
 ### `dce mysql cluster get-cluster-node-taint-list`
@@ -188,12 +189,12 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--search-key` (query): searchKey
   - `--filter-namespace` (query): filterNamespace
-- Output: list path `items`; columns `key`; pagination `offset`
+- Output: list path `items`; columns `key`; pagination `page`
 
 ### `dce mysql cluster get-event-list`
 
@@ -204,12 +205,12 @@
 - Flags:
   - `--cluster` (path, required): cluster represents the name of deployment belongs to.
   - `--namespace` (path, required): Namespace represents which namespace the deployment belongs to.
-  - `--kind` (query, default `KIND_UNSPECIFIED`, one of: KIND_UNSPECIFIED|Pod): Kind represents what type of event is needed.
+  - `--kind` (query, default `KIND_UNSPECIFIED`, one of: `KIND_UNSPECIFIED` | `Pod`): Kind represents what type of event is needed.
   - `--kind-name` (query): The name of involvedObject.
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--type` (query): Type is used for query, showing events of specified type.
-- Output: list path `items`; columns `type`, `lastTimestamp`, `message`, `reason`; pagination `offset`
+- Output: list path `items`; columns `type`, `lastTimestamp`, `message`, `reason`; pagination `page`
 
 ### `dce mysql cluster get-insight-agent-status`
 
@@ -247,7 +248,6 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int64): workspaceId
-- Output: list path `permissions`
 
 ### `dce mysql cluster get-resource-quota`
 
@@ -256,8 +256,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#choose cluster"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose namespace"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;choose cluster"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose namespace"
 
 ### `dce mysql cluster get-workspace-list`
 
@@ -268,10 +268,10 @@
 - Flags:
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `alias`, `visible`, `workspaceId`; pagination `offset`
+- Output: list path `items`; columns `alias`, `visible`, `workspaceId`; pagination `page`
 
 ### `dce mysql cluster install-file`
 
@@ -301,15 +301,15 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--cluster` (path, required): @inject_tag: v:"required#input cluster!"
-  - `--namespace` (path, required): @inject_tag: v:"required#input namespace!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;input cluster!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;input namespace!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `namespace`, `id`, `clusterName`, `description`, `groupId`, `groupName`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `id`, `clusterName`, `description`, `groupId`, `groupName`; pagination `page`
 
 ## MysqlV3
 
@@ -320,7 +320,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"required#choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"required&#35;choose workspace_id!"
 
 ### `dce mysql mysqlv3 create-mysql-backup`
 
@@ -329,9 +329,9 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--cluster` (path, required): @inject_tag: v:"update|required#RBAC error|input clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#input namespace!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--cluster` (path, required): @inject_tag: v:"update&#124;required&#35;RBAC error&#124;input clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;input namespace!"
   - `--name` (path, required): cluster's name
 
 ### `dce mysql mysqlv3 create-mysql-recover`
@@ -341,9 +341,9 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--cluster` (path, required): @inject_tag: v:"update|required#RBAC error|choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--cluster` (path, required): @inject_tag: v:"update&#124;required&#35;RBAC error&#124;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
   - `--name` (path, required): name is source mysql cluster get config from source mysql cluster
 
 ### `dce mysql mysqlv3 delete-mysql`
@@ -353,11 +353,11 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
-  - `--cluster` (path, required): @inject_tag: v:"delete|required#RBAC error|unkonwn clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#unkonwn namespace!"
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
-  - `--name` (path, required): @inject_tag: v:"regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$#unknown name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
+  - `--cluster` (path, required): @inject_tag: v:"delete&#124;required&#35;RBAC error&#124;unkonwn clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;unkonwn namespace!"
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
+  - `--name` (path, required): @inject_tag: v:"regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$&#35;unknown name!"
 
 ### `dce mysql mysqlv3 delete-mysql-backup`
 
@@ -366,10 +366,10 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
-  - `--cluster` (path, required): @inject_tag: v:"delete|required#RBAC error|unkonwn clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#unkonwn namespace!"
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
+  - `--cluster` (path, required): @inject_tag: v:"delete&#124;required&#35;RBAC error&#124;unkonwn clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;unkonwn namespace!"
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
   - `--name` (path, required): name
 
 ### `dce mysql mysqlv3 delete-mysqls`
@@ -379,7 +379,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
 
 ### `dce mysql mysqlv3 delete-slowlog`
 
@@ -388,11 +388,11 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
-  - `--cluster` (path, required): @inject_tag: v:"delete|required#RBAC error|unkonwn clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#unkonwn namespace!"
-  - `--name` (path, required): @inject_tag: v:"regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$#unknown name!"
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
+  - `--cluster` (path, required): @inject_tag: v:"delete&#124;required&#35;RBAC error&#124;unkonwn clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;unkonwn namespace!"
+  - `--name` (path, required): @inject_tag: v:"regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$&#35;unknown name!"
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ### `dce mysql mysqlv3 get-all-visible-workspace-mysql-list`
 
@@ -407,7 +407,7 @@
   - `--filter-cluster` (query): filterCluster
   - `--filter-namespace` (query): filterNamespace
   - `--filter-namespaces` (query): filterNamespaces
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 
 ### `dce mysql mysqlv3 get-minio-list`
 
@@ -416,13 +416,13 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
   - `--page` (query, int32): common.PageInfoReq = 1;
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `kind`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `kind`, `apiVersion`; pagination `page`
 
 ### `dce mysql mysqlv3 get-mysql`
 
@@ -431,11 +431,11 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-  - `--instance-type` (query, default `UnKnown`, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--instance-type` (query, default `UnKnown`, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ### `dce mysql mysqlv3 get-mysql-backup-job-list`
 
@@ -444,17 +444,17 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): cluster info
   - `--namespace` (path, required): namespace info
   - `--name` (path, required): name info
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--backup-name` (query): job's backupname
-- Output: list path `items`; pagination `offset`
+- Output: list path `items`; pagination `page`
 
 ### `dce mysql mysqlv3 get-mysql-backup-list`
 
@@ -463,17 +463,17 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): cluster info
   - `--namespace` (path, required): namespace info
   - `--name` (path, required): name info
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-  - `--instance-type` (query, default `UnKnown`, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+  - `--instance-type` (query, default `UnKnown`, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 
 ### `dce mysql mysqlv3 get-mysql-backup-provider-list`
 
@@ -482,7 +482,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
 
 ### `dce mysql mysqlv3 get-mysql-backup-secret`
 
@@ -491,7 +491,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"get|min:1#RBAC error|choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"get&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
 
 ### `dce mysql mysqlv3 get-mysql-confs`
 
@@ -500,17 +500,17 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
-  - `--cluster` (path, required): @inject_tag: v:"required#choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-  - `--instance-type` (query, default `UnKnown`, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
-- Output: list path `items`; columns `paramName`, `paramType`, `value`; pagination `offset`
+  - `--instance-type` (query, default `UnKnown`, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
+- Output: list path `items`; columns `paramName`, `paramType`, `value`; pagination `page`
 
 ### `dce mysql mysqlv3 get-mysql-grafana-addr`
 
@@ -525,7 +525,7 @@
   - `--name` (path, required): name
   - `--from` (query): from
   - `--to` (query): to
-  - `--instance-type` (query, default `UnKnown`, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--instance-type` (query, default `UnKnown`, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ### `dce mysql mysqlv3 get-mysql-list`
 
@@ -534,16 +534,16 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--page` (query, int32): common.PageInfoReq = 1;
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
-  - `--search-key` (query): @inject_tag: v:"listSearchKey#invalid search key"
+  - `--search-key` (query): @inject_tag: v:"listSearchKey&#35;invalid search key"
   - `--filter-cluster` (query): filterCluster
   - `--filter-namespace` (query): filterNamespace
   - `--filter-namespaces` (query): filterNamespaces
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 
 ### `dce mysql mysqlv3 get-mysql-node-list`
 
@@ -552,17 +552,17 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-  - `--instance-type` (query, default `UnKnown`, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
-- Output: list path `items`; columns `cpuLimit`, `cpuUsage`, `createTimestamp`, `healthStatus`, `ip`, `memoryLimit`; pagination `offset`
+  - `--instance-type` (query, default `UnKnown`, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
+- Output: list path `items`; columns `cpuLimit`, `cpuUsage`, `createTimestamp`, `healthStatus`, `ip`, `memoryLimit`; pagination `page`
 
 ### `dce mysql mysqlv3 get-mysql-operator-version-list`
 
@@ -581,7 +581,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"required#choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"required&#35;choose workspace_id!"
   - `--cluster` (path, required): cluster
 
 ### `dce mysql mysqlv3 get-mysql-users`
@@ -591,11 +591,11 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): WHY check update?
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
-  - `--instance-type` (query, default `UnKnown`, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
+  - `--instance-type` (query, default `UnKnown`, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 - Output: list path `users`; columns `password`, `username`
 
 ### `dce mysql mysqlv3 get-pods-and-roles`
@@ -605,12 +605,11 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"required#choose WorkspaceId"
-  - `--cluster` (path, required): @inject_tag: v:"required#choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#choose Name"
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
-- Output: list path `replica`; columns `podName`, `podStatus`
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"required&#35;choose WorkspaceId"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose Name"
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ### `dce mysql mysqlv3 get-slowlog-conf`
 
@@ -619,11 +618,11 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
-  - `--cluster` (path, required): @inject_tag: v:"required#choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ### `dce mysql mysqlv3 get-slowlog-list`
 
@@ -632,20 +631,20 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
   - `--pod-name` (path, required): podName
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
   - `--page` (query, int32): common.PageInfoReq = 1;
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--from-date` (query): fromDate
   - `--to-date` (query): toDate
-- Output: list path `items`; columns `db`, `lockTime`, `queryTime`, `rowsExamined`, `rowsSent`, `sqlText`; pagination `offset`
+- Output: list path `items`; columns `db`, `lockTime`, `queryTime`, `rowsExamined`, `rowsSent`, `sqlText`; pagination `page`
 
 ### `dce mysql mysqlv3 get-slowlog-pod-list`
 
@@ -658,7 +657,7 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 - Output: list path `items`; columns `nodeType`, `podName`, `slowLogCount`
 
 ### `dce mysql mysqlv3 get-topology`
@@ -668,12 +667,11 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
-- Output: list path `edges`; columns `source`, `target`
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ### `dce mysql mysqlv3 set-mysql-backup-secret`
 
@@ -682,7 +680,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"update|min:1#RBAC error|choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"update&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
 
 ### `dce mysql mysqlv3 switch-master`
 
@@ -691,11 +689,11 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
-  - `--cluster` (path, required): @inject_tag: v:"required#unkonwn cluster!"
-  - `--namespace` (path, required): @inject_tag: v:"required#unkonwn namespace!"
-  - `--name` (path, required): @inject_tag: v:"required#unkonwn instance name!"
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;unkonwn cluster!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;unkonwn namespace!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;unkonwn instance name!"
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ### `dce mysql mysqlv3 update-mysql-backup-config`
 
@@ -704,8 +702,8 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--cluster` (path, required): @inject_tag: v:"update|required#RBAC error|unknown backup_schedule!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--cluster` (path, required): @inject_tag: v:"update&#124;required&#35;RBAC error&#124;unknown backup_schedule!"
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
 
@@ -716,10 +714,10 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
-  - `--cluster` (path, required): @inject_tag: v:"update|required#RBAC error|choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
+  - `--cluster` (path, required): @inject_tag: v:"update&#124;required&#35;RBAC error&#124;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 
 ### `dce mysql mysqlv3 update-mysql-params`
 
@@ -728,10 +726,10 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"required#choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"required&#35;choose workspace_id!"
   - `--cluster` (path, required): WHY check update?
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"withFiledsMaxLen:%v-mysql-%v.mysql.%v,name,replicas,namespace,60|required|regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$#fields too long!|input name!|input name!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"withFiledsMaxLen:%v-mysql-%v.mysql.%v,name,replicas,namespace,60&#124;required&#124;regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$&#35;fields too long!&#124;input name!&#124;input name!"
 
 ### `dce mysql mysqlv3 update-slowlog-status`
 
@@ -740,11 +738,11 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!RBAC error"
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-  - `--instance-type` (path, required, one of: UnKnown|SingleNode|MasterSlave|Mgr): instanceType
+  - `--instance-type` (path, required, one of: `UnKnown` | `SingleNode` | `MasterSlave` | `Mgr`): instanceType
 
 ## StorageConfig
 
@@ -755,7 +753,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate|min:1#RBAC error|choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
 
 ### `dce mysql storageconfig create-storage-config-bucket-check-job`
 
@@ -772,10 +770,10 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete|min:1#RBAC error|choose workspace_id!"
-  - `--cluster` (path, required): @inject_tag: v:"required#input cluster!"
-  - `--namespace` (path, required): @inject_tag: v:"required#input namespace!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;input cluster!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;input namespace!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 
 ### `dce mysql storageconfig get-storage-config`
 
@@ -784,10 +782,10 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
-  - `--namespace` (query): @inject_tag: v:"required#input namespace!"
-  - `--cluster` (query): @inject_tag: v:"required#input cluster!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
+  - `--namespace` (query): @inject_tag: v:"required&#35;input namespace!"
+  - `--cluster` (query): @inject_tag: v:"required&#35;input cluster!"
 
 ### `dce mysql storageconfig get-storage-config-consumers`
 
@@ -796,8 +794,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 - Output: list path `consumers`; columns `name`, `namespace`, `type`, `cluster`
 
 ### `dce mysql storageconfig get-storage-config-list`
@@ -807,13 +805,13 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|configGet#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;configGet&#35;choose workspace_id!RBAC error"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; pagination `offset`
+- Output: list path `items`; pagination `page`
 
 ### `dce mysql storageconfig get-storage-config-param`
 
@@ -830,8 +828,8 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate|min:1#RBAC error|choose workspace_id!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 
 ## Template
 
@@ -842,7 +840,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#35;RBAC error"
 
 ### `dce mysql template delete-template-config`
 
@@ -851,9 +849,9 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete#RBAC error"
-  - `--name` (path, required): @inject_tag: v:"required#choose name!"
-  - `--version` (path, required): @inject_tag: v:"required#choose version!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete&#35;RBAC error"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose name!"
+  - `--version` (path, required): @inject_tag: v:"required&#35;choose version!"
 
 ### `dce mysql template get-template-config`
 
@@ -863,18 +861,18 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--name` (path, required): @inject_tag: v:"required#choose name!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose name!"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--version` (query): version
   - `--template-type` (query): templateType
   - `--type` (query): type
   - `--create-timestamp` (query, int64): createTimestamp
-  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig): templateInstanceType
-- Output: pagination `offset`
+  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: `TemplateInstanceTypeUnspecified` | `MysqlMasterReplica` | `RedisStandalone` | `RedisFailover` | `RedisCluster` | `KafkaConfig` | `MysqlMgrConfig` | `MongodbConfig` | `PostgresqlConfig` | `RabbitmqConfig`): templateInstanceType
+- Output: pagination `page`
 
 ### `dce mysql template get-template-config-list`
 
@@ -883,15 +881,15 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--page` (query, int32): @inject_tag: v:"configGet#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--page` (query, int32): @inject_tag: v:"configGet&#35;RBAC error"
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--version` (query): version
-  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig): templateInstanceType
-- Output: list path `items`; columns `name`, `type`, `createTimestamp`, `page`, `pageSize`, `searchKey`; pagination `offset`
+  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: `TemplateInstanceTypeUnspecified` | `MysqlMasterReplica` | `RedisStandalone` | `RedisFailover` | `RedisCluster` | `KafkaConfig` | `MysqlMgrConfig` | `MongodbConfig` | `PostgresqlConfig` | `RabbitmqConfig`): templateInstanceType
+- Output: list path `items`; columns `name`, `type`, `createTimestamp`, `page`, `pageSize`, `searchKey`; pagination `page`
 
 ### `dce mysql template get-template-config-string`
 
@@ -901,7 +899,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--name` (path, required): @inject_tag: v:"required#choose name!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose name!"
 
 ### `dce mysql template get-template-config-versions`
 
@@ -911,7 +909,6 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-- Output: list path `versions`
 
 ### `dce mysql template get-template-instance-type-list`
 
@@ -930,7 +927,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#35;RBAC error"
 
 ### `dce mysql template update-template-config-to-item`
 
@@ -939,7 +936,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#35;RBAC error"
 - Output: list path `items`; columns `name`, `current`, `default`, `isNeedRestart`, `updateTimestamp`, `value`
 
 ## Version

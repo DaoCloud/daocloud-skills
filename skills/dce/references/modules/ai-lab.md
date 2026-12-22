@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/baize/v0.30.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## AnalysisManagement
 
@@ -21,7 +23,6 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `kubeVolumes`; columns `name`, `type`, `dataDirection`, `mountPath`, `readOnly`
 
 ### `dce ai-lab analysismanagement list-analysis`
 
@@ -69,7 +70,7 @@
 - Body: none
 - Flags:
   - `--cluster` (path, required): Cluster name
-  - `--prerequisite` (path, required, one of: PREREQUISITE_UNSPECIFIED|Dind|Kueue|Preflight|Kcover|InsightAgent): prerequisite
+  - `--prerequisite` (path, required, one of: `PREREQUISITE_UNSPECIFIED` | `Dind` | `Kueue` | `Preflight` | `Kcover` | `InsightAgent`): prerequisite
 
 ### `dce ai-lab clusterservice list-cluster-gpu-settings`
 
@@ -291,7 +292,6 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `workspaces`; columns `referenced`, `workspaceId`
 
 ### `dce ai-lab datasetmanagement get-dataset-sync-process`
 
@@ -346,7 +346,7 @@
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--secret-name` (path, required): secretName
-  - `--source-type` (query, default `DATA_SOURCE_TYPE_UNSPECIFIED`, one of: DATA_SOURCE_TYPE_UNSPECIFIED|GIT|S3|HTTP|PVC|NFS|REFERENCE|HUGGING_FACE|MODEL_SCOPE|MANUAL|CONDA|DATABASE|HADOOP): - MANUAL: 手工上传数据集。数据写入由临时 SFTP 会话完成。
+  - `--source-type` (query, default `DATA_SOURCE_TYPE_UNSPECIFIED`, one of: `DATA_SOURCE_TYPE_UNSPECIFIED` | `GIT` | `S3` | `HTTP` | `PVC` | `NFS` | `REFERENCE` | `HUGGING_FACE` | `MODEL_SCOPE` | `MANUAL` | `CONDA` | `DATABASE` | `HADOOP`): - MANUAL: 手工上传数据集。数据写入由临时 SFTP 会话完成。
 
 ### `dce ai-lab datasetmanagement list-dataset-events`
 
@@ -472,7 +472,6 @@ dce ai-lab datasetmanagement list-datasets \
 - Auth: required
 - Body: required
 - Flags: none
-- Output: list path `tables`
 
 ## DeviceService
 
@@ -584,7 +583,6 @@ dce ai-lab datasetmanagement list-datasets \
   - `--workspace` (path, required, int32): Workspace ID
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
-- Output: list path `models`; columns `name`, `modelPath`, `version`
 
 ### `dce ai-lab inferenceservingmanagement delete-inference-serving`
 
@@ -597,7 +595,6 @@ dce ai-lab datasetmanagement list-datasets \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `models`; columns `name`, `modelPath`, `version`
 
 ### `dce ai-lab inferenceservingmanagement get-inference-image-list`
 
@@ -609,7 +606,7 @@ dce ai-lab datasetmanagement list-datasets \
   - `--workspace` (path, required, int32): workspace
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
-  - `--type` (query, default `FRAMEWORK_TYPE_UNSPECIFIED`, one of: FRAMEWORK_TYPE_UNSPECIFIED|FRAMEWORK_TYPE_TRITON|FRAMEWORK_TYPE_VLLM|FRAMEWORK_TYPE_CUSTOM): type
+  - `--type` (query, default `FRAMEWORK_TYPE_UNSPECIFIED`, one of: `FRAMEWORK_TYPE_UNSPECIFIED` | `FRAMEWORK_TYPE_TRITON` | `FRAMEWORK_TYPE_VLLM` | `FRAMEWORK_TYPE_CUSTOM`): type
 - Output: list path `items`
 
 ### `dce ai-lab inferenceservingmanagement get-inference-serving`
@@ -623,7 +620,6 @@ dce ai-lab datasetmanagement list-datasets \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `models`; columns `name`, `modelPath`, `version`
 
 ### `dce ai-lab inferenceservingmanagement get-inference-serving-hpa`
 
@@ -707,7 +703,6 @@ dce ai-lab inferenceservingmanagement list-inference-servings \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `models`; columns `name`, `modelPath`, `version`
 
 ## JobsManagement
 
@@ -757,7 +752,7 @@ dce ai-lab inferenceservingmanagement list-inference-servings \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: JOB_TYPE_UNSPECIFIED|PYTORCH|TENSORFLOW|PADDLE|MPI|MXNET): - MPI: XGBOOST = 4;
+  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: `JOB_TYPE_UNSPECIFIED` | `PYTORCH` | `TENSORFLOW` | `PADDLE` | `MPI` | `MXNET`): - MPI: XGBOOST = 4;
   - `--delete-analysis` (query): 是否删除关联的任务分析工作负载
 
 ### `dce ai-lab jobsmanagement list-job-events`
@@ -771,7 +766,7 @@ dce ai-lab inferenceservingmanagement list-inference-servings \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: JOB_TYPE_UNSPECIFIED|PYTORCH|TENSORFLOW|PADDLE|MPI|MXNET): - MPI: XGBOOST = 4;
+  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: `JOB_TYPE_UNSPECIFIED` | `PYTORCH` | `TENSORFLOW` | `PADDLE` | `MPI` | `MXNET`): - MPI: XGBOOST = 4;
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, default `1`, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
   - `--page.page-size` (query, default `20`, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
@@ -787,7 +782,7 @@ dce ai-lab inferenceservingmanagement list-inference-servings \
 - Body: none
 - Flags:
   - `--workspace` (path, required, int32): Workspace ID
-  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: JOB_TYPE_UNSPECIFIED|PYTORCH|TENSORFLOW|PADDLE|MPI|MXNET): 任务类型，如果为空，表示所有任务类型。
+  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: `JOB_TYPE_UNSPECIFIED` | `PYTORCH` | `TENSORFLOW` | `PADDLE` | `MPI` | `MXNET`): 任务类型，如果为空，表示所有任务类型。
   - `--cluster` (query): cluster 表示查询所有集群的 Job。
   - `--namespace` (query): namespace 表示查询所有命名空间的 Job。
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
@@ -814,7 +809,7 @@ dce ai-lab jobsmanagement list-jobs \
   - `--workspace` (path, required, int32): Workspace ID
   - `--cluster` (path, required): cluster 表示查询所有集群的 Job。
   - `--namespace` (path, required): namespace 表示查询所有命名空间的 Job。
-  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: JOB_TYPE_UNSPECIFIED|PYTORCH|TENSORFLOW|PADDLE|MPI|MXNET): 任务类型，如果为空，表示所有任务类型。
+  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: `JOB_TYPE_UNSPECIFIED` | `PYTORCH` | `TENSORFLOW` | `PADDLE` | `MPI` | `MXNET`): 任务类型，如果为空，表示所有任务类型。
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, default `1`, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
   - `--page.page-size` (query, default `20`, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
@@ -999,7 +994,6 @@ dce ai-lab jobsmanagement list-jobs \
   - `--workspace` (path, required, int32): Workspace ID
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
-- Output: list path `sharedToWorkspaces`; columns `alias`, `workspaceId`
 
 ### `dce ai-lab modelmanagement create-model-version`
 
@@ -1024,7 +1018,6 @@ dce ai-lab jobsmanagement list-jobs \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `sharedToWorkspaces`; columns `alias`, `workspaceId`
 
 ### `dce ai-lab modelmanagement delete-model-version`
 
@@ -1050,7 +1043,6 @@ dce ai-lab jobsmanagement list-jobs \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `sharedToWorkspaces`; columns `alias`, `workspaceId`
 
 ### `dce ai-lab modelmanagement list-models`
 
@@ -1104,7 +1096,6 @@ dce ai-lab modelmanagement list-models \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `sharedToWorkspaces`; columns `alias`, `workspaceId`
 
 ### `dce ai-lab modelmanagement update-model-version`
 
@@ -1189,7 +1180,7 @@ dce ai-lab modelmanagement list-models \
 - Auth: required
 - Body: none
 - Flags:
-  - `--type` (query, default `TYPE_UNSPECIFIED`, one of: TYPE_UNSPECIFIED|JUPYTER|CODE): 镜像类型，可以为空，空表示 Jupyter
+  - `--type` (query, default `TYPE_UNSPECIFIED`, one of: `TYPE_UNSPECIFIED` | `JUPYTER` | `CODE`): 镜像类型，可以为空，空表示 Jupyter
 - Output: list path `items`; columns `name`, `type`
 
 ### `dce ai-lab notebookservice list-notebook-events`
@@ -1320,7 +1311,7 @@ dce ai-lab notebookservice list-notebooks \
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: JOB_TYPE_UNSPECIFIED|PYTORCH|TENSORFLOW|PADDLE|MXNET|MPI|NOTEBOOK|INFERENCE|DATASET|SNAPSHOT_POD_TASKS): - PYTORCH: jobs
+  - `--type` (query, default `JOB_TYPE_UNSPECIFIED`, one of: `JOB_TYPE_UNSPECIFIED` | `PYTORCH` | `TENSORFLOW` | `PADDLE` | `MXNET` | `MPI` | `NOTEBOOK` | `INFERENCE` | `DATASET` | `SNAPSHOT_POD_TASKS`): - PYTORCH: jobs
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, default `1`, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
   - `--page.page-size` (query, default `20`, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
@@ -1340,7 +1331,7 @@ dce ai-lab notebookservice list-notebooks \
   - `--workspace` (path, required, int32): Workspace ID
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): 队列类型
   - `--namespace` (query): namespace
 
 ### `dce ai-lab queuemanagement create-local-queue`
@@ -1362,7 +1353,6 @@ dce ai-lab notebookservice list-notebooks \
 - Body: required
 - Flags:
   - `--cluster` (path, required): cluster
-- Output: list path `flavors`; columns `name`
 
 ### `dce ai-lab queuemanagement create-resource-flavor`
 
@@ -1372,7 +1362,6 @@ dce ai-lab notebookservice list-notebooks \
 - Body: required
 - Flags:
   - `--cluster` (path, required): cluster
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
 
 ### `dce ai-lab queuemanagement delete-queue`
 
@@ -1383,7 +1372,6 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `flavors`; columns `name`
 
 ### `dce ai-lab queuemanagement delete-resource-flavor`
 
@@ -1394,7 +1382,6 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
 
 ### `dce ai-lab queuemanagement get-queue`
 
@@ -1405,8 +1392,7 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
-- Output: list path `flavors`; columns `name`
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): 队列类型
 
 ### `dce ai-lab queuemanagement get-queue-by-json`
 
@@ -1417,7 +1403,7 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): 队列类型
 
 ### `dce ai-lab queuemanagement get-queue-reference-status`
 
@@ -1428,8 +1414,7 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): 队列类型
-- Output: list path `workspaces`; columns `referenced`, `workspaceId`
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): 队列类型
 
 ### `dce ai-lab queuemanagement get-resource-flavor`
 
@@ -1440,7 +1425,6 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
 
 ### `dce ai-lab queuemanagement list-queue-workloads`
 
@@ -1452,7 +1436,7 @@ dce ai-lab notebookservice list-notebooks \
   - `--cluster` (path, required): cluster
   - `--queue-name` (path, required): queueName
   - `--namespace` (query): namespace
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): type
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): type
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, default `1`, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
   - `--page.page-size` (query, default `20`, int32): 每页数据量，为 -1 时表示查询全部，为 0 时会重置为默认值
@@ -1470,7 +1454,7 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--workspace` (query, int32): Workspace ID
   - `--cluster` (query): cluster
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): type
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): type
   - `--resource-flavor` (query): resourceFlavor
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, default `1`, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
@@ -1488,7 +1472,7 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--workspace` (path, required, int32): Workspace ID
   - `--cluster` (query): cluster
-  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: QUEUE_TYPE_UNSPECIFIED|KUEUE): type
+  - `--type` (query, default `QUEUE_TYPE_UNSPECIFIED`, one of: `QUEUE_TYPE_UNSPECIFIED` | `KUEUE`): type
   - `--resource-flavor` (query): resourceFlavor
   - `--page.total` (query, int64): 总共有多少条目，请求时可以不用传递
   - `--page.page` (query, default `1`, int32): 当前页索引，从 1 开始，为 0 时，会自动重置为默认值 constants.DefaultPage
@@ -1536,7 +1520,6 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `flavors`; columns `name`
 
 ### `dce ai-lab queuemanagement update-resource-flavor`
 
@@ -1547,7 +1530,6 @@ dce ai-lab notebookservice list-notebooks \
 - Flags:
   - `--cluster` (path, required): cluster
   - `--name` (path, required): name
-- Output: list path `nodeDetails`; columns `name`, `status.phase`, `arch`
 
 ## WorkspaceService
 

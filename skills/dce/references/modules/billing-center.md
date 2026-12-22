@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/leopard/v0.17.1.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## Bill
 
@@ -52,7 +54,7 @@ dce billing-center bill get-account-bill-aggregation \
   - `--username` (query): username
   - `--billing-time-start` (query): billingTimeStart
   - `--billing-time-end` (query): billingTimeEnd
-- Output: list path `items`; columns `type`, `amountDue`, `billId`, `billingItem`, `billingMonth`, `billingType`; pagination `offset`
+- Output: list path `items`; columns `type`, `amountDue`, `billId`, `billingItem`, `billingMonth`, `billingType`; pagination `page`
 
 ### `dce billing-center bill query-bills`
 
@@ -106,7 +108,7 @@ dce billing-center bill get-account-bill-aggregation \
   - `--region` (query): region
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-- Output: list path `items`; columns `id`, `available`, `billingType`, `canTransferPayAsYouGo`, `displayOrder`, `inventory`; pagination `offset`
+- Output: list path `items`; columns `id`, `available`, `billingType`, `canTransferPayAsYouGo`, `displayOrder`, `inventory`; pagination `page`
 
 ## Transaction
 
@@ -127,4 +129,4 @@ dce billing-center bill get-account-bill-aggregation \
   - `--transaction-type` (query): transactionType
   - `--transaction-channel` (query): transactionChannel
   - `--username` (query): username
-- Output: list path `items`; columns `amount`, `balance`, `billingId`, `paymentType`, `serialNumber`, `transactionChannel`; pagination `offset`
+- Output: list path `items`; columns `amount`, `balance`, `billingId`, `paymentType`, `serialNumber`, `transactionChannel`; pagination `page`

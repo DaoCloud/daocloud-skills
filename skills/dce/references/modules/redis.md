@@ -3,10 +3,12 @@
 ## Source
 
 - Backend: `swagger`
-- Repository: https://github.com/DaoCloud/daocloud-api-docs.git
+- Source kind: `git`
+- Repository: `https://github.com/DaoCloud/daocloud-api-docs.git`
 - Pinned tag: `fdb1444c45f1b6daa07b27204906187fb3b72077`
 - Files: `docs/openapi/mcamel/redis/redis-v0.31.0.json`
 - Resolved SHA: `fdb1444c45f1b6daa07b27204906187fb3b72077`
+- Reproducible: yes
 
 ## CloudShellService
 
@@ -61,12 +63,12 @@
   - `--name` (path, required): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-  - `--event-type` (query, default `EVENT_TYPE_UNSPECIFIED`, one of: EVENT_TYPE_UNSPECIFIED|Normal|Warning): - EVENT_TYPE_UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return.
+  - `--event-type` (query, default `EVENT_TYPE_UNSPECIFIED`, one of: `EVENT_TYPE_UNSPECIFIED` | `Normal` | `Warning`): - EVENT_TYPE_UNSPECIFIED: This is only a meaningless placeholder, to avoid zero not return.
   - `--kind-name` (query): kindName
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `type`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `type`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 
 ### `dce redis cluster get-all-visible-workspace-cluster-list`
 
@@ -95,7 +97,6 @@
 - Body: none
 - Flags:
   - `--workspace-id` (query, int64): workspaceId
-- Output: list path `permissions`
 
 ### `dce redis cluster get-cluster`
 
@@ -105,7 +106,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int64): workspaceId
-  - `--name` (path, required): @inject_tag: v:"required#choose clusterName!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose clusterName!"
 
 ### `dce redis cluster get-cluster-hostnetwork-ports`
 
@@ -115,7 +116,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--cluster` (query): @inject_tag: v:"required#Input Cluster"
+  - `--cluster` (query): @inject_tag: v:"required&#35;Input Cluster"
 - Output: list path `items`
 
 ### `dce redis cluster get-cluster-list`
@@ -136,8 +137,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"required#请输入WSid"
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"required&#35;请输入WSid"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
 - Output: list path `items`
 
 ### `dce redis cluster get-cluster-node-label-list`
@@ -147,7 +148,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
 - Output: list path `items`; columns `key`
 
 ### `dce redis cluster get-cluster-node-list`
@@ -167,7 +168,7 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
 - Output: list path `items`
 
 ### `dce redis cluster get-cluster-node-taint-list`
@@ -188,12 +189,12 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#请输入Cluster"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;请输入Cluster"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--search-key` (query): searchKey
   - `--filter-namespace` (query): filterNamespace
-- Output: list path `items`; columns `key`; pagination `offset`
+- Output: list path `items`; columns `key`; pagination `page`
 
 ### `dce redis cluster get-event-list`
 
@@ -204,12 +205,12 @@
 - Flags:
   - `--cluster` (path, required): cluster represents the name of deployment belongs to.
   - `--namespace` (path, required): Namespace represents which namespace the deployment belongs to.
-  - `--kind` (query, default `KIND_UNSPECIFIED`, one of: KIND_UNSPECIFIED|Pod): Kind represents what type of event is needed.
+  - `--kind` (query, default `KIND_UNSPECIFIED`, one of: `KIND_UNSPECIFIED` | `Pod`): Kind represents what type of event is needed.
   - `--kind-name` (query): The name of involvedObject.
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
   - `--type` (query): Type is used for query, showing events of specified type.
-- Output: list path `items`; columns `type`, `lastTimestamp`, `message`, `reason`; pagination `offset`
+- Output: list path `items`; columns `type`, `lastTimestamp`, `message`, `reason`; pagination `page`
 
 ### `dce redis cluster get-insight-agent-status`
 
@@ -247,7 +248,6 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int64): workspaceId
-- Output: list path `permissions`
 
 ### `dce redis cluster get-resource-quota`
 
@@ -256,8 +256,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--cluster` (path, required): @inject_tag: v:"required#choose cluster"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose namespace"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;choose cluster"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose namespace"
 
 ### `dce redis cluster get-workspace-list`
 
@@ -268,10 +268,10 @@
 - Flags:
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `alias`, `visible`, `workspaceId`; pagination `offset`
+- Output: list path `items`; columns `alias`, `visible`, `workspaceId`; pagination `page`
 
 ### `dce redis cluster install-file`
 
@@ -301,15 +301,15 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--cluster` (path, required): @inject_tag: v:"required#input cluster!"
-  - `--namespace` (path, required): @inject_tag: v:"required#input namespace!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;input cluster!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;input namespace!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `namespace`, `id`, `clusterName`, `description`, `groupId`, `groupName`; pagination `offset`
+- Output: list path `items`; columns `namespace`, `id`, `clusterName`, `description`, `groupId`, `groupName`; pagination `page`
 
 ## RedisV1alpha2
 
@@ -338,9 +338,9 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
   - `--cluster` (path, required): @inject_tag: v:"update
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
   - `--name` (path, required): name is source redis cluster get config from source mysql cluster
 
 ### `dce redis redisv1alpha2 create-redis-shake-sync`
@@ -360,10 +360,10 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
-  - `--cluster` (path, required): @inject_tag: v:"delete|required#RBAC error|unkonwn clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#unkonwn namespace!"
-  - `--name` (path, required): @inject_tag: v:"regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$#unknown name!"
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
+  - `--cluster` (path, required): @inject_tag: v:"delete&#124;required&#35;RBAC error&#124;unkonwn clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;unkonwn namespace!"
+  - `--name` (path, required): @inject_tag: v:"regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$&#35;unknown name!"
 
 ### `dce redis redisv1alpha2 delete-redis-backup`
 
@@ -373,8 +373,8 @@
 - Body: required
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--cluster` (path, required): @inject_tag: v:"delete|required#RBAC error|unkonwn clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#unkonwn namespace!"
+  - `--cluster` (path, required): @inject_tag: v:"delete&#124;required&#35;RBAC error&#124;unkonwn clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;unkonwn namespace!"
   - `--backup-name` (path, required): backupName
 
 ### `dce redis redisv1alpha2 delete-rediss`
@@ -394,11 +394,11 @@
 - Flags:
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--search-key` (query): @inject_tag: v:"listSearchKey#invalid search key"
+  - `--search-key` (query): @inject_tag: v:"listSearchKey&#35;invalid search key"
   - `--filter-cluster` (query): filterCluster
   - `--filter-namespace` (query): filterNamespace
   - `--filter-namespaces` (query): filterNamespaces
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 
 ### `dce redis redisv1alpha2 get-minio-list`
 
@@ -407,13 +407,13 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
   - `--page` (query, int32): common.PageInfoReq = 1;
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `kind`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `kind`, `apiVersion`; pagination `page`
 
 ### `dce redis redisv1alpha2 get-pods-and-roles`
 
@@ -422,13 +422,12 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"required#choose WorkspaceId"
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
-  - `--cluster` (path, required): @inject_tag: v:"required#choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#choose Name"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"required&#35;choose WorkspaceId"
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose Name"
   - `--filter-shard-name` (query): filterShardName
-- Output: list path `replica`; columns `podName`, `podStatus`
 
 ### `dce redis redisv1alpha2 get-redis`
 
@@ -438,7 +437,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
@@ -453,13 +452,13 @@
   - `--workspace-id` (path, required, int32): workspaceId
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--cluster` (query): cluster
   - `--namespace` (query): namespace
   - `--name` (query): name
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `spec.provider`, `metadata.creationTimestamp`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `spec.provider`, `metadata.creationTimestamp`; pagination `page`
 
 ### `dce redis redisv1alpha2 get-redis-confs`
 
@@ -469,16 +468,16 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
-  - `--cluster` (path, required): @inject_tag: v:"required#choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `paramName`, `paramType`, `value`; pagination `offset`
+- Output: list path `items`; columns `paramName`, `paramType`, `value`; pagination `page`
 
 ### `dce redis redisv1alpha2 get-redis-grafana-addr`
 
@@ -488,7 +487,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
@@ -502,16 +501,16 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|get#choose workspace_id!|RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;get&#35;choose workspace_id!&#124;RBAC error"
   - `--page` (query, int32): common.PageInfoReq = 1;
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
-  - `--search-key` (query): @inject_tag: v:"listSearchKey#invalid search key"
+  - `--search-key` (query): @inject_tag: v:"listSearchKey&#35;invalid search key"
   - `--filter-cluster` (query): filterCluster
   - `--filter-namespace` (query): filterNamespace
   - `--filter-namespaces` (query): filterNamespaces
-- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `offset`
+- Output: list path `items`; columns `metadata.name`, `metadata.namespace`, `kind`, `spec.version`, `metadata.creationTimestamp`, `apiVersion`; pagination `page`
 
 ### `dce redis redisv1alpha2 get-redis-node-list`
 
@@ -521,16 +520,16 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; columns `cpuLimit`, `cpuUsage`, `createTimestamp`, `ip`, `memoryLimit`, `memoryUsage`; pagination `offset`
+- Output: list path `items`; columns `cpuLimit`, `cpuUsage`, `createTimestamp`, `ip`, `memoryLimit`, `memoryUsage`; pagination `page`
 
 ### `dce redis redisv1alpha2 get-redis-operator-version-list`
 
@@ -549,7 +548,7 @@
 - Body: none
 - Flags:
   - `--cluster` (path, required): cluster
-  - `--instance-type` (query, default `RedisStandalone`, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
+  - `--instance-type` (query, default `RedisStandalone`, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
 
 ### `dce redis redisv1alpha2 get-redis-slow-log-list`
 
@@ -559,18 +558,18 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
   - `--page` (query, int32): common.PageInfoReq = 1;
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--date` (query): date
   - `--refresh` (query): refresh
-- Output: list path `items`; columns `id`, `ip`, `spent`, `timestamp`; pagination `offset`
+- Output: list path `items`; columns `id`, `ip`, `spent`, `timestamp`; pagination `page`
 
 ### `dce redis redisv1alpha2 get-redis-topology`
 
@@ -580,11 +579,10 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
   - `--cluster` (path, required): cluster
   - `--namespace` (path, required): namespace
   - `--name` (path, required): name
-- Output: list path `edges`; columns `source`, `target`
 
 ### `dce redis redisv1alpha2 get-redis-users`
 
@@ -594,10 +592,10 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): @inject_tag: v:"required#input instance type!"
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): @inject_tag: v:"required&#35;input instance type!"
   - `--cluster` (path, required): WHY check update?
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 - Output: list path `users`; columns `password`, `username`
 
 ### `dce redis redisv1alpha2 switch-master`
@@ -608,10 +606,10 @@
 - Body: required
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
-  - `--cluster` (path, required): @inject_tag: v:"required#unkonwn cluster!"
-  - `--namespace` (path, required): @inject_tag: v:"required#unkonwn namespace!"
-  - `--name` (path, required): @inject_tag: v:"required#unkonwn instance name!"
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;unkonwn cluster!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;unkonwn namespace!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;unkonwn instance name!"
 
 ### `dce redis redisv1alpha2 update-redis-auto-backup`
 
@@ -620,10 +618,10 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--cluster` (path, required): @inject_tag: v:"update|required#RBAC error|choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--cluster` (path, required): @inject_tag: v:"update&#124;required&#35;RBAC error&#124;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 
 ### `dce redis redisv1alpha2 update-redis-conf`
 
@@ -633,10 +631,10 @@
 - Body: required
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): string conf = 5;
-  - `--cluster` (path, required): @inject_tag: v:"update|required#RBAC error|choose clusterName!"
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): string conf = 5;
+  - `--cluster` (path, required): @inject_tag: v:"update&#124;required&#35;RBAC error&#124;choose clusterName!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 
 ### `dce redis redisv1alpha2 update-redis-params`
 
@@ -646,10 +644,10 @@
 - Body: required
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--instance-type` (path, required, one of: RedisStandalone|RedisFailover|RedisCluster): instanceType
+  - `--instance-type` (path, required, one of: `RedisStandalone` | `RedisFailover` | `RedisCluster`): instanceType
   - `--cluster` (path, required): WHY check update?
-  - `--namespace` (path, required): @inject_tag: v:"required#choose Namespace"
-  - `--name` (path, required): @inject_tag: v:"required|regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$#input name!|input name!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;choose Namespace"
+  - `--name` (path, required): @inject_tag: v:"required&#124;regex:^[a-z][a-z0-9-]{0,38}[a-z0-9]$&#35;input name!&#124;input name!"
 
 ## StorageConfig
 
@@ -660,7 +658,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate|min:1#RBAC error|choose workspace_id!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
 
 ### `dce redis storageconfig create-storage-config-bucket-check-job`
 
@@ -677,10 +675,10 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete|min:1#RBAC error|choose workspace_id!"
-  - `--cluster` (path, required): @inject_tag: v:"required#input cluster!"
-  - `--namespace` (path, required): @inject_tag: v:"required#input namespace!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
+  - `--cluster` (path, required): @inject_tag: v:"required&#35;input cluster!"
+  - `--namespace` (path, required): @inject_tag: v:"required&#35;input namespace!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 
 ### `dce redis storageconfig get-storage-config`
 
@@ -689,10 +687,10 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
-  - `--namespace` (query): @inject_tag: v:"required#input namespace!"
-  - `--cluster` (query): @inject_tag: v:"required#input cluster!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
+  - `--namespace` (query): @inject_tag: v:"required&#35;input namespace!"
+  - `--cluster` (query): @inject_tag: v:"required&#35;input cluster!"
 
 ### `dce redis storageconfig get-storage-config-consumers`
 
@@ -701,8 +699,8 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 - Output: list path `consumers`; columns `name`, `namespace`, `type`, `cluster`
 
 ### `dce redis storageconfig get-storage-config-list`
@@ -712,13 +710,13 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1|configGet#choose workspace_id!RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#124;configGet&#35;choose workspace_id!RBAC error"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
-- Output: list path `items`; pagination `offset`
+- Output: list path `items`; pagination `page`
 
 ### `dce redis storageconfig get-storage-config-param`
 
@@ -735,8 +733,8 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate|min:1#RBAC error|choose workspace_id!"
-  - `--name` (path, required): @inject_tag: v:"required#input name!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#124;min:1&#35;RBAC error&#124;choose workspace_id!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;input name!"
 
 ## Template
 
@@ -747,7 +745,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#35;RBAC error"
 
 ### `dce redis template delete-template-config`
 
@@ -756,9 +754,9 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete#RBAC error"
-  - `--name` (path, required): @inject_tag: v:"required#choose name!"
-  - `--version` (path, required): @inject_tag: v:"required#choose version!"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configDelete&#35;RBAC error"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose name!"
+  - `--version` (path, required): @inject_tag: v:"required&#35;choose version!"
 
 ### `dce redis template get-template-config`
 
@@ -768,18 +766,18 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--name` (path, required): @inject_tag: v:"required#choose name!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose name!"
   - `--page` (query, int32): page
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--version` (query): version
   - `--template-type` (query): templateType
   - `--type` (query): type
   - `--create-timestamp` (query, int64): createTimestamp
-  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig): templateInstanceType
-- Output: pagination `offset`
+  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: `TemplateInstanceTypeUnspecified` | `MysqlMasterReplica` | `RedisStandalone` | `RedisFailover` | `RedisCluster` | `KafkaConfig` | `MysqlMgrConfig` | `MongodbConfig` | `PostgresqlConfig` | `RabbitmqConfig`): templateInstanceType
+- Output: pagination `page`
 
 ### `dce redis template get-template-config-list`
 
@@ -788,15 +786,15 @@
 - Auth: required
 - Body: none
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1#choose workspace_id!"
-  - `--page` (query, int32): @inject_tag: v:"configGet#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"min:1&#35;choose workspace_id!"
+  - `--page` (query, int32): @inject_tag: v:"configGet&#35;RBAC error"
   - `--page-size` (query, int32): pageSize
-  - `--sort-dir` (query, default `ASC`, one of: ASC|DESC): sortDir
+  - `--sort-dir` (query, default `ASC`, one of: `ASC` | `DESC`): sortDir
   - `--sort-by` (query): sortBy
   - `--search-key` (query): searchKey
   - `--version` (query): version
-  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: TemplateInstanceTypeUnspecified|MysqlMasterReplica|RedisStandalone|RedisFailover|RedisCluster|KafkaConfig|MysqlMgrConfig|MongodbConfig|PostgresqlConfig|RabbitmqConfig): templateInstanceType
-- Output: list path `items`; columns `name`, `type`, `createTimestamp`, `page`, `pageSize`, `searchKey`; pagination `offset`
+  - `--template-instance-type` (query, default `TemplateInstanceTypeUnspecified`, one of: `TemplateInstanceTypeUnspecified` | `MysqlMasterReplica` | `RedisStandalone` | `RedisFailover` | `RedisCluster` | `KafkaConfig` | `MysqlMgrConfig` | `MongodbConfig` | `PostgresqlConfig` | `RabbitmqConfig`): templateInstanceType
+- Output: list path `items`; columns `name`, `type`, `createTimestamp`, `page`, `pageSize`, `searchKey`; pagination `page`
 
 ### `dce redis template get-template-config-string`
 
@@ -806,7 +804,7 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-  - `--name` (path, required): @inject_tag: v:"required#choose name!"
+  - `--name` (path, required): @inject_tag: v:"required&#35;choose name!"
 
 ### `dce redis template get-template-config-versions`
 
@@ -816,7 +814,6 @@
 - Body: none
 - Flags:
   - `--workspace-id` (path, required, int32): workspaceId
-- Output: list path `versions`
 
 ### `dce redis template get-template-instance-type-list`
 
@@ -835,7 +832,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#35;RBAC error"
 
 ### `dce redis template update-template-config-to-item`
 
@@ -844,7 +841,7 @@
 - Auth: required
 - Body: required
 - Flags:
-  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate#RBAC error"
+  - `--workspace-id` (path, required, int32): @inject_tag: v:"configUpdate&#35;RBAC error"
 - Output: list path `items`; columns `name`, `current`, `default`, `isNeedRestart`, `updateTimestamp`, `value`
 
 ## Version
