@@ -71,6 +71,7 @@ If the user repeats the same command pattern or asks for a shortcut, suggest sav
 - Read `references/modules/global-management.md` for the `global-management` module command index.
 - Read `references/modules/insight.md` for the `insight` module command index.
 - Read `references/modules/kafka.md` for the `kafka` module command index.
+- Read `references/modules/kant-management.md` for the `kant-management` module command index.
 - Read `references/modules/llm-studio.md` for the `llm-studio` module command index.
 - Read `references/modules/microservice-engine.md` for the `microservice-engine` module command index.
 - Read `references/modules/minio.md` for the `minio` module command index.

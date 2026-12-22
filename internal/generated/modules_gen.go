@@ -12,6 +12,7 @@ import (
 	hydra "github.com/DaoCloud/daocloud-skills/internal/generated/hydra"
 	insight "github.com/DaoCloud/daocloud-skills/internal/generated/insight"
 	kafka "github.com/DaoCloud/daocloud-skills/internal/generated/kafka"
+	kant "github.com/DaoCloud/daocloud-skills/internal/generated/kant"
 	kpanda "github.com/DaoCloud/daocloud-skills/internal/generated/kpanda"
 	leopard "github.com/DaoCloud/daocloud-skills/internal/generated/leopard"
 	minio "github.com/DaoCloud/daocloud-skills/internal/generated/minio"
@@ -38,6 +39,7 @@ var latheSourceProvenance = []latheruntime.SourceProvenance{
 	{ID: "hydra", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
 	{ID: "insight", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
 	{ID: "kafka", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
+	{ID: "kant", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "3c809f3428cd5c197b6b8ba636230275608b0a78", ResolvedSHA: "3c809f3428cd5c197b6b8ba636230275608b0a78", Reproducible: true},
 	{ID: "kpanda", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
 	{ID: "leopard", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
 	{ID: "minio", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
@@ -83,6 +85,9 @@ func MountModules(root *cobra.Command) error {
 		return err
 	}
 	if err := kafka.Mount(root); err != nil {
+		return err
+	}
+	if err := kant.Mount(root); err != nil {
 		return err
 	}
 	if err := kpanda.Mount(root); err != nil {
