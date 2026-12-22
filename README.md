@@ -255,8 +255,6 @@ After the init container completes, the shared volume contains:
 
 ## Development
 
-After `make build`, run `go tool lathe verify search --cli ./bin/dce --cases tests/search.yaml` to test search rankings. Try `dce search "查看集群" --json` to find the cluster list command.
-
 | Target | Description |
 |---|---|
 | `make bootstrap` | Sync specs + regenerate all code |
