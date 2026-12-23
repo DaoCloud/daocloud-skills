@@ -19,7 +19,6 @@ Currently supported products:
 | `hydra` | `llm-studio` | LLM Studio — model catalog, inference serving, API keys, token usage, and workspace AI dashboards |
 | `amamba` | `workbench` | Application Workbench — applications, pipelines, GitOps, and deployment |
 | `leopard` | `billing-center` | Billing Center — products, pricing, orders, bills, and transactions |
-| `crane` | `business-cockpit` | Business Cockpit — business operations KPIs, revenue metrics, and cost analytics |
 | `elasticsearch` | `elasticsearch` | Elasticsearch — search cluster lifecycle and instance management |
 | `kafka` | `kafka` | Kafka — event-streaming cluster lifecycle and instance management |
 | `kant` | `kant-management` | Kant — cloud-edge units, nodes, devices, applications, and workloads |

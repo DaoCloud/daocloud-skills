@@ -5,7 +5,6 @@ package generated
 import (
 	amamba "github.com/DaoCloud/daocloud-skills/internal/generated/amamba"
 	baize "github.com/DaoCloud/daocloud-skills/internal/generated/baize"
-	crane "github.com/DaoCloud/daocloud-skills/internal/generated/crane"
 	elasticsearch "github.com/DaoCloud/daocloud-skills/internal/generated/elasticsearch"
 	ghippo "github.com/DaoCloud/daocloud-skills/internal/generated/ghippo"
 	gmagpie "github.com/DaoCloud/daocloud-skills/internal/generated/gmagpie"
@@ -32,7 +31,6 @@ import (
 var latheSourceProvenance = []latheruntime.SourceProvenance{
 	{ID: "amamba", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
 	{ID: "baize", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
-	{ID: "crane", Backend: "swagger", Kind: "local", RepoURL: "", PinnedTag: "", ResolvedSHA: "", Reproducible: false},
 	{ID: "elasticsearch", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
 	{ID: "ghippo", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
 	{ID: "gmagpie", Backend: "swagger", Kind: "git", RepoURL: "https://github.com/DaoCloud/daocloud-api-docs.git", PinnedTag: "fdb1444c45f1b6daa07b27204906187fb3b72077", ResolvedSHA: "fdb1444c45f1b6daa07b27204906187fb3b72077", Reproducible: true},
@@ -64,9 +62,6 @@ func MountModules(root *cobra.Command) error {
 		return err
 	}
 	if err := baize.Mount(root); err != nil {
-		return err
-	}
-	if err := crane.Mount(root); err != nil {
 		return err
 	}
 	if err := elasticsearch.Mount(root); err != nil {
