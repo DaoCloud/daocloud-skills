@@ -94,13 +94,16 @@ jobs:
           cache: true
 
       - name: Run bootstrap (specsync + codegen)
-        run: make bootstrap
+        run: |
+          rm -rf internal/generated
+          make bootstrap
 
       - name: Verify no diff in generated files
         run: |
-          if ! git diff --exit-code; then
-            echo "::error::Generated files are out of sync. Run 'make bootstrap' locally and commit the result."
-            git status --short
+          if [ -n "$(git status --porcelain --untracked-files=all)" ]; then
+            echo "::error::Generated files are out of sync or include orphaned files. Remove stale directories under internal/generated/, run 'make bootstrap', and commit the result."
+            git status --short --untracked-files=all
+            git diff --stat
             exit 1
           fi
 
