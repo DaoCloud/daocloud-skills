@@ -5694,6 +5694,7 @@ var Specs = []runtime.CommandSpec{
 				LimitParam: "pageSize",
 			},
 		},
+		SearchTerms: []string{"工作空间列表"},
 	},
 	runtime.CommandSpec{
 		Group:       "Workspace",

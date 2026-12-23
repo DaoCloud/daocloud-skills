@@ -1,0 +1,79 @@
+cases:
+  - query: list pods
+    expected_command: container-management core list-pods
+    max_rank: 1
+  - query: list nodes
+    expected_command: container-management core list-nodes
+    max_rank: 1
+  - query: list services
+    expected_command: container-management core list-services
+    max_rank: 1
+  - query: list config maps
+    expected_command: container-management core list-config-maps
+    max_rank: 1
+  - query: list events
+    expected_command: container-management core list-events
+    max_rank: 1
+  - query: list namespaces
+    expected_command: container-management core list-namespaces
+    max_rank: 1
+  - query: list deployments
+    expected_command: container-management apps list-deployments
+    max_rank: 1
+  - query: list stateful sets
+    expected_command: container-management apps list-stateful-sets
+    max_rank: 1
+  - query: list ingresses
+    expected_command: container-management networking list-ingresses
+    max_rank: 1
+  - query: list jobs
+    expected_command: container-management batch list-jobs
+    max_rank: 3
+  - query: list clusters
+    expected_command: container-management cluster list-clusters
+    max_rank: 3
+  - query: list users
+    expected_command: global-management users list-users
+    max_rank: 3
+  - query: list workspaces
+    expected_command: global-management workspace list-workspaces
+    max_rank: 3
+  - query: list roles
+    expected_command: global-management role list-roles
+    max_rank: 3
+  - query: list groups
+    expected_command: global-management group list-groups
+    max_rank: 3
+  - query: list pipelines
+    expected_command: workbench pipelines list-pipelines
+    max_rank: 1
+  - query: list pipeline runs
+    expected_command: workbench pipelines list-pipeline-runs
+    max_rank: 1
+  - query: list applications
+    expected_command: workbench applicationservice list-applications
+    max_rank: 1
+  - query: list alerts
+    expected_command: insight alert list-alerts
+    max_rank: 1
+  - query: 查看集群
+    expected_command: container-management cluster list-clusters
+    max_rank: 1
+  - query: 查询 Pod
+    expected_command: container-management core list-pods
+    max_rank: 1
+  - query: 查看流水线
+    expected_command: workbench pipelines list-pipelines
+    max_rank: 1
+  - query: 工作空间列表
+    expected_command: global-management workspace list-workspaces
+    max_rank: 1
+  - query: 查看告警
+    expected_command: insight alert list-alerts
+    max_rank: 1
+  - query: 查看应用
+    expected_command: workbench applicationservice list-applications
+    max_rank: 1
+  - query: 查看部署
+    expected_command: container-management apps list-deployments
+    max_rank: 1

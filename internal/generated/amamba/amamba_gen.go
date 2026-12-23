@@ -1456,6 +1456,7 @@ var Specs = []runtime.CommandSpec{
 				}},
 			}},
 		},
+		SearchTerms: []string{"查看应用"},
 	},
 	runtime.CommandSpec{
 		Group:       "ApplicationService",
@@ -5866,6 +5867,7 @@ var Specs = []runtime.CommandSpec{
 				}},
 			}},
 		},
+		SearchTerms: []string{"查看应用"},
 	},
 	runtime.CommandSpec{
 		Group:       "GitOps",
@@ -11929,6 +11931,7 @@ var Specs = []runtime.CommandSpec{
 				}},
 			}},
 		},
+		SearchTerms: []string{"查看流水线"},
 	},
 	runtime.CommandSpec{
 		Group:       "Pipelines",

@@ -54,6 +54,7 @@ commands:
 
   # ── 应用管理 (ApplicationService) ────────────────────────────────────
   list-applications:
+    search_terms: ["查看应用"]
     short: "List applications in a workspace"
     aliases: [ls, ls-apps]
     example: |
@@ -207,6 +208,7 @@ commands:
 
   # ── 流水线 (Pipelines / Toolchain / GlobalBuildParameter) ─────────────
   list-pipelines:
+    search_terms: ["查看流水线"]
     short: "List Jenkins pipelines in a workspace"
     aliases: [ls-pipelines]
     example: |

@@ -4154,6 +4154,7 @@ var Specs = []runtime.CommandSpec{
 				LimitParam: "pageSize",
 			},
 		},
+		SearchTerms: []string{"查看部署"},
 	},
 	runtime.CommandSpec{
 		Group:       "Apps",
@@ -7416,6 +7417,7 @@ var Specs = []runtime.CommandSpec{
 				LimitParam: "pageSize",
 			},
 		},
+		SearchTerms: []string{"查看集群"},
 	},
 	runtime.CommandSpec{
 		Group:       "Cluster",
@@ -11899,6 +11901,7 @@ var Specs = []runtime.CommandSpec{
 				LimitParam: "pageSize",
 			},
 		},
+		SearchTerms: []string{"查询 Pod"},
 	},
 	runtime.CommandSpec{
 		Group:       "Core",
