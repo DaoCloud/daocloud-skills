@@ -185,15 +185,6 @@ sources:
       files:
         - docs/openapi/skoala/v0.57.2.json
 
-  crane:
-    display_name: business-cockpit
-    # Crane swagger is not yet published in daocloud-api-docs.
-    local_path: ..
-    backend: swagger
-    swagger:
-      files:
-        - specs/crane/crane.swagger.json
-
   kant:
     display_name: kant-management
     repo_url: https://github.com/DaoCloud/daocloud-api-docs.git
